@@ -29,5 +29,6 @@ package_root="$(dirname "$(dirname "$2")")"
 agent_launch_exec_sandbox "$nono" cp --no-rollback \
   --allow-unix-socket "$endpoint" \
   --read-file "$1" --read-file "$2" \
+  --read-file "$package_root/package.json" \
   --read "$package_root/node_modules" \
   -- "$@"
