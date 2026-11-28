@@ -18,7 +18,7 @@
     "dprint": "*"
   },
   "engines": {
-    "node": ">=24.14.1"
+    "node": ">=24.22.1"
   },
   "dependencies": {
     "typescript": "7.0.2"
