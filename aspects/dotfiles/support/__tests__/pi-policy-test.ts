@@ -11,19 +11,27 @@ import {homedir, tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {test} from 'node:test';
 
-import {stripJsoncLineComments} from '../nono-proxy.ts';
-import {renderFixtureProfile} from './nono-profile-fixture.ts';
+import {proxyEnvExports, stripJsoncLineComments} from '../nono-proxy.ts';
+import {
+  renderFixtureProfile,
+  renderFixtureSandboxProfile,
+} from './nono-profile-fixture.ts';
 
-const profile = JSON.parse(stripJsoncLineComments(renderFixtureProfile(null)));
+const sandboxProfile = JSON.parse(
+  stripJsoncLineComments(renderFixtureSandboxProfile()),
+);
 const piPaths = (paths: string[]) =>
   paths.filter((path) => path.startsWith('~/.pi'));
 
-test('Pi profile keeps config read-only with exact runtime and lock exceptions', () => {
-  assert.deepEqual(piPaths(profile.filesystem.allow), [
+test('pi-sandbox keeps config read-only with exact runtime and lock exceptions', () => {
+  assert.equal(sandboxProfile.extends, 'default');
+  assert.equal(sandboxProfile.network, undefined);
+  assert.equal(sandboxProfile.credential_capture, undefined);
+  assert.deepEqual(piPaths(sandboxProfile.filesystem.allow), [
     '~/.pi/agent/sessions',
     '~/.pi/agent/subagent-sessions',
   ]);
-  assert.deepEqual(profile.filesystem.allow_file, [
+  assert.deepEqual(sandboxProfile.filesystem.allow_file, [
     '~/.pi/agent/auth.json',
     '~/.pi/agent/auth.json.lock',
     '~/.pi/agent/models-store.json',
@@ -40,24 +48,59 @@ test('Pi profile keeps config read-only with exact runtime and lock exceptions',
       'mcp.json',
     ]
   ) {
-    assert.ok(profile.filesystem.read_file.includes(`~/.pi/agent/${file}`));
+    assert.ok(
+      sandboxProfile.filesystem.read_file.includes(`~/.pi/agent/${file}`),
+    );
   }
-  assert.ok(profile.filesystem.read.includes('~/.pi/agent/extensions'));
+  assert.ok(sandboxProfile.filesystem.read.includes('~/.pi/agent/extensions'));
 });
 
-test('Pi protects host GitHub approvals even without a credential layer', () => {
+test('pi-sandbox isolates gh config and protects host GitHub approvals', () => {
+  assert.equal(
+    sandboxProfile.environment.set_vars.GH_CONFIG_DIR,
+    '$TMPDIR/nono-pi/gh',
+  );
+  assert.ok(sandboxProfile.filesystem.deny.includes('~/.config/gh'));
   assert.ok(
-    profile.filesystem.deny.includes(
+    sandboxProfile.filesystem.deny.includes(
       '~/.local/state/nono-proxy/github-profiles',
     ),
   );
 });
 
-test('Pi profile grants read-only access to an optional external Git hooks directory', () => {
+test('pi.jsonc extends pi-sandbox and keeps credential routes and proxy exports', () => {
+  const rendered = renderFixtureProfile();
+  const piProfile = JSON.parse(stripJsoncLineComments(rendered));
+  assert.equal(piProfile.extends, 'pi-sandbox');
+  assert.equal(piProfile.filesystem, undefined);
+  assert.equal(piProfile.groups, undefined);
+  assert.equal(piProfile.workdir, undefined);
+  assert.equal(piProfile.diagnostics, undefined);
+  assert.equal(piProfile.open_urls, undefined);
+  assert.equal(piProfile.environment.set_vars.GH_CONFIG_DIR, undefined);
+  assert.equal(
+    piProfile.environment.set_vars.ATLASSIAN_SITE,
+    'example.atlassian.net',
+  );
+  assert.equal(
+    piProfile.environment.set_vars.ATLASSIAN_EMAIL,
+    'operator@example.com',
+  );
+  const exports = proxyEnvExports(rendered);
+  assert.equal(
+    exports.shared,
+    "export ATLASSIAN_SITE='example.atlassian.net'\nexport ATLASSIAN_EMAIL='operator@example.com'\n",
+  );
+  assert.match(exports.phantoms, /^export ANTHROPIC_API_KEY=proxied$/m);
+  assert.match(exports.phantoms, /^export ATLASSIAN_API_KEY=proxied$/m);
+  assert.match(exports.phantoms, /^export MISTRAL_API_KEY=proxied$/m);
+});
+
+test('pi-sandbox grants read-only access to an optional external Git hooks directory', () => {
   const hooks = '$NONO_GIT_HOOKS_PATH';
-  assert.ok(profile.filesystem.read.includes(hooks));
+  assert.ok(sandboxProfile.filesystem.read.includes(hooks));
   for (const field of ['allow', 'allow_file']) {
-    for (const path of profile.filesystem[field]) {
+    for (const path of sandboxProfile.filesystem[field]) {
       assert.ok(
         path !== hooks && !hooks.startsWith(path + '/') &&
           !path.startsWith(hooks + '/'),
@@ -115,9 +158,9 @@ test(
     const hasRuntime = existsSync(join(core, 'auth-storage.js'));
     const filesystem: Record<string, string[]> = {};
     for (const field of ['allow', 'allow_file', 'read', 'read_file']) {
-      filesystem[field] = piPaths(profile.filesystem[field]).map((path) =>
-        path.replace('~', home)
-      );
+      filesystem[field] = piPaths(sandboxProfile.filesystem[field]).map((
+        path,
+      ) => path.replace('~', home));
     }
     filesystem.read.push(dirname(process.execPath));
     if (hasRuntime) {
@@ -127,15 +170,20 @@ test(
     writeFileSync(
       path,
       JSON.stringify({
-        extends: profile.extends,
-        workdir: profile.workdir,
+        extends: sandboxProfile.extends,
+        workdir: sandboxProfile.workdir,
         filesystem,
       }),
     );
-    const fullProfile = join(temp, 'full.jsonc');
+    const profilesDir = join(temp, 'config/nono/profiles');
+    mkdirSync(profilesDir, {recursive: true});
+    const sandboxPath = join(profilesDir, 'pi-sandbox.jsonc');
+    const fullProfile = join(profilesDir, 'pi.jsonc');
+    writeFileSync(sandboxPath, renderFixtureSandboxProfile());
     writeFileSync(fullProfile, renderFixtureProfile(null));
-    for (const fixture of [path, fullProfile]) {
+    for (const fixture of [path, sandboxPath, fullProfile]) {
       const validation = spawnSync('nono', ['profile', 'validate', fixture], {
+        env: {...process.env, XDG_CONFIG_HOME: join(temp, 'config')},
         encoding: 'utf8',
       });
       assert.equal(validation.status, 0, validation.stderr);

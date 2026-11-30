@@ -6,8 +6,11 @@
 #
 #   pi [pi-args...]
 #
-# When the host sandbox is available, nono starts Pi once. Subagents invoke
-# the Pi executable directly, inheriting the sandbox and credential proxy.
+# When the host sandbox is available on macOS, lease a shared `nono-proxy`
+# generation and run Pi inside the `pi-sandbox` Seatbelt profile locked to the
+# leased proxy port (set `NONO_PI_SHARED_PROXY=0` to fall back to nono's
+# embedded per-session proxy). Subagents invoke the Pi executable directly,
+# inheriting the sandbox and credential proxy.
 #
 # Otherwise, launch Pi directly. In Linux VMs, `sb ssh` already points the
 # session at host `nono-proxy`.
@@ -19,6 +22,9 @@ agent_launch_resolve_pi_binary || exit $?
 
 if command -v nono >/dev/null 2>&1 && [ "$(uname -s)" = Darwin ]; then
   agent_launch_prepare_socket_root || exit 1
-  agent_launch_exec_sandbox nono pi -- "$pi_binary" "$@" || exit $?
+  if [ "${NONO_PI_SHARED_PROXY:-1}" = 0 ]; then
+    agent_launch_exec_sandbox nono pi -- "$pi_binary" "$@" || exit $?
+  fi
+  agent_launch_exec_proxied_sandbox nono pi -- "$pi_binary" "$@" || exit $?
 fi
 exec "$pi_binary" "$@"

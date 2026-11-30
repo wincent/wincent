@@ -278,9 +278,21 @@ task('fill templates', async () => {
   }
 });
 
-// Render rather than symlink: private metadata stays out of the checkout,
-// and source changes need an explicit install before affecting the sandbox.
-// This is separate from `fill templates` because metadata may be unavailable.
+// Render rather than symlink: source changes need an explicit install before
+// affecting the sandbox, and pi.jsonc extends pi-sandbox with private metadata.
+task(
+  'install ~/.config/nono/profiles/pi-sandbox.jsonc',
+  when('wincent', not('vm')),
+  async () => {
+    await template({
+      mode: '0600',
+      path: path.home.join('.config/nono/profiles/pi-sandbox.jsonc').toString(),
+      src: resource.template('.config/nono/profiles/pi-sandbox.jsonc.erb'),
+    });
+  },
+);
+
+// Separate from `fill templates` because private metadata may be unavailable.
 task(
   'install ~/.config/nono/profiles/pi.jsonc',
   when('wincent', not('vm')),

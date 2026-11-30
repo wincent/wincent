@@ -17,7 +17,11 @@ import {dirname, join} from 'node:path';
 import {test} from 'node:test';
 import {fileURLToPath} from 'node:url';
 
-import {generationFixture} from './nono-generation-fixture.ts';
+import {generationFixture, proxyScript} from './nono-generation-fixture.ts';
+import {
+  renderFixtureProfile,
+  renderFixtureSandboxProfile,
+} from './nono-profile-fixture.ts';
 
 const helper = fileURLToPath(
   new URL('../../files/.zsh/bin/github-proxy-layer', import.meta.url),
@@ -527,4 +531,72 @@ test('GitHub generations snapshot the route and use distinct client passwords', 
   }
   const env = await run(['--generation', plain, 'env']);
   assert.doesNotMatch(env.stdout, /GITHUB_TOKEN/);
+});
+
+test('layered pi.jsonc extending pi-sandbox.jsonc works with generation hashing and native GitHub overlays', async (t) => {
+  const fixture = await generationFixture(t);
+  const {git, run} = checkout(t, fixture.env);
+  git('remote', 'add', 'origin', 'git@github.com:owner/repo.git');
+  const sandboxPath = join(fixture.profiles, 'pi-sandbox.jsonc');
+  const piPath = join(fixture.profiles, 'pi.jsonc');
+  writeFileSync(sandboxPath, renderFixtureSandboxProfile());
+  writeFileSync(piPath, renderFixtureProfile());
+  writeFileSync(
+    join(fixture.bin, 'nono'),
+    `#!/usr/bin/env python3
+import json, re, sys
+from pathlib import Path
+if sys.argv[1:3] == ['profile', 'list']:
+    print('[{"name":"default","source":"built-in","extends":[]}]')
+    sys.exit(0)
+if sys.argv[1:3] == ['profile', 'show']:
+    text = Path(sys.argv[3]).read_text()
+    text = re.sub(r'("(?:\\\\.|[^"\\\\])*")|//[^\\n]*', lambda m: m[1] or '', text)
+    print(json.dumps(json.loads(text)))
+    sys.exit(0)
+sys.exit(90)
+`,
+    {mode: 0o755},
+  );
+
+  // native_github_profile freezes both pi.jsonc and its pi-sandbox.jsonc parent.
+  const native = run({}, '--file');
+  assert.equal(native.status, 0, native.stderr);
+  const layerPath = native.stdout.trim();
+  const snapshot = dirname(layerPath);
+  const parentName = JSON.parse(readFileSync(layerPath, 'utf8')).extends;
+  assert.match(
+    readFileSync(join(snapshot, parentName + '.json'), 'utf8'),
+    /"extends": "pi-sandbox"/,
+  );
+  assert.equal(
+    readFileSync(join(snapshot, 'profiles/pi-sandbox.json'), 'utf8'),
+    renderFixtureSandboxProfile(),
+  );
+  assert.deepEqual(binding(readFileSync(layerPath, 'utf8')), [
+    '/repos/owner/repo',
+    'normal',
+  ]);
+
+  // Generation fingerprinting includes pi-sandbox.jsonc; edits invalidate reuse.
+  const fingerprint = () =>
+    execFileSync(
+      'python3',
+      [
+        '-c',
+        'import runpy, sys; print(runpy.run_path(sys.argv[1])["resolve_inputs"]()[0])',
+        proxyScript,
+      ],
+      {env: fixture.env, encoding: 'utf8'},
+    ).trim();
+  const before = fingerprint();
+  writeFileSync(
+    sandboxPath,
+    renderFixtureSandboxProfile().replace(
+      '"allow_localhost": false',
+      '"allow_localhost": true',
+    ),
+  );
+  const after = fingerprint();
+  assert.notEqual(after, before);
 });

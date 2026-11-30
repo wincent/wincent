@@ -18,7 +18,10 @@ import {test} from 'node:test';
 import {fileURLToPath} from 'node:url';
 
 import {stripJsoncLineComments} from '../nono-proxy.ts';
-import {renderFixtureProfile} from './nono-profile-fixture.ts';
+import {
+  renderFixtureProfile,
+  renderFixtureSandboxProfile,
+} from './nono-profile-fixture.ts';
 
 const launcherBin = fileURLToPath(
   new URL('../../files/.zsh/bin/', import.meta.url),
@@ -50,6 +53,13 @@ function fixture(t: {after: (fn: () => void) => void}) {
   function script(name: string, source: string) {
     writeFileSync(join(bin, name), '#!/bin/bash\n' + source, {mode: 0o755});
   }
+  const ca = join(home, '.local/state/nono-proxy/generations/fixture/ca.crt');
+  const bundle = join(
+    home,
+    '.local/state/nono-proxy/generations/fixture/bundle.crt',
+  );
+  const proxyPort = '43210';
+  const sq = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
   script('uname', 'printf "%s\\n" "$FIXTURE_OS"\n');
   script(
     'nono',
@@ -58,12 +68,36 @@ function fixture(t: {after: (fn: () => void) => void}) {
   );
   script(
     'nono-proxy',
-    'case "$1" in acquire) echo fixture ;; --generation) echo "export FIXTURE_PROXY=proxied" ;; *) exit 92 ;; esac\n',
+    `[ -z "\${NONO_LOG_FILE:-}" ] || exit 91
+if [ "$1" = --github-layer ]; then shift 2; fi
+case "$1" in
+  acquire) echo "$2" ;;
+  --generation)
+    case "$3" in
+      env)
+        printf 'export FIXTURE_PROXY=proxied\\n'
+        printf 'export FIXTURE_LEASE=%q\\n' "$2"
+        printf 'export NODE_EXTRA_CA_CERTS=%q\\n' ${sq(ca)}
+        printf 'export SSL_CERT_FILE=%q\\n' ${sq(bundle)}
+        ;;
+      port) echo ${proxyPort} ;;
+      *) exit 92 ;;
+    esac
+    ;;
+  *) exit 92 ;;
+esac
+`,
   );
   const env = {
     ...process.env,
     HOME: home,
+    GH_TOKEN: undefined,
+    GITHUB_TOKEN: undefined,
     NONO_GITHUB_SSH_ACCOUNTS: undefined,
+    NONO_LOG_FILE: undefined,
+    NONO_PI_SHARED_PROXY: undefined,
+    NODE_EXTRA_CA_CERTS: undefined,
+    SSL_CERT_FILE: undefined,
     PI_REAL_BIN: undefined,
     PATH: `${bin}:${dirname(runtime)}:/usr/bin:/bin`,
     TMPDIR: temp + '/',
@@ -90,11 +124,11 @@ function fixture(t: {after: (fn: () => void) => void}) {
     assert.equal(result.signal, null, result.stderr);
     return result;
   };
-  return {bin, home, runtime, temp, root, run, script};
+  return {bin, bundle, ca, home, proxyPort, runtime, temp, root, run, script};
 }
 
-test('Pi launcher creates a private socket root before nono without altering arguments or umask', (t) => {
-  const {root, runtime, temp, run} = fixture(t);
+test('Pi launcher leases shared nono-proxy, secures socket root, and locks sandbox to proxy port and CA files', (t) => {
+  const {bundle, ca, proxyPort, root, runtime, temp, run, script} = fixture(t);
   const args = ['--model', 'model with spaces', 'a; $(not-executed)'];
   const result = run({}, args);
   assert.equal(result.status, 0, result.stderr);
@@ -105,13 +139,33 @@ test('Pi launcher creates a private socket root before nono without altering arg
     '0022',
     'run',
     '--profile',
-    'pi',
+    'pi-sandbox',
     '--allow-cwd',
+    '--block-net',
+    '--open-port',
+    proxyPort,
+    '--read-file',
+    ca,
+    '--read-file',
+    bundle,
     '--',
     runtime,
     ...args,
     '',
   ]);
+
+  // Lease PID and per-PID NONO_LOG_FILE follow exec into nono.
+  script(
+    'nono',
+    'printf "%s\\0" "$$" "$FIXTURE_LEASE" "$NONO_LOG_FILE" "$NODE_EXTRA_CA_CERTS" "$SSL_CERT_FILE"\n',
+  );
+  const envCheck = run();
+  assert.equal(envCheck.status, 0, envCheck.stderr);
+  const [pid, lease, logFile, extraCa, sslCert] = envCheck.stdout.split('\0');
+  assert.equal(pid, lease);
+  assert.equal(logFile, `${temp}/nono-pi-${pid}.log`);
+  assert.equal(extraCa, ca);
+  assert.equal(sslCert, bundle);
 });
 
 test('Pi launcher reuses, secures and recreates the root without deleting task sockets', (t) => {
@@ -185,18 +239,43 @@ test('Pi launcher aborts before nono if root creation or chmod fails', (t) => {
   assert.equal(result.stdout, '');
 });
 
-test('native Pi uses the selected GitHub profile without inheriting token overrides', (t) => {
-  const {runtime, run, script} = fixture(t);
-  const home = dirname(dirname(dirname(runtime)));
+test('proxied Pi passes GitHub checkout layer to nono-proxy and unsets token overrides', (t) => {
+  const {bundle, ca, home, proxyPort, runtime, run, script} = fixture(t);
   const bin = join(home, '.zsh/bin');
   mkdirSync(bin, {recursive: true});
+  const layerJson = '{"extends":"pi","meta":{"name":"pi-github-checkout"}}';
   writeFileSync(
     join(bin, 'github-proxy-layer'),
     `#!/bin/bash
-[[ "$1" == --file && "$2" == "$PWD" ]] || exit 92
-printf '%s\\n' "$HOME/github scoped.json"
+[[ $# -eq 1 && "$1" == "$PWD" ]] || exit 92
+printf '%s\\n' '${layerJson}'
 `,
     {mode: 0o755},
+  );
+  const sq = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
+  script(
+    'nono-proxy',
+    `case "$1" in
+  --github-layer)
+    [ "$2" = '${layerJson}' ] && [ "$3" = acquire ] || exit 92
+    echo fixture-gh
+    ;;
+  --generation)
+    [ "$2" = fixture-gh ] || exit 92
+    case "$3" in
+      env)
+        printf 'unset GH_TOKEN GITHUB_TOKEN\\n'
+        printf 'export GITHUB_TOKEN=proxied\\n'
+        printf 'export NODE_EXTRA_CA_CERTS=%q\\n' ${sq(ca)}
+        printf 'export SSL_CERT_FILE=%q\\n' ${sq(bundle)}
+        ;;
+      port) echo ${proxyPort} ;;
+      *) exit 92 ;;
+    esac
+    ;;
+  *) exit 92 ;;
+esac
+`,
   );
   script(
     'nono',
@@ -210,6 +289,147 @@ printf '%s\\n' "$HOME/github scoped.json"
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(result.stdout.split('\0'), [
     'unset',
+    'proxied',
+    'run',
+    '--profile',
+    'pi-sandbox',
+    '--allow-cwd',
+    '--block-net',
+    '--open-port',
+    proxyPort,
+    '--read-file',
+    ca,
+    '--read-file',
+    bundle,
+    '--',
+    runtime,
+    '--print',
+    '',
+  ]);
+});
+
+test('Pi launcher fails closed on nono-proxy errors, invalid ports, or missing CA paths', (t) => {
+  const {bundle, ca, run, script} = fixture(t);
+  const sq = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
+  for (const failure of ['acquire', 'env', 'port']) {
+    script(
+      'nono-proxy',
+      `case "$*" in *${failure}*) exit 42 ;; esac
+case "$1" in
+  acquire) echo fixture ;;
+  --generation)
+    case "$3" in
+      env)
+        printf 'export NODE_EXTRA_CA_CERTS=%q\\n' ${sq(ca)}
+        printf 'export SSL_CERT_FILE=%q\\n' ${sq(bundle)}
+        ;;
+      port) echo 43210 ;;
+    esac
+    ;;
+esac
+`,
+    );
+    const result = run();
+    assert.equal(result.status, 42);
+    assert.equal(result.stdout, '');
+  }
+
+  for (const badPort of ['', '0', '08', '65536', '999999', 'not-a-port']) {
+    script(
+      'nono-proxy',
+      `case "$1" in
+  acquire) echo fixture ;;
+  --generation)
+    case "$3" in
+      env)
+        printf 'export NODE_EXTRA_CA_CERTS=%q\\n' ${sq(ca)}
+        printf 'export SSL_CERT_FILE=%q\\n' ${sq(bundle)}
+        ;;
+      port) printf '%s\\n' ${sq(badPort)} ;;
+    esac
+    ;;
+esac
+`,
+    );
+    const result = run();
+    assert.notEqual(result.status, 0);
+    assert.equal(result.stdout, '');
+    assert.match(result.stderr, /invalid nono-proxy port/);
+  }
+
+  for (
+    const envLines of [
+      `export SSL_CERT_FILE=${sq(bundle)}`,
+      `export NODE_EXTRA_CA_CERTS=${sq(ca)}`,
+      `export NODE_EXTRA_CA_CERTS=relative/ca.crt\nexport SSL_CERT_FILE=${
+        sq(bundle)
+      }`,
+      `export NODE_EXTRA_CA_CERTS=${
+        sq(ca)
+      }\nexport SSL_CERT_FILE=relative/bundle.crt`,
+    ]
+  ) {
+    script(
+      'nono-proxy',
+      `case "$1" in
+  acquire) echo fixture ;;
+  --generation)
+    case "$3" in
+      env) printf '%s\\n' ${sq(envLines)} ;;
+      port) echo 43210 ;;
+    esac
+    ;;
+esac
+`,
+    );
+    const result = run();
+    assert.notEqual(result.status, 0);
+    assert.equal(result.stdout, '');
+    assert.match(result.stderr, /CA certificate paths must be absolute/);
+  }
+});
+
+test('NONO_PI_SHARED_PROXY=0 falls back to native embedded proxy sandbox and GitHub profile', (t) => {
+  const {home, runtime, run, script} = fixture(t);
+  const bin = join(home, '.zsh/bin');
+  mkdirSync(bin, {recursive: true});
+  writeFileSync(
+    join(bin, 'github-proxy-layer'),
+    `#!/bin/bash
+[[ "$1" == --file && "$2" == "$PWD" ]] || exit 92
+printf '%s\\n' "$HOME/github scoped.json"
+`,
+    {mode: 0o755},
+  );
+  script('nono-proxy', 'exit 99\n');
+  script(
+    'nono',
+    'printf "%s\\0" "${GH_TOKEN-unset}" "${GITHUB_TOKEN-unset}" "$@"\n',
+  );
+  const plain = run({NONO_PI_SHARED_PROXY: '0'}, ['--print']);
+  assert.equal(plain.status, 0, plain.stderr);
+  assert.deepEqual(plain.stdout.split('\0'), [
+    'unset',
+    'unset',
+    'run',
+    '--profile',
+    'pi',
+    '--allow-cwd',
+    '--',
+    runtime,
+    '--print',
+    '',
+  ]);
+
+  const scoped = run({
+    NONO_PI_SHARED_PROXY: '0',
+    NONO_GITHUB_SSH_ACCOUNTS: 'github.com=test',
+    GH_TOKEN: 'dummy-override',
+    GITHUB_TOKEN: 'dummy-override',
+  }, ['--print']);
+  assert.equal(scoped.status, 0, scoped.stderr);
+  assert.deepEqual(scoped.stdout.split('\0'), [
+    'unset',
     'unset',
     'run',
     '--profile',
@@ -220,6 +440,75 @@ printf '%s\\n' "$HOME/github scoped.json"
     '--print',
     '',
   ]);
+});
+
+test('cp-agent-sandbox still uses native agent_launch_exec_sandbox with profile pi and github-proxy-layer --file', (t) => {
+  const {bin, home, runtime, temp, run} = fixture(t);
+  const cpScript = readFileSync(join(launcherBin, 'cp-agent-sandbox'), 'utf8');
+  assert.match(cpScript, /agent_launch_exec_sandbox /);
+  assert.doesNotMatch(cpScript, /agent_launch_exec_proxied_sandbox|nono-proxy/);
+
+  const homeBin = join(home, '.zsh/bin');
+  mkdirSync(homeBin, {recursive: true});
+  writeFileSync(
+    join(homeBin, 'github-proxy-layer'),
+    `#!/bin/bash
+[[ "$1" == --file && "$2" == "$PWD" ]] || exit 92
+printf '%s\\n' "$HOME/cp-github.json"
+`,
+    {mode: 0o755},
+  );
+  const fakeNono = join(bin, 'fake-cp-nono');
+  writeFileSync(
+    fakeNono,
+    '#!/bin/bash\nprintf "%s\\0" "$@"\n',
+    {mode: 0o755},
+  );
+  const invoke = (extra: NodeJS.ProcessEnv = {}) =>
+    spawnSync('/bin/bash', [
+      '-c',
+      `. "$HOME/.zsh/bin/helpers/agent-launch.bash" && agent_launch_exec_sandbox "$1" cp --silent -- "$2"`,
+      'cp-test',
+      fakeNono,
+      runtime,
+    ], {
+      env: {
+        ...process.env,
+        HOME: home,
+        TMPDIR: temp + '/',
+        NONO_GITHUB_SSH_ACCOUNTS: undefined,
+        ...extra,
+      },
+      encoding: 'utf8',
+      timeout: 15_000,
+    });
+
+  const plain = invoke();
+  assert.equal(plain.status, 0, plain.stderr);
+  assert.deepEqual(plain.stdout.split('\0'), [
+    'run',
+    '--profile',
+    'pi',
+    '--allow-cwd',
+    '--silent',
+    '--',
+    runtime,
+    '',
+  ]);
+
+  const scoped = invoke({NONO_GITHUB_SSH_ACCOUNTS: 'github.com=test'});
+  assert.equal(scoped.status, 0, scoped.stderr);
+  assert.deepEqual(scoped.stdout.split('\0'), [
+    'run',
+    '--profile',
+    join(home, 'cp-github.json'),
+    '--allow-cwd',
+    '--silent',
+    '--',
+    runtime,
+    '',
+  ]);
+  void run;
 });
 
 test('Pi launcher leaves non-Darwin launches alone', (t) => {
@@ -240,7 +529,11 @@ test('PATH wrappers use the managed runtime when PI_REAL_BIN is unset or empty',
         assert.equal(result.status, 0, result.stderr);
         const output = result.stdout.split('\0');
         if (launcher === 'pi' && FIXTURE_OS === 'Darwin') {
-          assert.deepEqual(output.slice(8), [runtime, ...args, '']);
+          assert.deepEqual(output.slice(output.indexOf('--') + 1), [
+            runtime,
+            ...args,
+            '',
+          ]);
         } else {
           assert.deepEqual(output, ['pi', ...args, '']);
         }
@@ -260,7 +553,11 @@ test('PATH wrappers honor an explicit runtime on Darwin and Linux', (t) => {
       assert.equal(result.status, 0, result.stderr);
       const output = result.stdout.split('\0');
       if (launcher === 'pi' && FIXTURE_OS === 'Darwin') {
-        assert.deepEqual(output.slice(8), [PI_REAL_BIN, ...args, '']);
+        assert.deepEqual(output.slice(output.indexOf('--') + 1), [
+          PI_REAL_BIN,
+          ...args,
+          '',
+        ]);
       } else {
         assert.deepEqual(output, ['custom', ...args, '']);
       }
@@ -371,19 +668,26 @@ test('nono permits per-task socket IPC but denies sockets outside the root', {
   const {temp, root, run} = fixture(t);
   const setup = run();
   assert.equal(setup.status, 0, setup.stderr);
-  const source = renderFixtureProfile();
-  const fullProfilePath = join(temp, 'full.jsonc');
-  writeFileSync(fullProfilePath, source);
-  const validation = spawnSync(
-    'nono',
-    ['profile', 'validate', fullProfilePath],
-    {
-      encoding: 'utf8',
-      timeout: 10_000,
-    },
-  );
-  assert.equal(validation.status, 0, validation.stderr);
-  const profile = JSON.parse(stripJsoncLineComments(source));
+  const profilesDir = join(temp, 'config/nono/profiles');
+  mkdirSync(profilesDir, {recursive: true});
+  const sandboxSource = renderFixtureSandboxProfile();
+  const sandboxPath = join(profilesDir, 'pi-sandbox.jsonc');
+  const fullProfilePath = join(profilesDir, 'pi.jsonc');
+  writeFileSync(sandboxPath, sandboxSource);
+  writeFileSync(fullProfilePath, renderFixtureProfile());
+  for (const file of [sandboxPath, fullProfilePath]) {
+    const validation = spawnSync(
+      'nono',
+      ['profile', 'validate', file],
+      {
+        env: {...process.env, XDG_CONFIG_HOME: join(temp, 'config')},
+        encoding: 'utf8',
+        timeout: 10_000,
+      },
+    );
+    assert.equal(validation.status, 0, validation.stderr);
+  }
+  const profile = JSON.parse(stripJsoncLineComments(sandboxSource));
   const profilePath = join(temp, 'socket.json');
   // Keep the real root/grant/environment contract, without credential routes
   // or unrelated user-specific filesystem grants from the full profile.
@@ -464,21 +768,19 @@ test('nono permits per-task socket IPC but denies sockets outside the root', {
   assert.equal(statSync(root).mode & 0o777, 0o700);
 });
 
-test('Pi profile exports the short socket root and grants only its subtree', () => {
-  for (const metadata of [null, undefined]) {
-    const profile = JSON.parse(
-      stripJsoncLineComments(renderFixtureProfile(metadata)),
-    );
-    assert.equal(
-      profile.environment.set_vars.PI_SUBAGENT_SOCKET_ROOT,
-      '$TMPDIR/pi-sockets',
-    );
-    assert.deepEqual(profile.filesystem.unix_socket_subtree_bind, [
-      '$TMPDIR/pi-sockets',
-    ]);
-    assert.equal(
-      profile.environment.set_vars.XDG_STATE_HOME,
-      '$TMPDIR/nono-pi/state',
-    );
-  }
+test('Pi sandbox profile exports the short socket root and grants only its subtree', () => {
+  const profile = JSON.parse(
+    stripJsoncLineComments(renderFixtureSandboxProfile()),
+  );
+  assert.equal(
+    profile.environment.set_vars.PI_SUBAGENT_SOCKET_ROOT,
+    '$TMPDIR/pi-sockets',
+  );
+  assert.deepEqual(profile.filesystem.unix_socket_subtree_bind, [
+    '$TMPDIR/pi-sockets',
+  ]);
+  assert.equal(
+    profile.environment.set_vars.XDG_STATE_HOME,
+    '$TMPDIR/nono-pi/state',
+  );
 });

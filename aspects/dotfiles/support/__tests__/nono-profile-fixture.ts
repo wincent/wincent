@@ -15,6 +15,21 @@ export const profileTemplate: string = readFileSync(
   ),
   'utf8',
 );
+export const sandboxProfileTemplate: string = readFileSync(
+  new URL(
+    '../../templates/.config/nono/profiles/pi-sandbox.jsonc.erb',
+    import.meta.url,
+  ),
+  'utf8',
+);
+
+export function renderFixtureSandboxProfile(): string {
+  return fill(compile(sandboxProfileTemplate), {
+    variables: {
+      figManaged: 'Managed by Fig (test fixture)',
+    },
+  });
+}
 
 export function renderFixtureProfile(
   metadata: AtlassianMetadata | null = fixtureMetadata,

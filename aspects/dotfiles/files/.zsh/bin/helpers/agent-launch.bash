@@ -60,6 +60,7 @@ agent_launch_exec_sandbox() {
 agent_launch_apply_proxy_env() {
   local helper="$1" github_layer generation proxy_env
   local github_args=()
+  proxy_generation=
   if [ -n "${NONO_GITHUB_SSH_ACCOUNTS:-}" ]; then
     github_layer="$("$HOME/.zsh/bin/github-proxy-layer" "$PWD")" || return $?
     if [ -n "$github_layer" ]; then
@@ -68,6 +69,37 @@ agent_launch_apply_proxy_env() {
   fi
   # Lease for the launcher PID, which the runtime inherits through exec.
   generation="$("$helper" ${github_args[@]+"${github_args[@]}"} acquire "$$")" || return $?
+  if [ -z "$generation" ]; then
+    printf '%s: nono-proxy did not return a generation\n' "${0##*/}" >&2
+    return 1
+  fi
   proxy_env="$("$helper" --generation "$generation" env)" || return $?
-  eval "$proxy_env"
+  eval "$proxy_env" || return $?
+  proxy_generation="$generation"
+}
+
+agent_launch_exec_proxied_sandbox() {
+  local nono="$1" log_kind="$2" helper=nono-proxy proxy_port
+  shift 2
+
+  agent_launch_apply_proxy_env "$helper" || return $?
+  proxy_port="$("$helper" --generation "$proxy_generation" port)" || return $?
+  if [[ ! $proxy_port =~ ^[1-9][0-9]{0,4}$ ]] || (( proxy_port > 65535 )); then
+    printf '%s: invalid nono-proxy port\n' "${0##*/}" >&2
+    return 1
+  fi
+  if [[ ${NODE_EXTRA_CA_CERTS:-} != /* || ${SSL_CERT_FILE:-} != /* ]]; then
+    printf '%s: nono-proxy CA certificate paths must be absolute\n' "${0##*/}" >&2
+    return 1
+  fi
+
+  # Keep nono's stderr logs off the TUI. Export after nono-proxy calls so the
+  # per-PID log path neither perturbs generation hashing nor redirects the
+  # host proxy's own log output. $$ becomes nono's PID after exec.
+  export NONO_LOG_FILE="${NONO_LOG_FILE:-${TMPDIR%/}/nono-$log_kind-$$.log}"
+  exec "$nono" run --profile pi-sandbox --allow-cwd \
+    --block-net --open-port "$proxy_port" \
+    --read-file "$NODE_EXTRA_CA_CERTS" \
+    --read-file "$SSL_CERT_FILE" \
+    "$@"
 }
