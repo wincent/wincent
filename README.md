@@ -240,8 +240,7 @@ A fresh clone from the public GitHub URL can be installed before any private con
 2. Open and sign in to 1Password, then enable **Integrate with 1Password CLI** in its Developer settings.
 3. Run `bin/decrypt` for the remaining encrypted dotfiles (see "Encrypted files" below for more details).
 4. Rerun `./install dotfiles` to install the now-available private configuration.
-5. On macOS, run `nono-proxy stop` after reinstalling so the next unsandboxed agent launch or `sb ssh` connection starts the proxy with the updated profile. Repeat this whenever the proxy profile or credentials change; opening a fresh shell alone does not reload a running proxy.
-6. Start a fresh shell/session to pick up updated exports. Sandboxed agents also need a fresh sandbox to pick up profile changes.
+5. Start a fresh shell/session to pick up updated exports. On macOS, the next `pi`, `pi-naked`, `cp-agent-proxy`, or `sb ssh` launch automatically starts a new `nono-proxy` generation whenever the installed profile or proxy state changes; existing sessions keep their old generation and sandbox until restarted. Use `nono-proxy status` to inspect running generations, `nono-proxy gc` to reap idle ones, and `nono-proxy stop` to tear them down immediately (for example, after rotating a secret value in place in 1Password).
 
 ### Encrypted files
 
