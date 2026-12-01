@@ -1,0 +1,160 @@
+#!/bin/bash
+#
+# Run local equivalents of the GitHub Actions jobs in `.github/workflows/ci.yml`.
+#
+# Usage:
+#
+#   bin/ci [options] [job...]
+#
+# With no job arguments, runs all jobs and reports a summary at the end.
+
+set -o pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
+
+source "$REPO_ROOT/bin/common"
+
+ALL_JOBS=(
+  check-licenses
+  check-lockfile
+  dprint
+  stylua
+  test
+)
+
+usage() {
+  cat <<'EOF'
+Usage: bin/ci [options] [job...]
+
+Run local equivalents of the GitHub Actions jobs in .github/workflows/ci.yml.
+
+Options:
+  -l, --list    List available jobs
+  -q, --quiet   Reduce log verbosity
+      --debug   Increase log verbosity
+  -h, --help    Show this help message
+
+Jobs:
+  check-licenses  Verify dependency license symlinks (bin/check-licenses)
+  check-lockfile  Verify package-lock.json matches package.json (non-destructive)
+  dprint          Check formatting with dprint
+  stylua          Check Lua formatting with stylua
+  test            Generate types and run the test suite (bin/typegen + bin/test)
+EOF
+}
+
+job_check_licenses() {
+  bin/check-licenses
+}
+
+job_check_lockfile() {
+  # Dry-run offline check catches package.json / package-lock.json drift
+  # without wiping node_modules or requiring network access.
+  bin/npm clean-install --dry-run --offline
+}
+
+job_dprint() {
+  bin/npm exec dprint -- check
+}
+
+job_stylua() {
+  if ! command -v stylua >/dev/null 2>&1; then
+    log_error "stylua is not installed"
+    return 1
+  fi
+  stylua --allow-hidden --check .
+}
+
+job_test() {
+  bin/typegen && bin/test
+}
+
+run_job() {
+  local job="$1"
+  case "$job" in
+    check-licenses) job_check_licenses ;;
+    check-lockfile) job_check_lockfile ;;
+    dprint) job_dprint ;;
+    stylua) job_stylua ;;
+    test) job_test ;;
+    *)
+      log_error "Unknown job: $job (run 'bin/ci --list' to see available jobs)"
+      return 2
+      ;;
+  esac
+}
+
+JOBS=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    -l|--list)
+      printf '%s\n' "${ALL_JOBS[@]}"
+      exit 0
+      ;;
+    -q|--quiet|--debug)
+      # Already handled by bin/common.
+      shift
+      ;;
+    --)
+      shift
+      while [ $# -gt 0 ]; do
+        JOBS+=("$1")
+        shift
+      done
+      ;;
+    -*)
+      log_error "Unknown option: $1"
+      usage >&2
+      exit 2
+      ;;
+    *)
+      JOBS+=("$1")
+      shift
+      ;;
+  esac
+done
+
+if [ "${#JOBS[@]}" -eq 0 ]; then
+  JOBS=("${ALL_JOBS[@]}")
+fi
+
+# Validate requested job names before running anything.
+for job in "${JOBS[@]}"; do
+  found=0
+  for known in "${ALL_JOBS[@]}"; do
+    if [ "$job" = "$known" ]; then
+      found=1
+      break
+    fi
+  done
+  if [ "$found" -eq 0 ]; then
+    log_error "Unknown job: $job (run 'bin/ci --list' to see available jobs)"
+    exit 2
+  fi
+done
+
+PASSED=()
+FAILED=()
+
+for job in "${JOBS[@]}"; do
+  log_info "=== Running job: $job ==="
+  if run_job "$job"; then
+    log_notice "PASS: $job"
+    PASSED+=("$job")
+  else
+    log_error "FAIL: $job"
+    FAILED+=("$job")
+  fi
+done
+
+echo >&2
+log_info "Summary: ${#PASSED[@]} passed, ${#FAILED[@]} failed"
+if [ "${#FAILED[@]}" -gt 0 ]; then
+  log_error "Failed jobs: ${FAILED[*]}"
+  exit 1
+fi
