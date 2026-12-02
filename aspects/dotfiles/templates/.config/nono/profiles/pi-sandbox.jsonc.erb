@@ -29,15 +29,22 @@
 
   "environment": {
     "set_vars": {
-      // Keep sandboxed agent state separate (don't commingle with non-sandboxed
-      // state in "~/.local/state", "~/.cache", or "~/Library/Caches/").
-      "DPRINT_CACHE_DIR": "$TMPDIR/nono-pi/cache/dprint",
+      // Keep sandboxed caches and state separate from host directories
+      // ("~/.cache", "~/.local/state", "~/Library/Caches") while persisting
+      // across $TMPDIR cleanup and reboots.
+      "DPRINT_CACHE_DIR": "$HOME/.cache/nono-pi/dprint",
       // gh expects to be able to read its config even with a token env var.
       // Give the child its own location; host capture keeps its own env.
       "GH_CONFIG_DIR": "$TMPDIR/nono-pi/gh",
-      "GOCACHE": "$TMPDIR/nono-pi/cache/go-build",
-      "XDG_CACHE_HOME": "$TMPDIR/nono-pi/cache",
-      "XDG_STATE_HOME": "$TMPDIR/nono-pi/state",
+      "GOCACHE": "$HOME/.cache/nono-pi/go-build",
+      "GOMODCACHE": "$HOME/.cache/nono-pi/go-mod",
+      "GOPATH": "$HOME/.cache/nono-pi/gopath",
+      // Hydrate Go modules offline from the host's download cache (read-only);
+      // modules remain verified against each repo's go.sum.
+      "GOPROXY": "file://$HOME/code/go/pkg/mod/cache/download",
+      "GOSUMDB": "off",
+      "XDG_CACHE_HOME": "$HOME/.cache/nono-pi",
+      "XDG_STATE_HOME": "$HOME/.local/state/nono-pi",
 
       // Socket path limits are tighter than filesystem path limits. The pi wrapper
       // creates this private root before nono resolves the matching grant.
@@ -48,6 +55,12 @@
   "filesystem": {
     // Read+write.
     "allow": [
+      // Persistent sandbox-only caches and state (isolated from host
+      // "~/.cache" and "~/.local/state"). Pre-created by ./install dotfiles
+      // because nono skips absent directories in `filesystem.allow`.
+      "~/.cache/nono-pi",
+      "~/.local/state/nono-pi",
+
       // Runtime history only, never the parent agent directory. Installed Pi
       // configuration is copied out of the checkout by ./install dotfiles.
       "~/.pi/agent/sessions",
@@ -100,6 +113,10 @@
 
       // Node (via `n`) and the locked Pi runtime (via dotfiles provisioning).
       "~/n",
+
+      // Host Go module download cache (matching GOPATH=~/code/go) for offline
+      // module hydration via GOPROXY=file://...; harmlessly skipped if absent.
+      "~/code/go/pkg/mod/cache/download",
 
       "~/.local/share/agents/wincent-agent-plugins",
       "~/.config/git",

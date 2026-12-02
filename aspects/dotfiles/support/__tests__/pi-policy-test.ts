@@ -110,6 +110,59 @@ test('pi-sandbox grants read-only access to an optional external Git hooks direc
   }
 });
 
+test('pi-sandbox isolates persistent caches and state under dedicated nono-pi directories', () => {
+  const expectedEnv: Record<string, string> = {
+    DPRINT_CACHE_DIR: '$HOME/.cache/nono-pi/dprint',
+    GOCACHE: '$HOME/.cache/nono-pi/go-build',
+    GOMODCACHE: '$HOME/.cache/nono-pi/go-mod',
+    GOPATH: '$HOME/.cache/nono-pi/gopath',
+    GOPROXY: 'file://$HOME/code/go/pkg/mod/cache/download',
+    GOSUMDB: 'off',
+    XDG_CACHE_HOME: '$HOME/.cache/nono-pi',
+    XDG_STATE_HOME: '$HOME/.local/state/nono-pi',
+  };
+  for (const [name, expected] of Object.entries(expectedEnv)) {
+    const actual: string = sandboxProfile.environment.set_vars[name];
+    assert.equal(actual, expected, `${name} mismatch`);
+    assert.ok(
+      !actual.includes('~'),
+      `${name} must use $HOME rather than literal '~': ${actual}`,
+    );
+  }
+  assert.ok(sandboxProfile.filesystem.allow.includes('~/.cache/nono-pi'));
+  assert.ok(sandboxProfile.filesystem.allow.includes('~/.local/state/nono-pi'));
+
+  const normalizeHome = (p: string) => p.replace(/^\$HOME(?=\/|$)/, '~');
+  const broadRoots = new Set(['~', '~/.cache', '~/.local', '~/.local/state']);
+  for (const field of ['allow', 'allow_file', 'read', 'read_file']) {
+    for (const entry of sandboxProfile.filesystem[field]) {
+      const normalized = normalizeHome(entry).replace(/\/+$/, '');
+      assert.ok(
+        !broadRoots.has(normalized),
+        `${field} must not grant broad parent directory: ${entry}`,
+      );
+    }
+  }
+});
+
+test('pi-sandbox grants read-only access to the host Go module download cache', () => {
+  const downloadCache = '~/code/go/pkg/mod/cache/download';
+  const normalizeHome = (p: string) =>
+    p.replace(/^\$HOME(?=\/|$)/, '~').replace(/\/+$/, '');
+  assert.ok(sandboxProfile.filesystem.read.includes(downloadCache));
+  for (const field of ['allow', 'allow_file']) {
+    for (const entry of sandboxProfile.filesystem[field]) {
+      const normalized = normalizeHome(entry);
+      assert.ok(
+        normalized !== downloadCache &&
+          !downloadCache.startsWith(normalized + '/') &&
+          !normalized.startsWith(downloadCache + '/'),
+        `${field} must not grant write access to ${downloadCache}: ${entry}`,
+      );
+    }
+  }
+});
+
 // Opt in on a trusted macOS host. The fixture MUST NOT live under /tmp or
 // TMPDIR: default writable temp grants would hide a broken Pi policy.
 test(

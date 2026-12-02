@@ -781,6 +781,6 @@ test('Pi sandbox profile exports the short socket root and grants only its subtr
   ]);
   assert.equal(
     profile.environment.set_vars.XDG_STATE_HOME,
-    '$TMPDIR/nono-pi/state',
+    '$HOME/.local/state/nono-pi',
   );
 });
