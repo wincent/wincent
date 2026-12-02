@@ -12,7 +12,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import {createServer} from 'node:net';
-import {tmpdir} from 'node:os';
+import {homedir, tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {test} from 'node:test';
 import {fileURLToPath} from 'node:url';
@@ -660,58 +660,67 @@ test('Control Plane sandbox refuses to launch directly even with valid IPC', asy
 });
 
 // Opt in on a trusted macOS host. No credentials or remote services are used.
-test('nono permits per-task socket IPC but denies sockets outside the root', {
-  skip: process.platform !== 'darwin' ||
-    process.env.NONO_SUBAGENT_INTEGRATION !== '1',
-  timeout: 30_000,
-}, (t) => {
-  const {temp, root, run} = fixture(t);
-  const setup = run();
-  assert.equal(setup.status, 0, setup.stderr);
-  const profilesDir = join(temp, 'config/nono/profiles');
-  mkdirSync(profilesDir, {recursive: true});
-  const sandboxSource = renderFixtureSandboxProfile();
-  const sandboxPath = join(profilesDir, 'pi-sandbox.jsonc');
-  const fullProfilePath = join(profilesDir, 'pi.jsonc');
-  writeFileSync(sandboxPath, sandboxSource);
-  writeFileSync(fullProfilePath, renderFixtureProfile());
-  for (const file of [sandboxPath, fullProfilePath]) {
-    const validation = spawnSync(
-      'nono',
-      ['profile', 'validate', file],
-      {
-        env: {...process.env, XDG_CONFIG_HOME: join(temp, 'config')},
-        encoding: 'utf8',
-        timeout: 10_000,
-      },
+test(
+  'nono permits per-task and scratch socket IPC but denies sockets outside granted roots',
+  {
+    skip: process.platform !== 'darwin' ||
+      process.env.NONO_SUBAGENT_INTEGRATION !== '1',
+    timeout: 30_000,
+  },
+  (t) => {
+    const {temp, root, run} = fixture(t);
+    const testHome = mkdtempSync(join(homedir(), '.pi-socket-test-'));
+    t.after(() => rmSync(testHome, {recursive: true, force: true}));
+    const socketScratch = join(testHome, '.local/run/nono-pi');
+    mkdirSync(socketScratch, {recursive: true, mode: 0o700});
+    chmodSync(socketScratch, 0o700);
+    const setup = run();
+    assert.equal(setup.status, 0, setup.stderr);
+    const profilesDir = join(temp, 'config/nono/profiles');
+    mkdirSync(profilesDir, {recursive: true});
+    const sandboxSource = renderFixtureSandboxProfile();
+    const sandboxPath = join(profilesDir, 'pi-sandbox.jsonc');
+    const fullProfilePath = join(profilesDir, 'pi.jsonc');
+    writeFileSync(sandboxPath, sandboxSource);
+    writeFileSync(fullProfilePath, renderFixtureProfile());
+    for (const file of [sandboxPath, fullProfilePath]) {
+      const validation = spawnSync(
+        'nono',
+        ['profile', 'validate', file],
+        {
+          env: {...process.env, XDG_CONFIG_HOME: join(temp, 'config')},
+          encoding: 'utf8',
+          timeout: 10_000,
+        },
+      );
+      assert.equal(validation.status, 0, validation.stderr);
+    }
+    const profile = JSON.parse(stripJsoncLineComments(sandboxSource));
+    const profilePath = join(temp, 'socket.json');
+    // Keep the real root/grant/environment contract, without credential routes
+    // or unrelated user-specific filesystem grants from the full profile.
+    writeFileSync(
+      profilePath,
+      JSON.stringify({
+        extends: profile.extends,
+        groups: profile.groups,
+        environment: profile.environment,
+        filesystem: {
+          allow: profile.filesystem.allow.filter((entry: string) =>
+            entry === '~/.local/run/nono-pi'
+          ),
+          read: [dirname(process.execPath)],
+          unix_socket_subtree_bind: profile.filesystem.unix_socket_subtree_bind,
+        },
+      }),
     );
-    assert.equal(validation.status, 0, validation.stderr);
-  }
-  const profile = JSON.parse(stripJsoncLineComments(sandboxSource));
-  const profilePath = join(temp, 'socket.json');
-  // Keep the real root/grant/environment contract, without credential routes
-  // or unrelated user-specific filesystem grants from the full profile.
-  writeFileSync(
-    profilePath,
-    JSON.stringify({
-      extends: profile.extends,
-      groups: profile.groups,
-      environment: profile.environment,
-      filesystem: {
-        read: [dirname(process.execPath)],
-        unix_socket_subtree_bind: profile.filesystem.unix_socket_subtree_bind,
-      },
-    }),
-  );
-  const probe = `
+    const probe = `
     const assert = require('node:assert/strict');
     const {mkdtempSync, rmSync} = require('node:fs');
     const {createServer, createConnection} = require('node:net');
     const {join} = require('node:path');
-    async function main() {
-      const root = process.env.PI_SUBAGENT_SOCKET_ROOT;
-      assert.equal(root, join(process.env.TMPDIR, 'pi-sockets'));
-      const task = mkdtempSync(join(root, 't-'));
+    async function assertSocketIpc(base) {
+      const task = mkdtempSync(join(base, 't-'));
       const socket = join(task, 's');
       assert.ok(Buffer.byteLength(socket) < 104);
       const server = createServer(peer => peer.end('ok'));
@@ -731,44 +740,61 @@ test('nono permits per-task socket IPC but denies sockets outside the root', {
         await new Promise(resolve => server.close(resolve));
         rmSync(task, {recursive: true, force: true});
       }
+    }
+    async function assertSocketDenied(socketPath) {
       const denied = createServer();
       await new Promise((resolve, reject) => {
         denied.once('error', error => {
           assert.equal(error.code, 'EPERM');
           resolve();
         });
-        denied.listen(join(process.env.TMPDIR, 'outside.sock'), () => {
+        denied.listen(socketPath, () => {
           denied.close();
-          reject(new Error('unexpected socket permission outside root'));
+          reject(new Error('unexpected socket permission outside root: ' + socketPath));
         });
       });
-      console.log('socket IPC allowed inside root; denied outside');
+    }
+    async function main() {
+      const root = process.env.PI_SUBAGENT_SOCKET_ROOT;
+      assert.equal(root, join(process.env.TMPDIR, 'pi-sockets'));
+      await assertSocketIpc(root);
+      const scratch = process.env.SOCKET_TMPDIR;
+      assert.equal(scratch, join(process.env.HOME, '.local/run/nono-pi'));
+      await assertSocketIpc(scratch);
+      await assertSocketDenied(join(process.env.TMPDIR, 'outside.sock'));
+      await assertSocketDenied(join(process.env.HOME, '.local/run/outside.sock'));
+      await assertSocketDenied('/tmp/pi-socket-outside-' + process.pid + '.sock');
+      console.log('socket IPC allowed inside roots; denied outside');
     }
     main().catch(error => { console.error(error); process.exitCode = 1; });
   `;
-  const result = spawnSync('nono', [
-    'run',
-    '--profile',
-    profilePath,
-    '--block-net',
-    '--no-audit',
-    '--no-rollback',
-    '--no-diagnostics',
-    '--',
-    process.execPath,
-    '-e',
-    probe,
-  ], {
-    env: {...process.env, TMPDIR: temp},
-    encoding: 'utf8',
-    timeout: 15_000,
-  });
-  assert.equal(result.status, 0, result.stderr + result.stdout);
-  assert.match(result.stdout, /socket IPC allowed inside root; denied outside/);
-  assert.equal(statSync(root).mode & 0o777, 0o700);
-});
+    const result = spawnSync('nono', [
+      'run',
+      '--profile',
+      profilePath,
+      '--block-net',
+      '--no-audit',
+      '--no-rollback',
+      '--no-diagnostics',
+      '--',
+      process.execPath,
+      '-e',
+      probe,
+    ], {
+      env: {...process.env, HOME: testHome, TMPDIR: temp},
+      encoding: 'utf8',
+      timeout: 15_000,
+    });
+    assert.equal(result.status, 0, result.stderr + result.stdout);
+    assert.match(
+      result.stdout,
+      /socket IPC allowed inside roots; denied outside/,
+    );
+    assert.equal(statSync(root).mode & 0o777, 0o700);
+  },
+);
 
-test('Pi sandbox profile exports the short socket root and grants only its subtree', () => {
+test('Pi sandbox profile exports socket roots and grants only their subtrees', () => {
   const profile = JSON.parse(
     stripJsoncLineComments(renderFixtureSandboxProfile()),
   );
@@ -776,9 +802,15 @@ test('Pi sandbox profile exports the short socket root and grants only its subtr
     profile.environment.set_vars.PI_SUBAGENT_SOCKET_ROOT,
     '$TMPDIR/pi-sockets',
   );
+  assert.equal(
+    profile.environment.set_vars.SOCKET_TMPDIR,
+    '$HOME/.local/run/nono-pi',
+  );
   assert.deepEqual(profile.filesystem.unix_socket_subtree_bind, [
     '$TMPDIR/pi-sockets',
+    '~/.local/run/nono-pi',
   ]);
+  assert.ok(profile.filesystem.allow.includes('~/.local/run/nono-pi'));
   assert.equal(
     profile.environment.set_vars.XDG_STATE_HOME,
     '$HOME/.local/state/nono-pi',

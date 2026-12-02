@@ -118,6 +118,7 @@ test('pi-sandbox isolates persistent caches and state under dedicated nono-pi di
     GOPATH: '$HOME/.cache/nono-pi/gopath',
     GOPROXY: 'file://$HOME/code/go/pkg/mod/cache/download',
     GOSUMDB: 'off',
+    SOCKET_TMPDIR: '$HOME/.local/run/nono-pi',
     XDG_CACHE_HOME: '$HOME/.cache/nono-pi',
     XDG_STATE_HOME: '$HOME/.local/state/nono-pi',
   };
@@ -130,10 +131,17 @@ test('pi-sandbox isolates persistent caches and state under dedicated nono-pi di
     );
   }
   assert.ok(sandboxProfile.filesystem.allow.includes('~/.cache/nono-pi'));
+  assert.ok(sandboxProfile.filesystem.allow.includes('~/.local/run/nono-pi'));
   assert.ok(sandboxProfile.filesystem.allow.includes('~/.local/state/nono-pi'));
 
   const normalizeHome = (p: string) => p.replace(/^\$HOME(?=\/|$)/, '~');
-  const broadRoots = new Set(['~', '~/.cache', '~/.local', '~/.local/state']);
+  const broadRoots = new Set([
+    '~',
+    '~/.cache',
+    '~/.local',
+    '~/.local/run',
+    '~/.local/state',
+  ]);
   for (const field of ['allow', 'allow_file', 'read', 'read_file']) {
     for (const entry of sandboxProfile.filesystem[field]) {
       const normalized = normalizeHome(entry).replace(/\/+$/, '');
@@ -142,6 +150,35 @@ test('pi-sandbox isolates persistent caches and state under dedicated nono-pi di
         `${field} must not grant broad parent directory: ${entry}`,
       );
     }
+  }
+});
+
+test('pi-sandbox grants a short-path socket scratch directory without widening /tmp or ~/.local', () => {
+  assert.equal(
+    sandboxProfile.environment.set_vars.SOCKET_TMPDIR,
+    '$HOME/.local/run/nono-pi',
+  );
+  assert.ok(sandboxProfile.filesystem.allow.includes('~/.local/run/nono-pi'));
+  assert.deepEqual(sandboxProfile.filesystem.unix_socket_subtree_bind, [
+    '$TMPDIR/pi-sockets',
+    '~/.local/run/nono-pi',
+  ]);
+
+  const normalizeHome = (p: string) =>
+    p.replace(/^\$HOME(?=\/|$)/, '~').replace(/\/+$/, '');
+  const forbiddenSocketRoots = new Set([
+    '/tmp',
+    '/private/tmp',
+    '$TMPDIR',
+    '~',
+    '~/.local',
+    '~/.local/run',
+  ]);
+  for (const entry of sandboxProfile.filesystem.unix_socket_subtree_bind) {
+    assert.ok(
+      !forbiddenSocketRoots.has(normalizeHome(entry)),
+      `unix_socket_subtree_bind must not widen socket binds to ${entry}`,
+    );
   }
 });
 

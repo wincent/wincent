@@ -43,6 +43,11 @@
       // modules remain verified against each repo's go.sum.
       "GOPROXY": "file://$HOME/code/go/pkg/mod/cache/download",
       "GOSUMDB": "off",
+      // Short-path scratch root for sandboxed test suites that bind Unix
+      // domain sockets (e.g. disposable gpg-agent fixtures): /tmp blocks Unix
+      // sockets, canonical macOS $TMPDIR paths can exceed sun_path limits, and
+      // this stays isolated from Pi's subagent IPC bus.
+      "SOCKET_TMPDIR": "$HOME/.local/run/nono-pi",
       "XDG_CACHE_HOME": "$HOME/.cache/nono-pi",
       "XDG_STATE_HOME": "$HOME/.local/state/nono-pi",
 
@@ -55,10 +60,12 @@
   "filesystem": {
     // Read+write.
     "allow": [
-      // Persistent sandbox-only caches and state (isolated from host
-      // "~/.cache" and "~/.local/state"). Pre-created by ./install dotfiles
-      // because nono skips absent directories in `filesystem.allow`.
+      // Persistent sandbox-only caches, runtime sockets, and state (isolated
+      // from host "~/.cache", "~/.local/run", and "~/.local/state").
+      // Pre-created by ./install dotfiles because nono skips absent directories
+      // in `filesystem.allow`.
       "~/.cache/nono-pi",
+      "~/.local/run/nono-pi",
       "~/.local/state/nono-pi",
 
       // Runtime history only, never the parent agent directory. Installed Pi
@@ -147,9 +154,15 @@
       "$NONO_GIT_HOOKS_PATH"
     ],
 
-    // Each subagent binds a socket inside a private per-task directory.
-    // Permit local IPC only in this subtree, not throughout $TMPDIR.
-    "unix_socket_subtree_bind": ["$TMPDIR/pi-sockets"],
+    // Permit local Unix-socket binds only in dedicated subtrees, never
+    // throughout $TMPDIR or /tmp:
+    // - `$TMPDIR/pi-sockets`: Pi subagent per-task IPC bus.
+    // - `~/.local/run/nono-pi`: short-path scratch root (`SOCKET_TMPDIR`) for
+    //   sandboxed test fixtures (e.g. disposable gpg-agent).
+    "unix_socket_subtree_bind": [
+      "$TMPDIR/pi-sockets",
+      "~/.local/run/nono-pi"
+    ],
 
     "unix_socket": [
       // Needed for `clip` and `notify` to reach clipper.

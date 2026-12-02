@@ -205,6 +205,12 @@ task('create symlinks', async () => {
 task('make Pi directories', async () => {
   await file({path: '~/.cache', state: 'directory'});
   await file({
+    path: '~/.local/run',
+    recurse: true,
+    skip: '~',
+    state: 'directory',
+  });
+  await file({
     path: '~/.local/state',
     recurse: true,
     skip: '~',
@@ -214,6 +220,7 @@ task('make Pi directories', async () => {
   for (
     const directory of [
       '.cache/nono-pi',
+      '.local/run/nono-pi',
       '.local/state/nono-pi',
       '.pi',
       '.pi/agent',

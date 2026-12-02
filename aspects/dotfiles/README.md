@@ -22,9 +22,13 @@ This applies to both `pi` and `pi-naked`: children share the controller's proxy 
 
 Before starting nono, `pi` creates `$TMPDIR/pi-sockets`, checks that it is an owned directory rather than a symlink, and sets its mode to `0700`. This runs on every sandboxed launch because the temporary directory can be cleared. If `TMPDIR` is unset or empty, the launcher exports `/tmp` as the fallback. Invalid paths or setup failures abort launch. Direct Pi launches, including the existing Linux VM path, are unchanged.
 
-The Pi profile exports `PI_SUBAGENT_SOCKET_ROOT=$TMPDIR/pi-sockets` and grants `filesystem.unix_socket_subtree_bind` only for that subtree. The subagent extension must allocate a short, private per-task directory beneath this root and pass the complete socket path to its child via `PI_SUBAGENT_SOCKET_PATH`. `PI_SUBAGENT_BUS_DIR` continues to identify the existing task artifact directory; logs and reports stay under `XDG_STATE_HOME`. The extension owns per-task socket cleanup, not deletion of the shared root. This separates short-lived IPC from retained artifacts and avoids macOS Unix-socket path-length limits without granting socket access throughout the temporary directory.
+The Pi profile exports `PI_SUBAGENT_SOCKET_ROOT=$TMPDIR/pi-sockets` and grants `filesystem.unix_socket_subtree_bind` for that subtree (plus a separate scratch root for test fixtures below). The subagent extension must allocate a short, private per-task directory beneath this root and pass the complete socket path to its child via `PI_SUBAGENT_SOCKET_PATH`. `PI_SUBAGENT_BUS_DIR` continues to identify the existing task artifact directory; logs and reports stay under `XDG_STATE_HOME`. The extension owns per-task socket cleanup, not deletion of the shared root. This separates short-lived IPC from retained artifacts and avoids macOS Unix-socket path-length limits without granting socket access throughout the temporary directory.
 
 Run `./install dotfiles`, validate with `nono profile validate pi`, and start a new session using `pi` to activate the policy. This requires the corresponding socket-location support in the subagent extension; the policy alone does not fix extensions that still bind sockets beside their task logs.
+
+## Socket scratch directory in nono
+
+`./install dotfiles` pre-creates `~/.local/run/nono-pi` (mode `0700`), and the Pi sandbox profile exports `SOCKET_TMPDIR=$HOME/.local/run/nono-pi` with read-write (`filesystem.allow`) and `filesystem.unix_socket_subtree_bind` grants scoped strictly to that directory. This gives sandboxed test suites (such as disposable `gpg-agent` fixtures) a short-path Unix-socket root that stays well under macOS's 104-byte `sockaddr_un.sun_path` limit, avoids widening `/tmp` or `~/.local`, and remains isolated from Pi's `$TMPDIR/pi-sockets` subagent IPC bus. Run `./install dotfiles`, validate with `nono profile validate pi`, and start a new `pi` session to activate it.
 
 ## Mistral OCR proxy route
 
