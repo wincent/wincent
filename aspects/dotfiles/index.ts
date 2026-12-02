@@ -3,6 +3,7 @@ import * as fs from 'fig/fs.ts';
 import mergePaths from 'fig/mergePaths.ts';
 
 import {
+  attributes,
   backup,
   command,
   fail,
@@ -40,14 +41,27 @@ variables(async ({hostHandle}) => {
     is('work') ? resource.file('.pi/agent/settings-work.json') : null,
   );
 
+  // These are the personal dotfiles of Greg Hurrell, so only set up
+  // "wincent" GitHub handle if identity is "wincent".
+  const gitHubUsername = is('wincent') ? 'wincent' : '';
+
+  // eg. "wincent/*", "greg-hurrell/*" etc.
+  const gitBranchPatterns = [
+    ...new Set(
+      [
+        gitHubUsername,
+        attributes.username,
+        attributes.username.replaceAll('.', '-'),
+      ].filter(Boolean),
+    ),
+  ].map((prefix) => `'${prefix}/*'`);
+
   return {
     dockerConfig: JSON.stringify(dockerConfig, null, 2),
     piConfig: JSON.stringify(piConfig, null, 2),
+    gitBranchPatterns,
     gitHostSpecificInclude: `host/${hostHandle}`,
-
-    // These are the personal dotfiles of Greg Hurrell, so only set up
-    // "wincent" GitHub handle if identity is "wincent".
-    gitHubUsername: is('wincent') ? 'wincent' : '',
+    gitHubUsername,
 
     sbVmImage: is('wincent')
       ? 'ghcr.io/wincent/wincent-base:latest'
