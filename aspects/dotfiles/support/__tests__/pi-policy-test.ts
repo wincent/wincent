@@ -112,6 +112,7 @@ test('pi-sandbox grants read-only access to an optional external Git hooks direc
 
 test('pi-sandbox isolates persistent caches and state under dedicated nono-pi directories', () => {
   const expectedEnv: Record<string, string> = {
+    CARGO_HOME: '$HOME/.cache/nono-pi/cargo',
     DPRINT_CACHE_DIR: '$HOME/.cache/nono-pi/dprint',
     GOCACHE: '$HOME/.cache/nono-pi/go-build',
     GOMODCACHE: '$HOME/.cache/nono-pi/go-mod',
@@ -130,6 +131,10 @@ test('pi-sandbox isolates persistent caches and state under dedicated nono-pi di
       `${name} must use $HOME rather than literal '~': ${actual}`,
     );
   }
+  assert.equal(
+    sandboxProfile.environment.set_vars.CARGO_NET_OFFLINE,
+    undefined,
+  );
   assert.ok(sandboxProfile.filesystem.allow.includes('~/.cache/nono-pi'));
   assert.ok(sandboxProfile.filesystem.allow.includes('~/.local/run/nono-pi'));
   assert.ok(sandboxProfile.filesystem.allow.includes('~/.local/state/nono-pi'));
@@ -138,6 +143,7 @@ test('pi-sandbox isolates persistent caches and state under dedicated nono-pi di
   const broadRoots = new Set([
     '~',
     '~/.cache',
+    '~/.cargo',
     '~/.local',
     '~/.local/run',
     '~/.local/state',
