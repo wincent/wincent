@@ -3,9 +3,6 @@
 # git-wt: a small helper for the "bare repository + worktrees" layout, similar
 # to the one described in: https://gabri.me/blog/git-worktrees-done-right
 #
-# Layout (note: the bare git data lives directly in `.git`, with no `.bare`
-# directory and no `.git` gitlink file):
-#
 #     project/
 #     ├── .git/      <- the bare repository (core.bare = true)
 #     ├── main/      <- a worktree
