@@ -5,6 +5,7 @@
       ".XCompose",
       ".Xmodmap",
       ".Xresources",
+      ".cargo",
       ".claude",
       ".config/Raycast",
       ".config/alacritty",

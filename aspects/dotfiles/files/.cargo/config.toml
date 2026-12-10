@@ -1,0 +1,3 @@
+[registry]
+# Override with: CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow cargo update -p <crate>
+global-min-publish-age = "7 days"
