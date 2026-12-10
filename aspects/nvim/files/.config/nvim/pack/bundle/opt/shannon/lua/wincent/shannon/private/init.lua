@@ -159,8 +159,11 @@ function M.open(context)
 
   vim.cmd('startinsert')
 
+  local autocmd_buf_key = vim.fn.has('nvim-0.13') == 1 and 'buf' or 'buffer'
+  local keymap_buf_key = vim.fn.has('nvim-0.12') == 1 and 'buf' or 'buffer'
+
   vim.api.nvim_create_autocmd('BufWriteCmd', {
-    buffer = buf,
+    [autocmd_buf_key] = buf,
     callback = function()
       local lines = vim.api.nvim_buf_get_lines(buf, 0, -1, false)
       local text = table.concat(lines, '\n')
@@ -181,7 +184,7 @@ function M.open(context)
         vim.fn.winrestview(view)
       end)
     end
-  end, { buffer = buf })
+  end, { [keymap_buf_key] = buf })
 
   vim.keymap.set({ 'n', 'i' }, '<C-e>', function()
     local view = vim.api.nvim_win_call(parent_win, function()
@@ -191,7 +194,7 @@ function M.open(context)
     vim.api.nvim_win_call(parent_win, function()
       vim.fn.winrestview(view)
     end)
-  end, { buffer = buf })
+  end, { [keymap_buf_key] = buf })
 end
 
 function M.send(context, text)

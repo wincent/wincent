@@ -356,7 +356,11 @@ chooser = {
     )
 
     -- Reserve two lines for statusline and command line.
-    vim.api.nvim_win_set_height(chooser_window, vim.o.lines - 2)
+    if vim.api.nvim_win_resize then
+      vim.api.nvim_win_resize(chooser_window, -1, vim.o.lines - 2)
+    else
+      vim.api.nvim_win_set_height(chooser_window, vim.o.lines - 2)
+    end
 
     -- TODO: only do this if lines actually changed, or selection changed
     chooser.highlight_selection()

@@ -122,8 +122,8 @@
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/command-t",
     "url": "https://github.com/wincent/command-t.git",
     "branch": "main",
-    "previous": "d365f3e3cd7b3f7e21b5dcd08c4e56d753ae7428",
-    "current": "de927255cc32f068e85c007cebbeb90434a10174",
+    "previous": "de927255cc32f068e85c007cebbeb90434a10174",
+    "current": "eaee35579cb58e754e7c53b0da8e7e2f99708b6d",
     "build": "make build"
   },
   "github/wincent/corpus": {
@@ -131,7 +131,7 @@
     "url": "https://github.com/wincent/corpus.git",
     "branch": "main",
     "previous": "ab7e9532c5580386e068fd1d94cf51be80b2b894",
-    "current": "ab7e9532c5580386e068fd1d94cf51be80b2b894"
+    "current": "890d113e4e719bb0a99a6e78eff132e4aa8e4663"
   },
   "github/sindrets/diffview.nvim": {
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/diffview.nvim",
@@ -165,8 +165,8 @@
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/shannon",
     "url": "https://github.com/wincent/shannon.git",
     "branch": "main",
-    "previous": "8713f4b168a630bf7e988d39689f06583ec161d2",
-    "current": "ccb5895d6b023cacb7ee8538feebea9b8ec87243"
+    "previous": "ccb5895d6b023cacb7ee8538feebea9b8ec87243",
+    "current": "41585cc9fbf128cf8b93de25bdccbff47f16630b"
   },
   "github/nvim-mini/mini.ai": {
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/mini.ai",
