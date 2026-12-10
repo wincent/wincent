@@ -33,23 +33,6 @@ local function setup(config)
     end,
   })
 
-  -- TODO: incremental selection: used to configure this with:
-  --
-  --     incremental_selection = {
-  --       -- gnn = init selection
-  --       -- grn = node incremental
-  --       -- grc = scope incremental
-  --       -- grm = node decremental
-  --       -- See: `:h nvim-treesitter-incremental-selection-mod`
-  --       enable = true,
-  --       disable = function(_lang, buffer)
-  --         if require('wincent.nvim.is_large_buffer')(buffer) then
-  --           -- Equivalent to :TSBufDisable incremental_selection.
-  --           return true
-  --         end
-  --       end,
-  --     },
-
   local has_treesitter_textobjects, treesitter_textobjects = pcall(require, 'nvim-treesitter-textobjects')
   if has_treesitter_textobjects then
     treesitter_textobjects.setup({

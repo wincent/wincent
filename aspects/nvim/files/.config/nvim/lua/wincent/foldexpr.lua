@@ -55,6 +55,7 @@ end
 --    :set numberwidth=6
 --
 local foldexpr = function(line_number)
+  line_number = line_number or vim.v.lnum
   local bufnr = vim.api.nvim_get_current_buf()
   if not vim.api.nvim_buf_is_loaded(bufnr) then
     -- Believe it or not, we'll get called before the buffer is loaded, and

@@ -12,7 +12,7 @@ import {
 
 const {is, when} = helpers;
 
-const NEOVIM_VERSION = '0.12.1';
+const NEOVIM_VERSION = '0.13.0';
 const TREE_SITTER_VERSION = '0.26.8';
 
 task('make directories', async () => {

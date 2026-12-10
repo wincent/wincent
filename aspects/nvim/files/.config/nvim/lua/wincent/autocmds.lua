@@ -234,7 +234,7 @@ autocmds.insert_leave = function()
 end
 
 autocmds.text_yank_post = function()
-  vim.hl.on_yank({ higroup = 'Substitute', timeout = 200 })
+  vim.hl.hl_op({ higroup = 'Substitute', timeout = 200 })
 end
 
 autocmds.vim_enter = function()

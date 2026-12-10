@@ -8,6 +8,13 @@ vim.keymap.set('n', '<Leader><Leader>', '<C-^>')
 -- <Leader>g -- git grep for something (mnemonic: [g]it [g]rep).
 vim.keymap.set('n', '<Leader>g', ':VcsJump grep<Space>')
 
+-- Clear multicursors (mnemonic: [m]ulticursor). Neovim's default `<C-l>`
+-- collides with our `<C-l>` -> `<C-w>l` split-navigation mapping.
+vim.keymap.set('n', '<Leader>m', function()
+  local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { silent = true })
+
 vim.keymap.set('n', '<Leader>o', ':only<CR>')
 
 -- <Leader>p -- Show the path of the current file (mnemonic: [p]ath).
@@ -42,14 +49,6 @@ vim.keymap.set('n', '<Leader>zz', function()
   require('wincent.nvim.zap')()
 end, { silent = true })
 
--- Stop annoying paren match highlighting from flashing all over the screen,
--- or start it.
---
--- (mnemonic: [m]atch paren)
-vim.keymap.set('n', '<Leader>m', function()
-  require('wincent.nvim.toggle_matchparen')()
-end, { silent = true })
-
 -- Micro-optimizating the slightly-hard-to-type-on-Colemak-but-very-useful `gv`.
 vim.keymap.set('n', '<Leader>v', 'gv')
 
@@ -71,6 +70,14 @@ vim.keymap.set('n', '<LocalLeader>dl', ':diffget //3<CR>', { silent = true })
 
 -- <LocalLeader>e -- Edit file, starting in same directory as current file.
 vim.keymap.set('n', '<LocalLeader>e', ":edit <C-R>=expand('%:p:h') . '/'<CR>")
+
+-- Stop annoying paren match highlighting from flashing all over the screen,
+-- or start it.
+--
+-- (mnemonic: [m]atch paren)
+vim.keymap.set('n', '<LocalLeader>m', function()
+  require('wincent.nvim.toggle_matchparen')()
+end, { silent = true })
 
 -- <LocalLeader>x -- Turn references to the word under the cursor to references
 -- to the WORD under the cursor:

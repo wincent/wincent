@@ -57,8 +57,8 @@ vim.opt.fillchars = {
 vim.opt.foldlevelstart = 99 -- start unfolded
 vim.opt.foldmethod = 'expr'
 vim.opt.foldminlines = 0 -- Allow closing even 1-line folds.
-vim.opt.foldexpr = 'v:lua.wincent.foldexpr(v:lnum)'
-vim.opt.foldtext = 'v:lua.wincent.foldtext()'
+vim.opt.foldexpr = require('wincent.foldexpr')
+vim.opt.foldtext = require('wincent.foldtext')
 vim.opt.formatoptions = vim.opt.formatoptions + 'j' -- remove comment leader when joining comment lines
 vim.opt.formatoptions = vim.opt.formatoptions + 'n' -- smart auto-indenting inside numbered lists
 vim.opt.guifont = 'MonoLisaCode ExtraLight Regular:h13'
@@ -181,6 +181,9 @@ end
 
 -- Avoid :checkhealth warnings for providers I don't intend to use.
 vim.g.loaded_perl_provider = 0
+
+-- Disable built-in read-only directory browser in favor of oil.nvim.
+vim.g.loaded_nvim_dir_plugin = 1
 
 vim.g.mapleader = ' '
 vim.g.maplocalleader = '\\'

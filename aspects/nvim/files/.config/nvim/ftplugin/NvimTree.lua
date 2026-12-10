@@ -1,1 +1,1 @@
-vim.keymap.set('n', '<LocalLeader>f', ':NvimTreeToggle<CR>', { buffer = true, silent = true })
+vim.keymap.set('n', '<LocalLeader>f', ':NvimTreeToggle<CR>', { buf = 0, silent = true })

@@ -27,18 +27,18 @@ vim.api.nvim_create_autocmd('LspAttach', {
       else
         vim.diagnostic.config({ virtual_lines = true })
       end
-    end, { buffer = true, silent = true })
+    end, { buf = 0, silent = true })
 
     -- Mnemonic: l = "toggle line diagnostics floating window"
     vim.keymap.set('n', '<Leader>l', function()
       vim.diagnostic.open_float({ border = 'single' })
-    end, { buffer = true, silent = true })
+    end, { buf = 0, silent = true })
 
-    vim.keymap.set('n', '<c-]>', vim.lsp.buf.definition, { buffer = true, silent = true })
+    vim.keymap.set('n', '<c-]>', vim.lsp.buf.definition, { buf = 0, silent = true })
     vim.keymap.set('n', 'K', function()
       vim.lsp.buf.hover({ border = 'single' })
-    end, { buffer = true, silent = true })
-    vim.keymap.set('n', 'gd', vim.lsp.buf.declaration, { buffer = true, silent = true })
+    end, { buf = 0, silent = true })
+    vim.keymap.set('n', 'gd', vim.lsp.buf.declaration, { buf = 0, silent = true })
 
     vim.wo.signcolumn = 'yes'
   end,

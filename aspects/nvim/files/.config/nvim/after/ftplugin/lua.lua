@@ -9,7 +9,7 @@ if require('wincent.nvim.is_large_buffer')() then
   -- Get rid of nvim-treesitter-textobjects mappings in this buffer only.
   for _, entry in ipairs(require('wincent.treesitter.textobjects')) do
     local mapping = entry.mapping
-    vim.keymap.set({ 'x', 'o' }, mapping, '<Nop>', { buffer = 0 })
+    vim.keymap.set({ 'x', 'o' }, mapping, '<Nop>', { buf = 0 })
   end
 
   -- Likewise we need this. We have to delay the operation because the order of
@@ -34,5 +34,5 @@ if require('wincent.nvim.is_large_buffer')() then
   vim.opt_local.syntax = 'OFF'
 else
   -- Undo unwanted side-effects of `$VIMRUNTIME/ftplugin/lua.lua`.
-  vim.opt_local.foldexpr = 'v:lua.wincent.foldexpr(v:lnum)'
+  vim.opt_local.foldexpr = require('wincent.foldexpr')
 end

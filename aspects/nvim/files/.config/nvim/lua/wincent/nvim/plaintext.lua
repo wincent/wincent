@@ -18,15 +18,15 @@ local function plaintext()
   --
   --   https://github.com/ahmedelgabri/dotfiles/blob/f2b74f6cd4d/files/.vim/plugin/mappings.vim#L27-L33
   --
-  vim.keymap.set('i', '!', '!<C-g>u', { buffer = true })
-  vim.keymap.set('i', ',', ',<C-g>u', { buffer = true })
-  vim.keymap.set('i', '.', '.<C-g>u', { buffer = true })
-  vim.keymap.set('i', ':', ':<C-g>u', { buffer = true })
-  vim.keymap.set('i', ';', ';<C-g>u', { buffer = true })
-  vim.keymap.set('i', '?', '?<C-g>u', { buffer = true })
+  vim.keymap.set('i', '!', '!<C-g>u', { buf = 0 })
+  vim.keymap.set('i', ',', ',<C-g>u', { buf = 0 })
+  vim.keymap.set('i', '.', '.<C-g>u', { buf = 0 })
+  vim.keymap.set('i', ':', ':<C-g>u', { buf = 0 })
+  vim.keymap.set('i', ';', ';<C-g>u', { buf = 0 })
+  vim.keymap.set('i', '?', '?<C-g>u', { buf = 0 })
 
-  vim.keymap.set('n', 'j', 'gj', { buffer = true })
-  vim.keymap.set('n', 'k', 'gk', { buffer = true })
+  vim.keymap.set('n', 'j', 'gj', { buf = 0 })
+  vim.keymap.set('n', 'k', 'gk', { buf = 0 })
 end
 
 return plaintext
