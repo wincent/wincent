@@ -1,30 +1,30 @@
 # Tinted Terminal base16 color theme (https://github.com/tinted-theming)
-# Color scheme: Penumbra Dark Contrast Plus Plus by Zachary Weiss (https://github.com/zacharyweiss)
+# Color scheme: Penumbra Dark Contrast Plus Plus by Neal McKee (https://github.com/nealmckee/penumbra)
 
 name: Base16 Penumbra Dark Contrast Plus Plus
-accent: "#6eb2fd" # base0D
-cursor: "#dedede" # base05
-background: "#0d0f13" # base00
-foreground: "#dedede" # base05
+accent: "#009edb" # base0D
+cursor: "#a9a9a9" # base05
+background: "#101317" # base00
+foreground: "#a9a9a9" # base05
 details: darker
 
 terminal_colors:
   normal:
-    black: "#0d0f13" # base00
-    red: "#f58c81" # base08
-    yellow: "#a9b852" # base0A
-    green: "#54c794" # base0B
-    cyan: "#00c4d7" # base0C
-    blue: "#6eb2fd" # base0D
-    magenta: "#b69cf6" # base0E
-    white: "#dedede" # base05
+    black: "#101317" # base00
+    red: "#e17782" # base08
+    yellow: "#b4a724" # base0A
+    green: "#62b06c" # base0B
+    cyan: "#00a8a4" # base0C
+    blue: "#009edb" # base0D
+    magenta: "#8a90d4" # base0E
+    white: "#a9a9a9" # base05
 
   bright:
-    black: "#636363" # base03
-    red: "#f58c81" # base08
-    yellow: "#a9b852" # base0A
-    green: "#54c794" # base0B
-    cyan: "#00c4d7" # base0C
-    blue: "#6eb2fd" # base0D
-    magenta: "#b69cf6" # base0E
-    white: "#fffdfb" # base07
+    black: "#575b62" # base03
+    red: "#e17782" # base08
+    yellow: "#b4a724" # base0A
+    green: "#62b06c" # base0B
+    cyan: "#00a8a4" # base0C
+    blue: "#009edb" # base0D
+    magenta: "#8a90d4" # base0E
+    white: "#eee8dd" # base07

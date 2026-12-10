@@ -1,0 +1,43 @@
+# base16 dayfox
+# Scheme author: EdenEast (https://github.com/EdenEast)
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-termihal)
+
+[colors]
+background = "#f6f2ee"
+foreground = "#3d2b5a"
+
+cursor_bg = "#3d2b5a"
+cursor_border = "#3d2b5a"
+cursor_fg = "#f6f2ee"
+
+selection_bg = "#3d2b5a"
+selection_fg = "#d3c7bb"
+
+ansi = [
+  "#f6f2ee",
+  "#a5222f",
+  "#396847",
+  "#ac5402",
+  "#2848a9",
+  "#6e33ce",
+  "#287980",
+  "#3d2b5a"
+]
+brights = [
+  "#534c45",
+  "#a5222f",
+  "#396847",
+  "#ac5402",
+  "#2848a9",
+  "#6e33ce",
+  "#287980",
+  "#f4ece6"
+]
+
+[colors.indexed]
+16 = "#955f61"
+17 = "#a440b5"
+18 = "#dbd1dd"
+19 = "#d3c7bb"
+20 = "#824d5b"
+21 = "#643f61"

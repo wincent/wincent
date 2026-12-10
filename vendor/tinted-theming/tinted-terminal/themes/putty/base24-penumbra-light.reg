@@ -1,0 +1,112 @@
+Windows Registry Editor Version 5.00
+
+; Scheme name: Penumbra Light
+; Scheme system: base24
+; Scheme description: Perceptually uniform colour scheme modelled after natural sunlight and shade (Revised CAM16-UCS + H-K). https://github.com/nealmckee/penumbra
+; Scheme author: Neal McKee (https://github.com/nealmckee/penumbra)
+; Template author: Tinted Theming (https://github.com/tinted-theming)
+[HKEY_CURRENT_USER\Software\SimonTatham\PuTTY\Sessions\base24-penumbra-light]
+
+; Default Foreground
+; base05 #8b8b8b
+"Colour0"="139,139,139"
+
+; Default Bold Foreground  -- equals to non-bold
+; base05 #8b8b8b
+"Colour1"="139,139,139"
+
+; Default Background
+; base00 #efe8dd
+"Colour2"="239,232,221"
+
+; Default Bold Background  -- equals to non-bold
+; base00 #efe8dd
+"Colour3"="239,232,221"
+
+; Cursor Text -- equals to default background
+; base00 #efe8dd
+"Colour4"="239,232,221"
+
+; Cursor Colour -- equals to default foreground
+; base05 #8b8b8b
+"Colour5"="139,139,139"
+
+; ANSI Black
+; 30m
+; base00 #efe8dd
+"Colour6"="239,232,221"
+
+; ANSI Black Bright
+; 1;30m
+; base03 #b4b1ad
+"Colour7"="180,177,173"
+
+; ANSI Red
+; 31m
+; base08 #bb626b
+"Colour8"="187,98,107"
+
+; ANSI Red Bright
+; 1;31m
+; base12 #bb626b
+"Colour9"="187,98,107"
+
+; ANSI Green
+; 32m
+; base0B #509259
+"Colour10"="80,146,89"
+
+; ANSI Green Bright
+; 1;32m
+; base14 #509259
+"Colour11"="80,146,89"
+
+; ANSI Yellow
+; 33m
+; base0A #958a1c
+"Colour12"="149,138,28"
+
+; ANSI Yellow Bright
+; 1;33m
+; base13 #958a1c
+"Colour13"="149,138,28"
+
+; ANSI Blue
+; 34m
+; base0D #0082b5
+"Colour14"="0,130,181"
+
+; ANSI Blue Bright
+; 1;34m
+; base16 #0082b5
+"Colour15"="0,130,181"
+
+; ANSI Magenta
+; 35m
+; base0E #7177b0
+"Colour16"="113,119,176"
+
+; ANSI Magenta Bright
+; 1;35m
+; base17 #9d68a2
+"Colour17"="157,104,162"
+
+; ANSI Cyan
+; 36m
+; base0C #008a87
+"Colour18"="0,138,135"
+
+; ANSI Cyan Bright
+; 1;36m
+; base15 #008a87
+"Colour19"="0,138,135"
+
+; ANSI White
+; 37m
+; base05 #8b8b8b
+"Colour20"="139,139,139"
+
+; ANSI White Bright
+; 1;37m
+; base07 2c2e31
+"Colour21"="44,46,49"

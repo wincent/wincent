@@ -20,35 +20,35 @@ EOF
 }
 
 
-ghostty_palette_color_0="#fffdfb"
-ghostty_palette_color_1="#ca736c"
-ghostty_palette_color_2="#47a477"
-ghostty_palette_color_3="#8d9741"
-ghostty_palette_color_4="#5794d0"
-ghostty_palette_color_5="#9481cc"
-ghostty_palette_color_6="#00a2af"
-ghostty_palette_color_7="#636363"
-ghostty_palette_color_8="#bebebe"
-ghostty_palette_color_9="#ca736c"
-ghostty_palette_color_10="#47a477"
-ghostty_palette_color_11="#8d9741"
-ghostty_palette_color_12="#5794d0"
-ghostty_palette_color_13="#9481cc"
-ghostty_palette_color_14="#00a2af"
-ghostty_palette_color_15="#24272b"
-ghostty_palette_color_16="#ba823a"
-ghostty_palette_color_17="#bc73a4"
-ghostty_palette_color_18="#fff7ed"
-ghostty_palette_color_19="#f2e6d4"
-ghostty_palette_color_20="#8f8f8f"
-ghostty_palette_color_21="#303338"
+ghostty_palette_color_0="#efe8dd"
+ghostty_palette_color_1="#bb626b"
+ghostty_palette_color_2="#509259"
+ghostty_palette_color_3="#958a1c"
+ghostty_palette_color_4="#0082b5"
+ghostty_palette_color_5="#7177b0"
+ghostty_palette_color_6="#008a87"
+ghostty_palette_color_7="#8b8b8b"
+ghostty_palette_color_8="#b4b1ad"
+ghostty_palette_color_9="#bb626b"
+ghostty_palette_color_10="#509259"
+ghostty_palette_color_11="#958a1c"
+ghostty_palette_color_12="#0082b5"
+ghostty_palette_color_13="#7177b0"
+ghostty_palette_color_14="#008a87"
+ghostty_palette_color_15="#2c2e31"
+ghostty_palette_color_16="#b4763e"
+ghostty_palette_color_17="#9d68a2"
+ghostty_palette_color_18="#dfd9d0"
+ghostty_palette_color_19="#d1ccc5"
+ghostty_palette_color_20="#a19f9d"
+ghostty_palette_color_21="#5e6063"
 ghostty_search_foreground=$ghostty_palette_color_15
 
 _theme_file() {
 cat <<EOF
 # vim: ft=ghostty
 # Penumbra Light theme for Ghostty
-# Scheme Author: Zachary Weiss (https://github.com/zacharyweiss)
+# Scheme Author: Neal McKee (https://github.com/nealmckee/penumbra)
 # Scheme System: base16
 # Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
 

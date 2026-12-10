@@ -1,0 +1,30 @@
+# Tinted Terminal base16 color theme (https://github.com/tinted-theming)
+# Color scheme: Stranger Theme The Lab by Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+
+name: Base16 Stranger Theme The Lab
+accent: "#7fdbff" # base0D
+cursor: "#e0e5ec" # base05
+background: "#1a1d26" # base00
+foreground: "#e0e5ec" # base05
+details: darker
+
+terminal_colors:
+  normal:
+    black: "#1a1d26" # base00
+    red: "#ff4136" # base08
+    yellow: "#ffdc00" # base0A
+    green: "#2ecc40" # base0B
+    cyan: "#39cccc" # base0C
+    blue: "#7fdbff" # base0D
+    magenta: "#b10dc9" # base0E
+    white: "#e0e5ec" # base05
+
+  bright:
+    black: "#73879c" # base03
+    red: "#ff4136" # base08
+    yellow: "#ffdc00" # base0A
+    green: "#2ecc40" # base0B
+    cyan: "#39cccc" # base0C
+    blue: "#7fdbff" # base0D
+    magenta: "#b10dc9" # base0E
+    white: "#ffffff" # base07

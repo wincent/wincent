@@ -1,0 +1,10 @@
+# Scheme name: Lavense
+# Scheme author: Madeline Hashcube &lt;hashcube.dev&gt;
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-xfce-terminal)
+[Scheme]
+Name=base24-lavense
+ColorForeground=#bca3b2
+ColorBackground=#4c143e
+ColorCursor=#bca3b2
+ColorBoldIsBright=FALSE
+ColorPalette=#4c143e;#f49ab6;#80d16e;#deb250;#a3b7f3;#d0a4f0;#54d1bc;#bca3b2;#773764;#f9c4d3;#9fec8e;#f4d084;#c7d4f8;#e2c9f6;#77edd7;#cdc4c9

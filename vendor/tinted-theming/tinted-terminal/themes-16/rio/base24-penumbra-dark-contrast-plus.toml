@@ -1,0 +1,41 @@
+# Rio Terminal base24 color theme (https://github.com/tinted-theming)
+# Color scheme: Penumbra Dark Contrast Plus by Neal McKee (https://github.com/nealmckee/penumbra)
+
+[colors]
+selection-background = '#999999' # base05
+selection-foreground = '#404246' # base02
+
+cursor         = '#999999' # base05
+tabs           = '#292b30' # base01
+tabs-active    = '#404246' # base02
+
+background     = '#1d2024' # base00
+foreground     = '#999999' # base05
+black          = '#1d2024' # base00
+red            = '#cd6b76' # base08
+yellow         = '#a39720' # base0A
+green          = '#58a061' # base0B
+cyan           = '#009894' # base0C
+blue           = '#008fc6' # base0D
+magenta        = '#7d82c0' # base0E
+white          = '#999999' # base05
+
+dim-foreground   = '#999999' # base05
+dim-black        = '#292b30' # base01
+dim-red          = '#cd6b76' # base08
+dim-yellow       = '#a39720' # base0A
+dim-green        = '#58a061' # base0B
+dim-cyan         = '#009894' # base0C
+dim-blue         = '#008fc6' # base0D
+dim-magenta      = '#7d82c0' # base0E
+dim-white        = '#7f7f81' # base04
+
+light-foreground = '#999999' # base05
+light-black      = '#5b5d62' # base03
+light-red        = '#cd6b76' # base12
+light-yellow     = '#a39720' # base13
+light-green      = '#58a061' # base14
+light-cyan       = '#009894' # base15
+light-blue       = '#008fc6' # base16
+light-magenta    = '#ac72b2' # base17
+light-white      = '#efe8dd' # base07

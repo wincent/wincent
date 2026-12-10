@@ -1,0 +1,27 @@
+# duskfox theme for Mintty
+# Scheme Author: EdenEast (https://github.com/EdenEast)
+# Scheme System: base16
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# The 16 color palette
+Black       = #232136
+Red         = #eb6f92
+Green       = #a3be8c
+Yellow      = #f6c177
+Blue        = #569fba
+Magenta     = #c4a7e7
+Cyan        = #9ccfd8
+White       = #e0def4
+BoldBlack   = #47407d
+BoldRed     = #eb6f92
+BoldGreen   = #a3be8c
+BoldYellow  = #f6c177
+BoldBlue    = #569fba
+BoldMagenta = #c4a7e7
+BoldCyan    = #9ccfd8
+BoldWhite   = #e2e0f7
+
+# Background & foreground colors
+BackgroundColour = #232136
+ForegroundColour = #e0def4
+CursorColour     = #e0def4

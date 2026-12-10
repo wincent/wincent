@@ -1,0 +1,30 @@
+# Tinted Terminal base16 color theme (https://github.com/tinted-theming)
+# Color scheme: dawnfox by EdenEast (https://github.com/EdenEast)
+
+name: Base16 dawnfox
+accent: "#286983" # base0D
+cursor: "#575279" # base05
+background: "#faf4ed" # base00
+foreground: "#575279" # base05
+details: lighter
+
+terminal_colors:
+  normal:
+    black: "#faf4ed" # base00
+    red: "#b4637a" # base08
+    yellow: "#ea9d34" # base0A
+    green: "#618774" # base0B
+    cyan: "#56949f" # base0C
+    blue: "#286983" # base0D
+    magenta: "#907aa9" # base0E
+    white: "#575279" # base05
+
+  bright:
+    black: "#5f5695" # base03
+    red: "#b4637a" # base08
+    yellow: "#ea9d34" # base0A
+    green: "#618774" # base0B
+    cyan: "#56949f" # base0C
+    blue: "#286983" # base0D
+    magenta: "#907aa9" # base0E
+    white: "#e6ebf3" # base07

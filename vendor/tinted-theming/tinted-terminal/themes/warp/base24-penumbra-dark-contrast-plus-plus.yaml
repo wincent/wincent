@@ -1,0 +1,30 @@
+# Tinted Terminal base24 color theme (https://github.com/tinted-theming)
+# Color scheme: Penumbra Dark Contrast Plus Plus by Neal McKee (https://github.com/nealmckee/penumbra)
+
+name: Base24 Penumbra Dark Contrast Plus Plus
+accent: "#009edb" # base0D
+cursor: "#a9a9a9" # base05
+background: "#101317" # base00
+foreground: "#a9a9a9" # base05
+details: darker
+
+terminal_colors:
+  normal:
+    black: "#101317" # base00
+    red: "#e17782" # base08
+    yellow: "#b4a724" # base0A
+    green: "#62b06c" # base0B
+    cyan: "#00a8a4" # base0C
+    blue: "#009edb" # base0D
+    magenta: "#8a90d4" # base0E
+    white: "#a9a9a9" # base05
+
+  bright:
+    black: "#575b62" # base03
+    red: "#e17782" # base12
+    yellow: "#b4a724" # base13
+    green: "#62b06c" # base14
+    cyan: "#00a8a4" # base15
+    blue: "#009edb" # base16
+    magenta: "#be7fc4" # base17
+    white: "#eee8dd" # base07

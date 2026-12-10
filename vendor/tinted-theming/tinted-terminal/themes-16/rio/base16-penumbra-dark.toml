@@ -1,41 +1,41 @@
 # Rio Terminal base16 color theme (https://github.com/tinted-theming)
-# Color scheme: Penumbra Dark by Zachary Weiss (https://github.com/zacharyweiss)
+# Color scheme: Penumbra Dark by Neal McKee (https://github.com/nealmckee/penumbra)
 
 [colors]
-selection-background = '#bebebe' # base05
-selection-foreground = '#3e4044' # base02
+selection-background = '#8b8b8b' # base05
+selection-foreground = '#484a4d' # base02
 
-cursor         = '#bebebe' # base05
-tabs           = '#303338' # base01
-tabs-active    = '#3e4044' # base02
+cursor         = '#8b8b8b' # base05
+tabs           = '#383a3d' # base01
+tabs-active    = '#484a4d' # base02
 
-background     = '#24272b' # base00
-foreground     = '#bebebe' # base05
-black          = '#24272b' # base00
-red            = '#ca736c' # base08
-yellow         = '#8d9741' # base0A
-green          = '#47a477' # base0B
-cyan           = '#00a2af' # base0C
-blue           = '#5794d0' # base0D
-magenta        = '#9481cc' # base0E
-white          = '#bebebe' # base05
+background     = '#2c2e31' # base00
+foreground     = '#8b8b8b' # base05
+black          = '#2c2e31' # base00
+red            = '#ba616a' # base08
+yellow         = '#948a1d' # base0A
+green          = '#4f9158' # base0B
+cyan           = '#008986' # base0C
+blue           = '#0081b4' # base0D
+magenta        = '#7176ae' # base0E
+white          = '#8b8b8b' # base05
 
-dim-foreground   = '#bebebe' # base05
-dim-black        = '#303338' # base01
-dim-red          = '#ca736c' # base08
-dim-yellow       = '#8d9741' # base0A
-dim-green        = '#47a477' # base0B
-dim-cyan         = '#00a2af' # base0C
-dim-blue         = '#5794d0' # base0D
-dim-magenta      = '#9481cc' # base0E
-dim-white        = '#8f8f8f' # base04
+dim-foreground   = '#8b8b8b' # base05
+dim-black        = '#383a3d' # base01
+dim-red          = '#ba616a' # base08
+dim-yellow       = '#948a1d' # base0A
+dim-green        = '#4f9158' # base0B
+dim-cyan         = '#008986' # base0C
+dim-blue         = '#0081b4' # base0D
+dim-magenta      = '#7176ae' # base0E
+dim-white        = '#777879' # base04
 
-light-foreground = '#bebebe' # base05
-light-black      = '#636363' # base03
-light-red        = '#ca736c' # base08
-light-yellow     = '#8d9741' # base0A
-light-green      = '#47a477' # base0B
-light-cyan       = '#00a2af' # base0C
-light-blue       = '#5794d0' # base0D
-light-magenta    = '#9481cc' # base0E
-light-white      = '#fffdfb' # base07
+light-foreground = '#8b8b8b' # base05
+light-black      = '#5e6063' # base03
+light-red        = '#ba616a' # base08
+light-yellow     = '#948a1d' # base0A
+light-green      = '#4f9158' # base0B
+light-cyan       = '#008986' # base0C
+light-blue       = '#0081b4' # base0D
+light-magenta    = '#7176ae' # base0E
+light-white      = '#efe8dd' # base07

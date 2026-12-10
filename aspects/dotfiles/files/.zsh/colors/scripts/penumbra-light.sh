@@ -1,34 +1,34 @@
 #!/usr/bin/env sh
 # tinted-shell (https://github.com/tinted-theming/tinted-shell)
 # Scheme name: Penumbra Light
-# Scheme author: Zachary Weiss (https://github.com/zacharyweiss)
+# Scheme author: Neal McKee (https://github.com/nealmckee/penumbra)
 # Template author: Tinted Theming (https://github.com/tinted-theming)
 export BASE24_THEME="penumbra-light"
 
-color00="FF/FD/FB" # Base 00 - Black
-color01="CA/73/6C" # Base 08 - Red
-color02="47/A4/77" # Base 0B - Green
-color03="8D/97/41" # Base 0A - Yellow
-color04="57/94/D0" # Base 0D - Blue
-color05="94/81/CC" # Base 0E - Magenta
-color06="00/A2/AF" # Base 0C - Cyan
-color07="63/63/63" # Base 05 - White
-color08="BE/BE/BE" # Base 03 - Bright Black
-color09="CA/73/6C" # Base 12 - Bright Red
-color10="47/A4/77" # Base 14 - Bright Green
-color11="8D/97/41" # Base 13 - Bright Yellow
-color12="57/94/D0" # Base 16 - Bright Blue
-color13="94/81/CC" # Base 17 - Bright Magenta
-color14="00/A2/AF" # Base 15 - Bright Cyan
-color15="24/27/2B" # Base 07 - Bright White
-color16="BA/82/3A" # Base 09
-color17="BC/73/A4" # Base 0F
-color18="FF/F7/ED" # Base 01
-color19="F2/E6/D4" # Base 02
-color20="8F/8F/8F" # Base 04
-color21="30/33/38" # Base 06
-color_foreground="63/63/63" # Base 05
-color_background="FF/FD/FB" # Base 00
+color00="EF/E8/DD" # Base 00 - Black
+color01="BB/62/6B" # Base 08 - Red
+color02="50/92/59" # Base 0B - Green
+color03="95/8A/1C" # Base 0A - Yellow
+color04="00/82/B5" # Base 0D - Blue
+color05="71/77/B0" # Base 0E - Magenta
+color06="00/8A/87" # Base 0C - Cyan
+color07="8B/8B/8B" # Base 05 - White
+color08="B4/B1/AD" # Base 03 - Bright Black
+color09="BB/62/6B" # Base 12 - Bright Red
+color10="50/92/59" # Base 14 - Bright Green
+color11="95/8A/1C" # Base 13 - Bright Yellow
+color12="00/82/B5" # Base 16 - Bright Blue
+color13="9D/68/A2" # Base 17 - Bright Magenta
+color14="00/8A/87" # Base 15 - Bright Cyan
+color15="2C/2E/31" # Base 07 - Bright White
+color16="B4/76/3E" # Base 09
+color17="9D/68/A2" # Base 0F
+color18="DF/D9/D0" # Base 01
+color19="D1/CC/C5" # Base 02
+color20="A1/9F/9D" # Base 04
+color21="5E/60/63" # Base 06
+color_foreground="8B/8B/8B" # Base 05
+color_background="EF/E8/DD" # Base 00
 
 
 if [ -z "$TTY" ] && ! TTY=$(tty) || [ ! -w "$TTY" ]; then
@@ -85,13 +85,13 @@ put_template 21 "$color21"
 # foreground / background / cursor color
 if [ -n "$ITERM_SESSION_ID" ]; then
   # iTerm2 proprietary escape codes
-  put_template_custom Pg 636363 # foreground
-  put_template_custom Ph FFFDFB # background
-  put_template_custom Pi 636363 # bold color
-  put_template_custom Pj F2E6D4 # selection color
-  put_template_custom Pk 636363 # selected text color
-  put_template_custom Pl 636363 # cursor
-  put_template_custom Pm FFFDFB # cursor text
+  put_template_custom Pg 8B8B8B # foreground
+  put_template_custom Ph EFE8DD # background
+  put_template_custom Pi 8B8B8B # bold color
+  put_template_custom Pj D1CCC5 # selection color
+  put_template_custom Pk 8B8B8B # selected text color
+  put_template_custom Pl 8B8B8B # cursor
+  put_template_custom Pm EFE8DD # cursor text
 else
   put_template_var 10 "$color_foreground"
   if [ "$BASE24_SHELL_SET_BACKGROUND" != false ]; then
@@ -134,28 +134,28 @@ unset color_background
 
 # Optionally export variables
 if [ -n "$TINTED_SHELL_ENABLE_BASE24_VARS" ]; then
-  export BASE24_COLOR_00_HEX="FFFDFB"
-  export BASE24_COLOR_01_HEX="FFF7ED"
-  export BASE24_COLOR_02_HEX="F2E6D4"
-  export BASE24_COLOR_03_HEX="BEBEBE"
-  export BASE24_COLOR_04_HEX="8F8F8F"
-  export BASE24_COLOR_05_HEX="636363"
-  export BASE24_COLOR_06_HEX="303338"
-  export BASE24_COLOR_07_HEX="24272B"
-  export BASE24_COLOR_08_HEX="CA736C"
-  export BASE24_COLOR_09_HEX="BA823A"
-  export BASE24_COLOR_0A_HEX="8D9741"
-  export BASE24_COLOR_0B_HEX="47A477"
-  export BASE24_COLOR_0C_HEX="00A2AF"
-  export BASE24_COLOR_0D_HEX="5794D0"
-  export BASE24_COLOR_0E_HEX="9481CC"
-  export BASE24_COLOR_0F_HEX="BC73A4"
-  export BASE24_COLOR_10_HEX="FFFDFB"
-  export BASE24_COLOR_11_HEX="FFFDFB"
-  export BASE24_COLOR_12_HEX="CA736C"
-  export BASE24_COLOR_13_HEX="8D9741"
-  export BASE24_COLOR_14_HEX="47A477"
-  export BASE24_COLOR_15_HEX="00A2AF"
-  export BASE24_COLOR_16_HEX="5794D0"
-  export BASE24_COLOR_17_HEX="9481CC"
+  export BASE24_COLOR_00_HEX="EFE8DD"
+  export BASE24_COLOR_01_HEX="DFD9D0"
+  export BASE24_COLOR_02_HEX="D1CCC5"
+  export BASE24_COLOR_03_HEX="B4B1AD"
+  export BASE24_COLOR_04_HEX="A19F9D"
+  export BASE24_COLOR_05_HEX="8B8B8B"
+  export BASE24_COLOR_06_HEX="5E6063"
+  export BASE24_COLOR_07_HEX="2C2E31"
+  export BASE24_COLOR_08_HEX="BB626B"
+  export BASE24_COLOR_09_HEX="B4763E"
+  export BASE24_COLOR_0A_HEX="958A1C"
+  export BASE24_COLOR_0B_HEX="509259"
+  export BASE24_COLOR_0C_HEX="008A87"
+  export BASE24_COLOR_0D_HEX="0082B5"
+  export BASE24_COLOR_0E_HEX="7177B0"
+  export BASE24_COLOR_0F_HEX="9D68A2"
+  export BASE24_COLOR_10_HEX="FFF6E9"
+  export BASE24_COLOR_11_HEX="FFF6E9"
+  export BASE24_COLOR_12_HEX="BB626B"
+  export BASE24_COLOR_13_HEX="958A1C"
+  export BASE24_COLOR_14_HEX="509259"
+  export BASE24_COLOR_15_HEX="008A87"
+  export BASE24_COLOR_16_HEX="0082B5"
+  export BASE24_COLOR_17_HEX="9D68A2"
 fi

@@ -1,3 +1,4 @@
+local api = require("nvim-tree.api")
 local git_utils = require("nvim-tree.git.utils")
 local utils = require("nvim-tree.utils")
 
@@ -17,7 +18,22 @@ function FileLinkNode:new(args)
   LinkNode.new(self, args)
   FileLinkNode.super.new(self, args)
 
-  self.type = "link"
+  self.api_node_class = api.FileLinkNode
+  self.type           = "link"
+  self.executable     = utils.is_executable(args.fs_stat_target)
+end
+
+---api node constructor
+---@param api_node_uid_map? ApiNodeUidMap
+---@param node FileLinkNode
+function api.FileLinkNode:new(node, api_node_uid_map)
+  if not node then
+    return
+  end
+
+  api.LinkNode.new(self, node)
+
+  api.FileLinkNode.super.new(self, node, api_node_uid_map)
 end
 
 function FileLinkNode:destroy()
@@ -54,19 +70,26 @@ function FileLinkNode:highlighted_name()
     str = string.format("%s%s%s", str, self.explorer.opts.renderer.icons.symlink_arrow, link_to)
   end
 
-  return { str = str, hl = { "NvimTreeSymlink" } }
+  local hl = {
+    "NvimTreeSymlink",
+    self.executable and "NvimTreeExecFile" or nil,
+  }
+
+  return { str = str, hl = hl }
 end
 
----Create a sanitized partial copy of a node
----@param api_nodes table<number, nvim_tree.api.Node>? optional map of uids to api node to populate
----@return nvim_tree.api.FileLinkNode cloned
-function FileLinkNode:clone(api_nodes)
-  local clone = FileNode.clone(self, api_nodes) --[[@as nvim_tree.api.FileLinkNode]]
+---Update the executable status based on the link_to stat
+---@param stat uv.fs_stat.result
+function FileLinkNode:update_fs_stat(stat)
+  self.fs_stat = stat
 
-  clone.link_to = self.link_to
-  clone.fs_stat_target = self.fs_stat_target
+  local link_to_stat = self.link_to and vim.uv.fs_stat(self.link_to)
+  if not link_to_stat then
+    return
+  end
 
-  return clone
+  self.fs_stat_target = link_to_stat
+  self.executable     = utils.is_executable(self.fs_stat_target)
 end
 
 return FileLinkNode

@@ -1,0 +1,43 @@
+# base16 duskfox
+# Scheme author: EdenEast (https://github.com/EdenEast)
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-termihal)
+
+[colors]
+background = "#232136"
+foreground = "#e0def4"
+
+cursor_bg = "#e0def4"
+cursor_border = "#e0def4"
+cursor_fg = "#232136"
+
+selection_bg = "#e0def4"
+selection_fg = "#373354"
+
+ansi = [
+  "#232136",
+  "#eb6f92",
+  "#a3be8c",
+  "#f6c177",
+  "#569fba",
+  "#c4a7e7",
+  "#9ccfd8",
+  "#e0def4"
+]
+brights = [
+  "#47407d",
+  "#eb6f92",
+  "#a3be8c",
+  "#f6c177",
+  "#569fba",
+  "#c4a7e7",
+  "#9ccfd8",
+  "#e2e0f7"
+]
+
+[colors.indexed]
+16 = "#ea9a97"
+17 = "#eb98c3"
+18 = "#2d2a45"
+19 = "#373354"
+20 = "#6e6a86"
+21 = "#cdcbe0"

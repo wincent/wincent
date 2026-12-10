@@ -1,0 +1,58 @@
+# base24 Penumbra Dark Contrast Plus 256 - alacritty color config
+# Neal McKee (https://github.com/nealmckee/penumbra)
+
+# Default colors
+[colors.primary]
+background = '0x1d2024'
+foreground = '0x999999'
+
+# Colors the cursor will use if `custom_cursor_colors` is true
+[colors.cursor]
+text = '0x1d2024'
+cursor = '0x999999'
+
+# Normal colors
+[colors.normal]
+black = '0x1d2024'
+red = '0xcd6b76'
+green = '0x58a061'
+yellow = '0xa39720'
+blue = '0x008fc6'
+magenta = '0x7d82c0'
+cyan = '0x009894'
+white = '0x999999'
+
+# Bright colors
+[colors.bright]
+black = '0x5b5d62'
+red = '0xcd6b76'
+green = '0x58a061'
+yellow = '0xa39720'
+blue = '0x008fc6'
+magenta = '0xac72b2'
+cyan = '0x009894'
+white = '0xefe8dd'
+
+[[colors.indexed_colors]]
+index = 16
+color = "0xc58145"
+
+[[colors.indexed_colors]]
+index = 17
+color = "0xac72b2"
+
+[[colors.indexed_colors]]
+index = 18
+color = "0x292b30"
+
+[[colors.indexed_colors]]
+index = 19
+color = "0x404246"
+
+[[colors.indexed_colors]]
+index = 20
+color = "0x7f7f81"
+
+[[colors.indexed_colors]]
+index = 21
+color = "0xbab8b4"

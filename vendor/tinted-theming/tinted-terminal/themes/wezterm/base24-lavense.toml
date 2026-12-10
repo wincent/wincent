@@ -1,0 +1,43 @@
+# base24 Lavense
+# Scheme author: Madeline Hashcube &lt;hashcube.dev&gt;
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-termihal)
+
+[colors]
+background = "#4c143e"
+foreground = "#bca3b2"
+
+cursor_bg = "#bca3b2"
+cursor_border = "#bca3b2"
+cursor_fg = "#4c143e"
+
+selection_bg = "#bca3b2"
+selection_fg = "#6a2b58"
+
+ansi = [
+  "#4c143e",
+  "#f49ab6",
+  "#80d16e",
+  "#deb250",
+  "#a3b7f3",
+  "#d0a4f0",
+  "#54d1bc",
+  "#bca3b2"
+]
+brights = [
+  "#773764",
+  "#f9c4d3",
+  "#9fec8e",
+  "#f4d084",
+  "#c7d4f8",
+  "#e2c9f6",
+  "#77edd7",
+  "#cdc4c9"
+]
+
+[colors.indexed]
+16 = "#f3a286"
+17 = "#ec9ad1"
+18 = "#5b1f4b"
+19 = "#6a2b58"
+20 = "#834570"
+21 = "#c4b4be"

@@ -1,0 +1,27 @@
+# Stranger Theme Dimension X theme for Mintty
+# Scheme Author: Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+# Scheme System: base16
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# The 16 color palette
+Black       = #1e1a1a
+Red         = #ff6b6b
+Green       = #8fae7e
+Yellow      = #d19a66
+Blue        = #c678dd
+Magenta     = #ff55aa
+Cyan        = #7fb5b0
+White       = #e8d5d5
+BoldBlack   = #9a7c7c
+BoldRed     = #ff6b6b
+BoldGreen   = #8fae7e
+BoldYellow  = #d19a66
+BoldBlue    = #c678dd
+BoldMagenta = #ff55aa
+BoldCyan    = #7fb5b0
+BoldWhite   = #ffffff
+
+# Background & foreground colors
+BackgroundColour = #1e1a1a
+ForegroundColour = #e8d5d5
+CursorColour     = #e8d5d5

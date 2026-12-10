@@ -12,7 +12,21 @@ ya pkg add yazi-rs/plugins:rclone
 
 ## Usage
 
-Include the following in your `vfs.toml`:
+```lua
+require("rclone"):setup()
+```
+
+Then you can use all the remotes you've configured in Rclone, for example, if you have a remote named `my-drive`:
+
+```sh
+yazi rclone://my-drive
+```
+
+To manage available remotes, run `rclone config` in your terminal. Restart Yazi after you've added/removed remotes.
+
+## Advanced
+
+If you don't want to use the remotes already configured in your Rclone and want to use this plugin independently, you can manually register remotes in your Yazi config `vfs.toml`:
 
 ```toml
 [rclone.test]
@@ -30,10 +44,6 @@ Then launch Yazi with `yazi rclone://test` to manage files located at `my-domain
 Here `backend.type = "webdav"` indicates that the WebDAV backend is being used, and all properties under `backend.` other than `type` are the parameters required to connect to that backend. For more available WebDAV parameters, see https://rclone.org/webdav/#standard-options
 
 Similarly, you can change `type` to any other backend supported by Rclone (Amazon S3, OneDrive, Backblaze B2, etc.) to access different cloud services.
-
-## Tips
-
-If you already have a working rclone remote configured, run `rclone config dump` to see its fields and copy the relevant ones under `backend.`.
 
 ## License
 

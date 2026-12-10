@@ -1,0 +1,27 @@
+# nightfox theme for Mintty
+# Scheme Author: EdenEast (https://github.com/EdenEast)
+# Scheme System: base16
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# The 16 color palette
+Black       = #192330
+Red         = #c94f6d
+Green       = #81b29a
+Yellow      = #dbc074
+Blue        = #719cd6
+Magenta     = #9d79d6
+Cyan        = #63cdcf
+White       = #cdcecf
+BoldBlack   = #575860
+BoldRed     = #c94f6d
+BoldGreen   = #81b29a
+BoldYellow  = #dbc074
+BoldBlue    = #719cd6
+BoldMagenta = #9d79d6
+BoldCyan    = #63cdcf
+BoldWhite   = #e4e4e5
+
+# Background & foreground colors
+BackgroundColour = #192330
+ForegroundColour = #cdcecf
+CursorColour     = #cdcecf

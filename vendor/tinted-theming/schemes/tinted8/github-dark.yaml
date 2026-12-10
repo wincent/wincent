@@ -77,3 +77,5 @@ ui:
   status.info: "#4493f8"
   tooltip.background: "#3d444d"
   tooltip.foreground: "#ffffff"
+  highlight.button.background: "#212830"
+  highlight.button.foreground: "#f0f6fc"

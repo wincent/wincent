@@ -1,0 +1,27 @@
+# Lavense theme for Mintty
+# Scheme Author: Madeline Hashcube &lt;hashcube.dev&gt;
+# Scheme System: base16
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# The 16 color palette
+Black       = #4c143e
+Red         = #f49ab6
+Green       = #80d16e
+Yellow      = #deb250
+Blue        = #a3b7f3
+Magenta     = #d0a4f0
+Cyan        = #54d1bc
+White       = #bca3b2
+BoldBlack   = #773764
+BoldRed     = #f49ab6
+BoldGreen   = #80d16e
+BoldYellow  = #deb250
+BoldBlue    = #a3b7f3
+BoldMagenta = #d0a4f0
+BoldCyan    = #54d1bc
+BoldWhite   = #cdc4c9
+
+# Background & foreground colors
+BackgroundColour = #4c143e
+ForegroundColour = #bca3b2
+CursorColour     = #bca3b2

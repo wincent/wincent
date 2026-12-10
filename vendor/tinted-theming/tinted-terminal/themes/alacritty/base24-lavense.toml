@@ -1,0 +1,58 @@
+# base24 Lavense 256 - alacritty color config
+# Madeline Hashcube &lt;hashcube.dev&gt;
+
+# Default colors
+[colors.primary]
+background = '0x4c143e'
+foreground = '0xbca3b2'
+
+# Colors the cursor will use if `custom_cursor_colors` is true
+[colors.cursor]
+text = '0x4c143e'
+cursor = '0xbca3b2'
+
+# Normal colors
+[colors.normal]
+black = '0x4c143e'
+red = '0xf49ab6'
+green = '0x80d16e'
+yellow = '0xdeb250'
+blue = '0xa3b7f3'
+magenta = '0xd0a4f0'
+cyan = '0x54d1bc'
+white = '0xbca3b2'
+
+# Bright colors
+[colors.bright]
+black = '0x773764'
+red = '0xf9c4d3'
+green = '0x9fec8e'
+yellow = '0xf4d084'
+blue = '0xc7d4f8'
+magenta = '0xe2c9f6'
+cyan = '0x77edd7'
+white = '0xcdc4c9'
+
+[[colors.indexed_colors]]
+index = 16
+color = "0xf3a286"
+
+[[colors.indexed_colors]]
+index = 17
+color = "0xec9ad1"
+
+[[colors.indexed_colors]]
+index = 18
+color = "0x5b1f4b"
+
+[[colors.indexed_colors]]
+index = 19
+color = "0x6a2b58"
+
+[[colors.indexed_colors]]
+index = 20
+color = "0x834570"
+
+[[colors.indexed_colors]]
+index = 21
+color = "0xc4b4be"

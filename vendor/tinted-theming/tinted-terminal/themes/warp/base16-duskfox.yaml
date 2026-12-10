@@ -1,0 +1,30 @@
+# Tinted Terminal base16 color theme (https://github.com/tinted-theming)
+# Color scheme: duskfox by EdenEast (https://github.com/EdenEast)
+
+name: Base16 duskfox
+accent: "#569fba" # base0D
+cursor: "#e0def4" # base05
+background: "#232136" # base00
+foreground: "#e0def4" # base05
+details: darker
+
+terminal_colors:
+  normal:
+    black: "#232136" # base00
+    red: "#eb6f92" # base08
+    yellow: "#f6c177" # base0A
+    green: "#a3be8c" # base0B
+    cyan: "#9ccfd8" # base0C
+    blue: "#569fba" # base0D
+    magenta: "#c4a7e7" # base0E
+    white: "#e0def4" # base05
+
+  bright:
+    black: "#47407d" # base03
+    red: "#eb6f92" # base08
+    yellow: "#f6c177" # base0A
+    green: "#a3be8c" # base0B
+    cyan: "#9ccfd8" # base0C
+    blue: "#569fba" # base0D
+    magenta: "#c4a7e7" # base0E
+    white: "#e2e0f7" # base07

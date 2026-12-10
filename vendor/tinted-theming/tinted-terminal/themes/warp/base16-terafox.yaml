@@ -1,0 +1,30 @@
+# Tinted Terminal base16 color theme (https://github.com/tinted-theming)
+# Color scheme: terafox by EdenEast (https://github.com/EdenEast)
+
+name: Base16 terafox
+accent: "#5a93aa" # base0D
+cursor: "#e6eaea" # base05
+background: "#152528" # base00
+foreground: "#e6eaea" # base05
+details: darker
+
+terminal_colors:
+  normal:
+    black: "#152528" # base00
+    red: "#e85c51" # base08
+    yellow: "#fda47f" # base0A
+    green: "#7aa4a1" # base0B
+    cyan: "#a1cdd8" # base0C
+    blue: "#5a93aa" # base0D
+    magenta: "#ad5c7c" # base0E
+    white: "#e6eaea" # base05
+
+  bright:
+    black: "#4e5157" # base03
+    red: "#e85c51" # base08
+    yellow: "#fda47f" # base0A
+    green: "#7aa4a1" # base0B
+    cyan: "#a1cdd8" # base0C
+    blue: "#5a93aa" # base0D
+    magenta: "#ad5c7c" # base0E
+    white: "#eeeeee" # base07

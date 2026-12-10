@@ -89,6 +89,7 @@ Nvim by running `:help lspconfig-all`.
 - [dhall_lsp_server](#dhall_lsp_server)
 - [diagnosticls](#diagnosticls)
 - [digestif](#digestif)
+- [djlint](#djlint)
 - [djls](#djls)
 - [djlsp](#djlsp)
 - [docker_compose_language_service](#docker_compose_language_service)
@@ -151,6 +152,7 @@ Nvim by running `:help lspconfig-all`.
 - [guile_ls](#guile_ls)
 - [hare_lsp](#hare_lsp)
 - [harper_ls](#harper_ls)
+- [haxe_language_server](#haxe_language_server)
 - [hdl_checker](#hdl_checker)
 - [helm_ls](#helm_ls)
 - [herb_ls](#herb_ls)
@@ -1864,7 +1866,7 @@ Default config:
 - `cmd`: [../lsp/biome.lua:17](../lsp/biome.lua#L17)
 - `filetypes` :
   ```lua
-  { "astro", "css", "graphql", "html", "javascript", "javascriptreact", "json", "jsonc", "svelte", "typescript", "typescriptreact", "vue" }
+  { "astro", "css", "graphql", "html", "javascript", "javascriptreact", "json", "jsonc", "markdown", "svelte", "typescript", "typescriptreact", "vue", "yaml" }
   ```
 - `root_dir`: [../lsp/biome.lua:17](../lsp/biome.lua#L17)
 - `workspace_required` : `true`
@@ -2490,9 +2492,12 @@ Clice is a next-generation language server for modern C++, focused on performanc
 Commands:
 - `:LspCliceShowContext`, `:LspCliceSwitchContext`, `:LspCliceResetContext`: show, choose or
   reset the compilation context of the buffer: the source file a header compiles in, or the
-  compile command of a source file listed with several.
+  compile command of a source file listed with several. Showing it also tells where the
+  buffer's command comes from.
 - `:LspCliceSwitchConfiguration`: select the build configuration (the `configuration` tags of
-  the `clice.toml` rules) clice runs from its next start.
+  the `clice.toml` rules) and restart clice under it; before Neovim 0.12, from its next start.
+- `:LspCliceSwitchSourceHeader`: open the file the buffer pairs with — a header's source, a
+  source's header, a module's interface or implementation — or pick one when several qualify.
 
 Snippet to enable the language server:
 ```lua
@@ -2500,15 +2505,36 @@ vim.lsp.enable('clice')
 ```
 
 Default config:
+- `capabilities` :
+  ```lua
+  {
+    experimental = {
+      restartServer = true
+    }
+  }
+  ```
 - `cmd` :
   ```lua
   { "clice", "serve" }
   ```
+- `cmd_env` :
+  ```lua
+  {
+    CLICE_LOG_LEVEL = "warn"
+  }
+  ```
 - `filetypes` :
   ```lua
-  { "c", "cpp", "cuda" }
+  { "c", "cpp", "cuda", "objc", "objcpp", "opencl", "hip" }
   ```
-- `on_attach`: [../lsp/clice.lua:163](../lsp/clice.lua#L163)
+- `handlers` :
+  ```lua
+  {
+    ["clice/restartServer"] = <function 1>
+  }
+  ```
+- `on_attach`: [../lsp/clice.lua:212](../lsp/clice.lua#L212)
+- `reuse_client`: [../lsp/clice.lua:212](../lsp/clice.lua#L212)
 - `root_markers` :
   ```lua
   { "clice.toml", "compile_commands.json", ".git" }
@@ -2623,7 +2649,7 @@ Default config:
   ```
 - `filetypes` :
   ```lua
-  { "c", "css", "gitcommit", "go", "haskell", "html", "java", "javascript", "javascriptreact", "lua", "markdown", "php", "python", "ruby", "rust", "swift", "toml", "text", "typescript", "typescriptreact", "zig" }
+  { "astro", "bash", "c", "cs", "cpp", "css", "dart", "elixir", "erlang", "gitcommit", "go", "haskell", "hcl", "html", "java", "javascript", "javascriptreact", "just", "tex", "lua", "markdown", "nix", "ocaml", "odin", "php", "text", "python", "r", "ruby", "rust", "svelte", "swift", "text", "toml", "typescript", "typescriptreact", "typst", "vhdl", "vue", "yaml", "zig" }
   ```
 - `root_markers` :
   ```lua
@@ -3416,25 +3442,45 @@ The root is the outermost directory containing a `dbt_project.yml`, because ever
 Formatting is turned off, because the server formats the file on disk rather than the buffer and
 so corrupts unsaved changes ([dbt-labs/dbt#16814](https://github.com/dbt-labs/dbt/issues/16814)).
 
+The server writes its compiled SQL to `target/.lsp/`, so it doesn't overwrite the output of
+`dbt run` and `dbt compile` in `target/`.
+
 `:LspDbtCompile` shows the compiled SQL of the current model in the preview window.
+`:LspDbtShow` runs the current model and shows up to 20 of its rows there too.
 
 Snippet to enable the language server:
 ```lua
 vim.lsp.enable('dbt')
 ```
 
+Commands:
+- dbt.previewCte
+
 Default config:
 - `cmd` :
   ```lua
   { "dbt", "lsp" }
   ```
+- `cmd_env` :
+  ```lua
+  {
+    DBT_INVOCATION_ENV = "lsp",
+    DBT_LSP_USE_TARGET_LSP = "1"
+  }
+  ```
+- `commands` :
+  ```lua
+  {
+    ["dbt.previewCte"] = <function 1>
+  }
+  ```
 - `filetypes` :
   ```lua
   { "sql", "dbt" }
   ```
-- `on_attach`: [../lsp/dbt.lua:23](../lsp/dbt.lua#L23)
-- `on_init`: [../lsp/dbt.lua:23](../lsp/dbt.lua#L23)
-- `root_dir`: [../lsp/dbt.lua:23](../lsp/dbt.lua#L23)
+- `on_attach`: [../lsp/dbt.lua:81](../lsp/dbt.lua#L81)
+- `on_init`: [../lsp/dbt.lua:81](../lsp/dbt.lua#L81)
+- `root_dir`: [../lsp/dbt.lua:81](../lsp/dbt.lua#L81)
 
 ---
 
@@ -3745,6 +3791,41 @@ Default config:
 - `root_markers` :
   ```lua
   { ".git" }
+  ```
+
+---
+
+## djlint
+
+https://github.com/djlint/djLint
+
+Linter and formatter for HTML templates. Needs djLint 1.49 or newer.
+
+```sh
+pip install djlint
+```
+
+Neovim gives some template extensions (`.j2`, `.njk`, `.gotmpl`, `.mako` and others) no
+filetype, see the [docs](https://djlint.com/docs/integrations/#neovim) to register them, and the
+[settings](https://djlint.com/docs/integrations/#settings).
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('djlint')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "djlint", "--lsp" }
+  ```
+- `filetypes` :
+  ```lua
+  { "html", "htmldjango", "htmlangular", "jinja", "jinja.html", "nunjucks", "twig", "handlebars", "mustache", "liquid", "gotmpl", "tera", "mako" }
+  ```
+- `root_markers` :
+  ```lua
+  { "pyproject.toml", "djlint.toml", ".djlint.toml", ".djlintrc", ".git" }
   ```
 
 ---
@@ -6177,6 +6258,73 @@ Default config:
   ```lua
   { ".harper-dictionary.txt", ".git" }
   ```
+
+---
+
+## haxe_language_server
+
+https://github.com/vshaxe/haxe-language-server
+
+The Haxe language server can be built from the project's root directory:
+
+```sh
+npm ci
+npx lix run vshaxe-build -t language-server
+```
+
+This creates `bin/server.js`. The server requires Haxe 3.4.0 or newer.
+Configure the path to the server before enabling it:
+
+```lua
+vim.lsp.config('haxe_language_server', {
+  cmd = { 'node', '/path/to/bin/server.js' },
+})
+vim.lsp.enable('haxe_language_server')
+```
+
+By default, the first `.hxml` file found in the project root supplies the
+compiler arguments. To choose a different file or pass arguments directly:
+
+```lua
+vim.lsp.config('haxe_language_server', {
+  init_options = {
+    displayArguments = { 'build.hxml' },
+  },
+})
+```
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('haxe_language_server')
+```
+
+Default config:
+- `before_init`: [../lsp/haxe_language_server.lua:34](../lsp/haxe_language_server.lua#L34)
+- `cmd` :
+  ```lua
+  { "haxe-language-server" }
+  ```
+- `filetypes` :
+  ```lua
+  { "haxe" }
+  ```
+- `init_options` :
+  ```lua
+  {}
+  ```
+- `root_markers` :
+  ```lua
+  { ".git" }
+  ```
+- `settings` :
+  ```lua
+  {
+    haxe = {
+      executable = "haxe"
+    }
+  }
+  ```
+- `workspace_required` : `true`
 
 ---
 
@@ -9665,7 +9813,7 @@ Default config:
 - `cmd`: [../lsp/oxfmt.lua:19](../lsp/oxfmt.lua#L19)
 - `filetypes` :
   ```lua
-  { "javascript", "javascriptreact", "typescript", "typescriptreact", "toml", "json", "jsonc", "json5", "yaml", "html", "vue", "handlebars", "css", "scss", "less", "graphql", "markdown", "svelte" }
+  { "javascript", "javascriptreact", "typescript", "typescriptreact", "toml", "json", "jsonc", "json5", "yaml", "html", "vue", "handlebars", "css", "scss", "less", "graphql", "markdown", "svelte", "astro" }
   ```
 - `root_dir`: [../lsp/oxfmt.lua:19](../lsp/oxfmt.lua#L19)
 
@@ -11502,7 +11650,7 @@ vim.lsp.enable('roc_ls')
 Default config:
 - `cmd` :
   ```lua
-  { "roc_language_server" }
+  { "roc", "experimental-lsp" }
   ```
 - `filetypes` :
   ```lua
@@ -11951,7 +12099,7 @@ vim.lsp.enable('rust_analyzer')
 ```
 
 Default config:
-- `before_init`: [../lsp/rust_analyzer.lua:89](../lsp/rust_analyzer.lua#L89)
+- `before_init`: [../lsp/rust_analyzer.lua:94](../lsp/rust_analyzer.lua#L94)
 - `capabilities` :
   ```lua
   {
@@ -11971,8 +12119,8 @@ Default config:
   ```lua
   { "rust" }
   ```
-- `on_attach`: [../lsp/rust_analyzer.lua:89](../lsp/rust_analyzer.lua#L89)
-- `root_dir`: [../lsp/rust_analyzer.lua:89](../lsp/rust_analyzer.lua#L89)
+- `on_attach`: [../lsp/rust_analyzer.lua:94](../lsp/rust_analyzer.lua#L94)
+- `root_dir`: [../lsp/rust_analyzer.lua:94](../lsp/rust_analyzer.lua#L94)
 - `settings` :
   ```lua
   {
@@ -14199,6 +14347,12 @@ Default config:
 - `cmd` :
   ```lua
   { "termux-language-server" }
+  ```
+- `handlers` :
+  ```lua
+  {
+    ["textDocument/publishDiagnostics"] = <function 1>
+  }
   ```
 - `root_dir`: [../lsp/termux_language_server.lua:10](../lsp/termux_language_server.lua#L10)
 

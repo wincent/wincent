@@ -1,0 +1,30 @@
+# Tinted Terminal base24 color theme (https://github.com/tinted-theming)
+# Color scheme: Stranger Theme Dimension X by Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+
+name: Base24 Stranger Theme Dimension X
+accent: "#c678dd" # base0D
+cursor: "#e8d5d5" # base05
+background: "#1e1a1a" # base00
+foreground: "#e8d5d5" # base05
+details: darker
+
+terminal_colors:
+  normal:
+    black: "#1e1a1a" # base00
+    red: "#ff6b6b" # base08
+    yellow: "#d19a66" # base0A
+    green: "#8fae7e" # base0B
+    cyan: "#7fb5b0" # base0C
+    blue: "#c678dd" # base0D
+    magenta: "#ff55aa" # base0E
+    white: "#e8d5d5" # base05
+
+  bright:
+    black: "#9a7c7c" # base03
+    red: "#ff8989" # base12
+    yellow: "#efb884" # base13
+    green: "#adcc9c" # base14
+    cyan: "#9dd3ce" # base15
+    blue: "#e496fb" # base16
+    magenta: "#ff73c8" # base17
+    white: "#ffffff" # base07

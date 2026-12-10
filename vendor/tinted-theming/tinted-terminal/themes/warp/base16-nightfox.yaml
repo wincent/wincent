@@ -1,0 +1,30 @@
+# Tinted Terminal base16 color theme (https://github.com/tinted-theming)
+# Color scheme: nightfox by EdenEast (https://github.com/EdenEast)
+
+name: Base16 nightfox
+accent: "#719cd6" # base0D
+cursor: "#cdcecf" # base05
+background: "#192330" # base00
+foreground: "#cdcecf" # base05
+details: darker
+
+terminal_colors:
+  normal:
+    black: "#192330" # base00
+    red: "#c94f6d" # base08
+    yellow: "#dbc074" # base0A
+    green: "#81b29a" # base0B
+    cyan: "#63cdcf" # base0C
+    blue: "#719cd6" # base0D
+    magenta: "#9d79d6" # base0E
+    white: "#cdcecf" # base05
+
+  bright:
+    black: "#575860" # base03
+    red: "#c94f6d" # base08
+    yellow: "#dbc074" # base0A
+    green: "#81b29a" # base0B
+    cyan: "#63cdcf" # base0C
+    blue: "#719cd6" # base0D
+    magenta: "#9d79d6" # base0E
+    white: "#e4e4e5" # base07

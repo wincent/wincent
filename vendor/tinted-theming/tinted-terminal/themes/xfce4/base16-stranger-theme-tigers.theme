@@ -1,0 +1,10 @@
+# Scheme name: Stranger Theme Tigers
+# Scheme author: Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-xfce-terminal)
+[Scheme]
+Name=base16-stranger-theme-tigers
+ColorForeground=#f5f5f5
+ColorBackground=#181e18
+ColorCursor=#f5f5f5
+ColorBoldIsBright=FALSE
+ColorPalette=#181e18;#cc6666;#b5bd68;#f0c674;#81a2be;#b294bb;#8abeb7;#f5f5f5;#758975;#cc6666;#b5bd68;#f0c674;#81a2be;#b294bb;#8abeb7;#ffffff

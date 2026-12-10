@@ -1,0 +1,41 @@
+# Rio Terminal base16 color theme (https://github.com/tinted-theming)
+# Color scheme: nordfox by EdenEast (https://github.com/EdenEast)
+
+[colors]
+selection-background = '#cdcecf' # base05
+selection-foreground = '#444c5e' # base02
+
+cursor         = '#cdcecf' # base05
+tabs           = '#39404f' # base01
+tabs-active    = '#444c5e' # base02
+
+background     = '#2e3440' # base00
+foreground     = '#cdcecf' # base05
+black          = '#2e3440' # base00
+red            = '#bf616a' # base08
+yellow         = '#ebcb8b' # base0A
+green          = '#a3be8c' # base0B
+cyan           = '#88c0d0' # base0C
+blue           = '#81a1c1' # base0D
+magenta        = '#b48ead' # base0E
+white          = '#cdcecf' # base05
+
+dim-foreground   = '#cdcecf' # base05
+dim-black        = '#39404f' # base01
+dim-red          = '#bf616a' # base08
+dim-yellow       = '#ebcb8b' # base0A
+dim-green        = '#a3be8c' # base0B
+dim-cyan         = '#88c0d0' # base0C
+dim-blue         = '#81a1c1' # base0D
+dim-magenta      = '#b48ead' # base0E
+dim-white        = '#7e8188' # base04
+
+light-foreground = '#cdcecf' # base05
+light-black      = '#465780' # base03
+light-red        = '#bf616a' # base08
+light-yellow     = '#ebcb8b' # base0A
+light-green      = '#a3be8c' # base0B
+light-cyan       = '#88c0d0' # base0C
+light-blue       = '#81a1c1' # base0D
+light-magenta    = '#b48ead' # base0E
+light-white      = '#e7ecf4' # base07

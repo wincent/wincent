@@ -1,6 +1,6 @@
 -- vim: ft=lua
 -- Penumbra Dark Contrast Plus theme for Rex
--- Scheme Author: Zachary Weiss (https://github.com/zacharyweiss)
+-- Scheme Author: Neal McKee (https://github.com/nealmckee/penumbra)
 -- Scheme System: base16
 -- Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
 --
@@ -20,51 +20,51 @@ local variant = "dark"
 local theme = [==[
 # vim: ft=ghostty
 # Penumbra Dark Contrast Plus theme for Ghostty
-# Scheme Author: Zachary Weiss (https://github.com/zacharyweiss)
+# Scheme Author: Neal McKee (https://github.com/nealmckee/penumbra)
 # Scheme System: base16
 # Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
 
 # Color palette
-palette = 0=#181b1f
-palette = 1=#df7f78
-palette = 2=#50b584
-palette = 3=#9ca748
-palette = 4=#61a3e6
-palette = 5=#a48fe1
-palette = 6=#00b3c2
-palette = 7=#cecece
-palette = 8=#636363
-palette = 9=#df7f78
-palette = 10=#50b584
-palette = 11=#9ca748
-palette = 12=#61a3e6
-palette = 13=#a48fe1
-palette = 14=#00b3c2
-palette = 15=#fffdfb
-palette = 16=#ce9042
-palette = 17=#d080b6
-palette = 18=#24272b
-palette = 19=#3e4044
-palette = 20=#9e9e9e
-palette = 21=#fff7ed
+palette = 0=#1d2024
+palette = 1=#cd6b76
+palette = 2=#58a061
+palette = 3=#a39720
+palette = 4=#008fc6
+palette = 5=#7d82c0
+palette = 6=#009894
+palette = 7=#999999
+palette = 8=#5b5d62
+palette = 9=#cd6b76
+palette = 10=#58a061
+palette = 11=#a39720
+palette = 12=#008fc6
+palette = 13=#7d82c0
+palette = 14=#009894
+palette = 15=#efe8dd
+palette = 16=#c58145
+palette = 17=#ac72b2
+palette = 18=#292b30
+palette = 19=#404246
+palette = 20=#7f7f81
+palette = 21=#bab8b4
 
 # Foreground & background colors
-background = #181b1f
-foreground = #cecece
-cursor-color = #cecece
-selection-background = #cecece
-selection-foreground = #3e4044
-search-background = #9ca748
-search-foreground = #24272b
-search-selected-background = #ce9042
-search-selected-foreground = #24272b
+background = #1d2024
+foreground = #999999
+cursor-color = #999999
+selection-background = #999999
+selection-foreground = #404246
+search-background = #a39720
+search-foreground = #292b30
+search-selected-background = #c58145
+search-selected-foreground = #292b30
 
 # Set `macos-icon = custom-style` in your main configuration file to enable theming of the app icon.
 #
 # Set the ghost color to the lightest foreground:
-macos-icon-ghost-color = #fffdfb
+macos-icon-ghost-color = #efe8dd
 # Replace the official icon's blue background with the designated bright blue color:
-macos-icon-screen-color = #61a3e6
+macos-icon-screen-color = #008fc6
 ]==]
 
 local me = assert(rex.call("server.whoami")).principal

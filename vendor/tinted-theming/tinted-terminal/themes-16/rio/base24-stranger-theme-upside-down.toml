@@ -1,0 +1,41 @@
+# Rio Terminal base24 color theme (https://github.com/tinted-theming)
+# Color scheme: Stranger Theme Upside Down by Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+
+[colors]
+selection-background = '#f8f8f2' # base05
+selection-foreground = '#2a3c4a' # base02
+
+cursor         = '#f8f8f2' # base05
+tabs           = '#21252b' # base01
+tabs-active    = '#2a3c4a' # base02
+
+background     = '#0d1117' # base00
+foreground     = '#f8f8f2' # base05
+black          = '#0d1117' # base00
+red            = '#e06c75' # base08
+yellow         = '#e5c07b' # base0A
+green          = '#98c379' # base0B
+cyan           = '#56b6c2' # base0C
+blue           = '#61afef' # base0D
+magenta        = '#c678dd' # base0E
+white          = '#f8f8f2' # base05
+
+dim-foreground   = '#f8f8f2' # base05
+dim-black        = '#21252b' # base01
+dim-red          = '#e06c75' # base08
+dim-yellow       = '#e5c07b' # base0A
+dim-green        = '#98c379' # base0B
+dim-cyan         = '#56b6c2' # base0C
+dim-blue         = '#61afef' # base0D
+dim-magenta      = '#c678dd' # base0E
+dim-white        = '#c8c8c2' # base04
+
+light-foreground = '#f8f8f2' # base05
+light-black      = '#7a8495' # base03
+light-red        = '#fe8a93' # base12
+light-yellow     = '#ffde99' # base13
+light-green      = '#b6e197' # base14
+light-cyan       = '#74d4e0' # base15
+light-blue       = '#7fcdff' # base16
+light-magenta    = '#e496fb' # base17
+light-white      = '#ffffff' # base07

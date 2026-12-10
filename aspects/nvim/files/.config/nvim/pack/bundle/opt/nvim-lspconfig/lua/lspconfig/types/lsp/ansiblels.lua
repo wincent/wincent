@@ -25,13 +25,19 @@
 ---@field path? string
 
 ---@class _.lspconfig.settings.ansiblels.Ansible.Completion
----Toggle alias provider when completing module options.
+---Enables completion suggestions for Ansible files. If disabled, no completion items are offered by this extension.
+---
+---```lua
+---default = true
+---```
+---@field enabled? boolean
+---Toggle alias provider when completing module options. Requires `#ansible.completion.enabled#` to be enabled.
 ---
 ---```lua
 ---default = true
 ---```
 ---@field provideModuleOptionAliases? boolean
----Toggle redirected module provider when completing modules.
+---Toggle redirected module provider when completing modules. Requires `#ansible.completion.enabled#` to be enabled.
 ---
 ---```lua
 ---default = true
@@ -165,7 +171,7 @@
 ---default = ""
 ---```
 ---@field activationScript? string
----Path to the Python interpreter executable. Particularly important if you are using a Python virtual environment. Leave blank to use Python from PATH.
+---Optional override for the Python interpreter used by Ansible commands and the language server. **Leave blank** and use the status bar or **Ansible: Select Python Environment** so interpreter choice is owned by the Python extension (not written into workspace settings). Supports `~`, `${workspaceFolder}`, and relative paths — prefer **User** scope for per-machine overrides. Does not apply when **Activation Script** is set.
 ---
 ---```lua
 ---default = ""

@@ -1,0 +1,27 @@
+# Stranger Theme Starcourt theme for Mintty
+# Scheme Author: Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+# Scheme System: base16
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# The 16 color palette
+Black       = #1a1a2e
+Red         = #ff6b6b
+Green       = #00fa9a
+Yellow      = #ffd700
+Blue        = #ba55d3
+Magenta     = #ff1493
+Cyan        = #00ced1
+White       = #eaeaea
+BoldBlack   = #8c77c3
+BoldRed     = #ff6b6b
+BoldGreen   = #00fa9a
+BoldYellow  = #ffd700
+BoldBlue    = #ba55d3
+BoldMagenta = #ff1493
+BoldCyan    = #00ced1
+BoldWhite   = #ffffff
+
+# Background & foreground colors
+BackgroundColour = #1a1a2e
+ForegroundColour = #eaeaea
+CursorColour     = #eaeaea

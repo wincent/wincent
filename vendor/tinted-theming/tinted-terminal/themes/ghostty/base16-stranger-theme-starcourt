@@ -1,0 +1,47 @@
+# vim: ft=ghostty
+# Stranger Theme Starcourt theme for Ghostty
+# Scheme Author: Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+# Scheme System: base16
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# Color palette
+palette = 0=#1a1a2e
+palette = 1=#ff6b6b
+palette = 2=#00fa9a
+palette = 3=#ffd700
+palette = 4=#ba55d3
+palette = 5=#ff1493
+palette = 6=#00ced1
+palette = 7=#eaeaea
+palette = 8=#8c77c3
+palette = 9=#ff6b6b
+palette = 10=#00fa9a
+palette = 11=#ffd700
+palette = 12=#ba55d3
+palette = 13=#ff1493
+palette = 14=#00ced1
+palette = 15=#ffffff
+palette = 16=#ffb347
+palette = 17=#d78b1f
+palette = 18=#2e2e42
+palette = 19=#3d3d66
+palette = 20=#bababa
+palette = 21=#f6f6f6
+
+# Foreground & background colors
+background = #1a1a2e
+foreground = #eaeaea
+cursor-color = #eaeaea
+selection-background = #eaeaea
+selection-foreground = #3d3d66
+search-background = #ffd700
+search-foreground = #2e2e42
+search-selected-background = #ffb347
+search-selected-foreground = #2e2e42
+
+# Set `macos-icon = custom-style` in your main configuration file to enable theming of the app icon.
+#
+# Set the ghost color to the lightest foreground:
+macos-icon-ghost-color = #ffffff
+# Replace the official icon's blue background with the designated bright blue color:
+macos-icon-screen-color = #ba55d3

@@ -1,0 +1,10 @@
+# Scheme name: nordfox
+# Scheme author: EdenEast (https://github.com/EdenEast)
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-xfce-terminal)
+[Scheme]
+Name=base16-nordfox
+ColorForeground=#cdcecf
+ColorBackground=#2e3440
+ColorCursor=#cdcecf
+ColorBoldIsBright=FALSE
+ColorPalette=#2e3440;#bf616a;#a3be8c;#ebcb8b;#81a1c1;#b48ead;#88c0d0;#cdcecf;#465780;#bf616a;#a3be8c;#ebcb8b;#81a1c1;#b48ead;#88c0d0;#e7ecf4

@@ -1,0 +1,30 @@
+# Tinted Terminal base16 color theme (https://github.com/tinted-theming)
+# Color scheme: Stranger Theme Starcourt by Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+
+name: Base16 Stranger Theme Starcourt
+accent: "#ba55d3" # base0D
+cursor: "#eaeaea" # base05
+background: "#1a1a2e" # base00
+foreground: "#eaeaea" # base05
+details: darker
+
+terminal_colors:
+  normal:
+    black: "#1a1a2e" # base00
+    red: "#ff6b6b" # base08
+    yellow: "#ffd700" # base0A
+    green: "#00fa9a" # base0B
+    cyan: "#00ced1" # base0C
+    blue: "#ba55d3" # base0D
+    magenta: "#ff1493" # base0E
+    white: "#eaeaea" # base05
+
+  bright:
+    black: "#8c77c3" # base03
+    red: "#ff6b6b" # base08
+    yellow: "#ffd700" # base0A
+    green: "#00fa9a" # base0B
+    cyan: "#00ced1" # base0C
+    blue: "#ba55d3" # base0D
+    magenta: "#ff1493" # base0E
+    white: "#ffffff" # base07

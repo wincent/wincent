@@ -1,34 +1,34 @@
 #!/usr/bin/env sh
 # tinted-shell (https://github.com/tinted-theming/tinted-shell)
 # Scheme name: Penumbra Light
-# Scheme author: Zachary Weiss (https://github.com/zacharyweiss)
+# Scheme author: Neal McKee (https://github.com/nealmckee/penumbra)
 # Template author: Tinted Theming (https://github.com/tinted-theming)
 export BASE16_THEME=penumbra-light
 
-color00="ff/fd/fb" # Base 00 - Black
-color01="ca/73/6c" # Base 08 - Red
-color02="47/a4/77" # Base 0B - Green
-color03="8d/97/41" # Base 0A - Yellow
-color04="57/94/d0" # Base 0D - Blue
-color05="94/81/cc" # Base 0E - Magenta
-color06="00/a2/af" # Base 0C - Cyan
-color07="63/63/63" # Base 05 - White
-color08="be/be/be" # Base 03 - Bright Black
+color00="ef/e8/dd" # Base 00 - Black
+color01="bb/62/6b" # Base 08 - Red
+color02="50/92/59" # Base 0B - Green
+color03="95/8a/1c" # Base 0A - Yellow
+color04="00/82/b5" # Base 0D - Blue
+color05="71/77/b0" # Base 0E - Magenta
+color06="00/8a/87" # Base 0C - Cyan
+color07="8b/8b/8b" # Base 05 - White
+color08="b4/b1/ad" # Base 03 - Bright Black
 color09="$color01" # Base 08 - Bright Red
 color10="$color02" # Base 0B - Bright Green
 color11="$color03" # Base 0A - Bright Yellow
 color12="$color04" # Base 0D - Bright Blue
 color13="$color05" # Base 0E - Bright Magenta
 color14="$color06" # Base 0C - Bright Cyan
-color15="24/27/2b" # Base 07 - Bright White
-color16="ba/82/3a" # Base 09
-color17="bc/73/a4" # Base 0F
-color18="ff/f7/ed" # Base 01
-color19="f2/e6/d4" # Base 02
-color20="8f/8f/8f" # Base 04
-color21="30/33/38" # Base 06
-color_foreground="63/63/63" # Base 05
-color_background="ff/fd/fb" # Base 00
+color15="2c/2e/31" # Base 07 - Bright White
+color16="b4/76/3e" # Base 09
+color17="9d/68/a2" # Base 0F
+color18="df/d9/d0" # Base 01
+color19="d1/cc/c5" # Base 02
+color20="a1/9f/9d" # Base 04
+color21="5e/60/63" # Base 06
+color_foreground="8b/8b/8b" # Base 05
+color_background="ef/e8/dd" # Base 00
 
 if [ -z "$TTY" ] && ! TTY=$(tty) || [ ! -w "$TTY" ]; then
   put_template() { true; }
@@ -84,13 +84,13 @@ put_template 21 "$color21"
 # foreground / background / cursor color
 if [ -n "$ITERM_SESSION_ID" ]; then
   # iTerm2 proprietary escape codes
-  put_template_custom Pg 636363 # foreground
-  put_template_custom Ph fffdfb # background
-  put_template_custom Pi 636363 # bold color
-  put_template_custom Pj f2e6d4 # selection color
-  put_template_custom Pk 636363 # selected text color
-  put_template_custom Pl 636363 # cursor
-  put_template_custom Pm fffdfb # cursor text
+  put_template_custom Pg 8b8b8b # foreground
+  put_template_custom Ph efe8dd # background
+  put_template_custom Pi 8b8b8b # bold color
+  put_template_custom Pj d1ccc5 # selection color
+  put_template_custom Pk 8b8b8b # selected text color
+  put_template_custom Pl 8b8b8b # cursor
+  put_template_custom Pm efe8dd # cursor text
 else
   put_template_var 10 "$color_foreground"
   if [ "$BASE16_SHELL_SET_BACKGROUND" != false ]; then
@@ -133,20 +133,20 @@ unset color_background
 
 # Optionally export variables
 if [ -n "$TINTED_SHELL_ENABLE_BASE16_VARS" ] || [ -n "$BASE16_SHELL_ENABLE_VARS" ]; then
-  export BASE16_COLOR_00_HEX="fffdfb"
-  export BASE16_COLOR_01_HEX="fff7ed"
-  export BASE16_COLOR_02_HEX="f2e6d4"
-  export BASE16_COLOR_03_HEX="bebebe"
-  export BASE16_COLOR_04_HEX="8f8f8f"
-  export BASE16_COLOR_05_HEX="636363"
-  export BASE16_COLOR_06_HEX="303338"
-  export BASE16_COLOR_07_HEX="24272b"
-  export BASE16_COLOR_08_HEX="ca736c"
-  export BASE16_COLOR_09_HEX="ba823a"
-  export BASE16_COLOR_0A_HEX="8d9741"
-  export BASE16_COLOR_0B_HEX="47a477"
-  export BASE16_COLOR_0C_HEX="00a2af"
-  export BASE16_COLOR_0D_HEX="5794d0"
-  export BASE16_COLOR_0E_HEX="9481cc"
-  export BASE16_COLOR_0F_HEX="bc73a4"
+  export BASE16_COLOR_00_HEX="efe8dd"
+  export BASE16_COLOR_01_HEX="dfd9d0"
+  export BASE16_COLOR_02_HEX="d1ccc5"
+  export BASE16_COLOR_03_HEX="b4b1ad"
+  export BASE16_COLOR_04_HEX="a19f9d"
+  export BASE16_COLOR_05_HEX="8b8b8b"
+  export BASE16_COLOR_06_HEX="5e6063"
+  export BASE16_COLOR_07_HEX="2c2e31"
+  export BASE16_COLOR_08_HEX="bb626b"
+  export BASE16_COLOR_09_HEX="b4763e"
+  export BASE16_COLOR_0A_HEX="958a1c"
+  export BASE16_COLOR_0B_HEX="509259"
+  export BASE16_COLOR_0C_HEX="008a87"
+  export BASE16_COLOR_0D_HEX="0082b5"
+  export BASE16_COLOR_0E_HEX="7177b0"
+  export BASE16_COLOR_0F_HEX="9d68a2"
 fi

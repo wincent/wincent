@@ -1,0 +1,27 @@
+# terafox theme for Mintty
+# Scheme Author: EdenEast (https://github.com/EdenEast)
+# Scheme System: base16
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# The 16 color palette
+Black       = #152528
+Red         = #e85c51
+Green       = #7aa4a1
+Yellow      = #fda47f
+Blue        = #5a93aa
+Magenta     = #ad5c7c
+Cyan        = #a1cdd8
+White       = #e6eaea
+BoldBlack   = #4e5157
+BoldRed     = #e85c51
+BoldGreen   = #7aa4a1
+BoldYellow  = #fda47f
+BoldBlue    = #5a93aa
+BoldMagenta = #ad5c7c
+BoldCyan    = #a1cdd8
+BoldWhite   = #eeeeee
+
+# Background & foreground colors
+BackgroundColour = #152528
+ForegroundColour = #e6eaea
+CursorColour     = #e6eaea

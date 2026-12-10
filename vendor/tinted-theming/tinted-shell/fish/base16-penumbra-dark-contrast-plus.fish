@@ -1,33 +1,33 @@
 #!/usr/bin/env fish
 # tinted-shell (https://github.com/tinted-theming/tinted-shell)
 # Scheme name: Penumbra Dark Contrast Plus
-# Scheme author: Zachary Weiss (https://github.com/zacharyweiss)
+# Scheme author: Neal McKee (https://github.com/nealmckee/penumbra)
 # Template author: Tinted Theming (https://github.com/tinted-theming)
 
-set -l color00 "18/1b/1f" # Base 00 - Black
-set -l color01 "df/7f/78" # Base 08 - Red
-set -l color02 "50/b5/84" # Base 0B - Green
-set -l color03 "9c/a7/48" # Base 0A - Yellow
-set -l color04 "61/a3/e6" # Base 0D - Blue
-set -l color05 "a4/8f/e1" # Base 0E - Magenta
-set -l color06 "00/b3/c2" # Base 0C - Cyan
-set -l color07 "ce/ce/ce" # Base 05 - White
-set -l color08 "63/63/63" # Base 03 - Bright Black
+set -l color00 "1d/20/24" # Base 00 - Black
+set -l color01 "cd/6b/76" # Base 08 - Red
+set -l color02 "58/a0/61" # Base 0B - Green
+set -l color03 "a3/97/20" # Base 0A - Yellow
+set -l color04 "00/8f/c6" # Base 0D - Blue
+set -l color05 "7d/82/c0" # Base 0E - Magenta
+set -l color06 "00/98/94" # Base 0C - Cyan
+set -l color07 "99/99/99" # Base 05 - White
+set -l color08 "5b/5d/62" # Base 03 - Bright Black
 set -l color09 "$color01" # Base 08 - Bright Red
 set -l color10 "$color02" # Base 0B - Bright Green
 set -l color11 "$color03" # Base 0A - Bright Yellow
 set -l color12 "$color04" # Base 0D - Bright Blue
 set -l color13 "$color05" # Base 0E - Bright Magenta
 set -l color14 "$color06" # Base 0C - Bright Cyan
-set -l color15 "ff/fd/fb" # Base 07 - Bright White
-set -l color16 "ce/90/42" # Base 09
-set -l color17 "d0/80/b6" # Base 0F
-set -l color18 "24/27/2b" # Base 01
-set -l color19 "3e/40/44" # Base 02
-set -l color20 "9e/9e/9e" # Base 04
-set -l color21 "ff/f7/ed" # Base 06
-set -l color_foreground "ce/ce/ce" # Base 05
-set -l color_background "18/1b/1f" # Base 00
+set -l color15 "ef/e8/dd" # Base 07 - Bright White
+set -l color16 "c5/81/45" # Base 09
+set -l color17 "ac/72/b2" # Base 0F
+set -l color18 "29/2b/30" # Base 01
+set -l color19 "40/42/46" # Base 02
+set -l color20 "7f/7f/81" # Base 04
+set -l color21 "ba/b8/b4" # Base 06
+set -l color_foreground "99/99/99" # Base 05
+set -l color_background "1d/20/24" # Base 00
 
 if test -z "$TTY"
   set -gx TTY (tty)
@@ -85,13 +85,13 @@ put_template 21 $color21
 
 # foreground / background / cursor color
 if test -n "$ITERM_SESSION_ID"
-  put_template_custom Pg cecece # foreground
-  put_template_custom Ph 181b1f # background
-  put_template_custom Pi cecece # bold color
-  put_template_custom Pj 3e4044 # selection color
-  put_template_custom Pk cecece # selected text color
-  put_template_custom Pl cecece # cursor
-  put_template_custom Pm 181b1f # cursor text
+  put_template_custom Pg 999999 # foreground
+  put_template_custom Ph 1d2024 # background
+  put_template_custom Pi 999999 # bold color
+  put_template_custom Pj 404246 # selection color
+  put_template_custom Pk 999999 # selected text color
+  put_template_custom Pl 999999 # cursor
+  put_template_custom Pm 1d2024 # cursor text
 else
   put_template_var 10 $color_foreground
   if test "$BASE16_SHELL_SET_BACKGROUND" != false
@@ -113,11 +113,11 @@ set -U fish_color_error brred
 set -U fish_color_param brcyan
 set -U fish_color_valid_path --underline
 set -U fish_color_option brcyan --italics
-set -U fish_color_comment 636363
-set -U fish_color_selection fff7ed --background=3e4044
+set -U fish_color_comment 5b5d62
+set -U fish_color_selection bab8b4 --background=404246
 set -U fish_color_operator magenta
-set -U fish_color_escape ce9042
-set -U fish_color_autosuggestion 636363
+set -U fish_color_escape c58145
+set -U fish_color_autosuggestion 5b5d62
 set -U fish_color_cwd green
 set -U fish_color_cwd_root red
 set -U fish_color_user brgreen
@@ -125,17 +125,17 @@ set -U fish_color_host normal
 set -U fish_color_host_remote normal
 set -U fish_color_status red
 set -U fish_color_cancel -r
-set -U fish_color_search_match yellow --background=3e4044
+set -U fish_color_search_match yellow --background=404246
 set -U fish_color_history_current --underline=curly
-set -U fish_pager_color_progress 24272b --background=9e9e9e
-set -U fish_pager_color_background --background=181b1f
+set -U fish_pager_color_progress 292b30 --background=7f7f81
+set -U fish_pager_color_background --background=1d2024
 set -U fish_pager_color_prefix --bold --italics
 set -U fish_pager_color_completion normal
-set -U fish_pager_color_description ce9042
-set -U fish_pager_color_selected_background --background=3e4044
-set -U fish_pager_color_selected_prefix --bold --italics --background=3e4044
+set -U fish_pager_color_description c58145
+set -U fish_pager_color_selected_background --background=404246
+set -U fish_pager_color_selected_prefix --bold --italics --background=404246
 set -U fish_pager_color_selected_completion normal
-set -U fish_pager_color_description ce9042
+set -U fish_pager_color_description c58145
 
 # clean up
 set -e color00
@@ -174,20 +174,20 @@ set -Ux BASE16_THEME penumbra-dark-contrast-plus
 
 # Optionally export variables
 if test -n "$TINTED_SHELL_ENABLE_BASE16_VARS"; or test -n "$BASE16_SHELL_ENABLE_VARS"
-  set -gx BASE16_COLOR_00_HEX "181b1f"
-  set -gx BASE16_COLOR_01_HEX "24272b"
-  set -gx BASE16_COLOR_02_HEX "3e4044"
-  set -gx BASE16_COLOR_03_HEX "636363"
-  set -gx BASE16_COLOR_04_HEX "9e9e9e"
-  set -gx BASE16_COLOR_05_HEX "cecece"
-  set -gx BASE16_COLOR_06_HEX "fff7ed"
-  set -gx BASE16_COLOR_07_HEX "fffdfb"
-  set -gx BASE16_COLOR_08_HEX "df7f78"
-  set -gx BASE16_COLOR_09_HEX "ce9042"
-  set -gx BASE16_COLOR_0A_HEX "9ca748"
-  set -gx BASE16_COLOR_0B_HEX "50b584"
-  set -gx BASE16_COLOR_0C_HEX "00b3c2"
-  set -gx BASE16_COLOR_0D_HEX "61a3e6"
-  set -gx BASE16_COLOR_0E_HEX "a48fe1"
-  set -gx BASE16_COLOR_0F_HEX "d080b6"
+  set -gx BASE16_COLOR_00_HEX "1d2024"
+  set -gx BASE16_COLOR_01_HEX "292b30"
+  set -gx BASE16_COLOR_02_HEX "404246"
+  set -gx BASE16_COLOR_03_HEX "5b5d62"
+  set -gx BASE16_COLOR_04_HEX "7f7f81"
+  set -gx BASE16_COLOR_05_HEX "999999"
+  set -gx BASE16_COLOR_06_HEX "bab8b4"
+  set -gx BASE16_COLOR_07_HEX "efe8dd"
+  set -gx BASE16_COLOR_08_HEX "cd6b76"
+  set -gx BASE16_COLOR_09_HEX "c58145"
+  set -gx BASE16_COLOR_0A_HEX "a39720"
+  set -gx BASE16_COLOR_0B_HEX "58a061"
+  set -gx BASE16_COLOR_0C_HEX "009894"
+  set -gx BASE16_COLOR_0D_HEX "008fc6"
+  set -gx BASE16_COLOR_0E_HEX "7d82c0"
+  set -gx BASE16_COLOR_0F_HEX "ac72b2"
 end

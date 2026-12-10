@@ -1,0 +1,43 @@
+# base24 Penumbra Dark Contrast Plus Plus
+# Scheme author: Neal McKee (https://github.com/nealmckee/penumbra)
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-termihal)
+
+[colors]
+background = "#101317"
+foreground = "#a9a9a9"
+
+cursor_bg = "#a9a9a9"
+cursor_border = "#a9a9a9"
+cursor_fg = "#101317"
+
+selection_bg = "#a9a9a9"
+selection_fg = "#393c42"
+
+ansi = [
+  "#101317",
+  "#e17782",
+  "#62b06c",
+  "#b4a724",
+  "#009edb",
+  "#8a90d4",
+  "#00a8a4",
+  "#a9a9a9"
+]
+brights = [
+  "#575b62",
+  "#e17782",
+  "#62b06c",
+  "#b4a724",
+  "#009edb",
+  "#be7fc4",
+  "#00a8a4",
+  "#eee8dd"
+]
+
+[colors.indexed]
+16 = "#d88f4c"
+17 = "#be7fc4"
+18 = "#1b1e23"
+19 = "#393c42"
+20 = "#88898b"
+21 = "#c2c0bd"

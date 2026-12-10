@@ -1,0 +1,10 @@
+# Scheme name: Stranger Theme Starcourt
+# Scheme author: Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-xfce-terminal)
+[Scheme]
+Name=base16-stranger-theme-starcourt
+ColorForeground=#eaeaea
+ColorBackground=#1a1a2e
+ColorCursor=#eaeaea
+ColorBoldIsBright=FALSE
+ColorPalette=#1a1a2e;#ff6b6b;#00fa9a;#ffd700;#ba55d3;#ff1493;#00ced1;#eaeaea;#8c77c3;#ff6b6b;#00fa9a;#ffd700;#ba55d3;#ff1493;#00ced1;#ffffff

@@ -1,92 +1,92 @@
 [Background]
-Color=24,27,31
+Color=29,32,36
 
 [BackgroundFaint]
-Color=24,27,31
+Color=29,32,36
 
 [BackgroundIntense]
-Color=24,27,31
+Color=29,32,36
 
 [Color0]
-Color=24,27,31
+Color=29,32,36
 
 [Color0Faint]
-Color=24,27,31
+Color=29,32,36
 
 [Color0Intense]
-Color=99,99,99
+Color=91,93,98
 
 [Color1]
-Color=223,127,120
+Color=205,107,118
 
 [Color1Faint]
-Color=223,127,120
+Color=205,107,118
 
 [Color1Intense]
-Color=223,127,120
+Color=205,107,118
 
 [Color2]
-Color=80,181,132
+Color=88,160,97
 
 [Color2Faint]
-Color=80,181,132
+Color=88,160,97
 
 [Color2Intense]
-Color=80,181,132
+Color=88,160,97
 
 [Color3]
-Color=156,167,72
+Color=163,151,32
 
 [Color3Faint]
-Color=156,167,72
+Color=163,151,32
 
 [Color3Intense]
-Color=156,167,72
+Color=163,151,32
 
 [Color4]
-Color=97,163,230
+Color=0,143,198
 
 [Color4Faint]
-Color=97,163,230
+Color=0,143,198
 
 [Color4Intense]
-Color=97,163,230
+Color=0,143,198
 
 [Color5]
-Color=164,143,225
+Color=125,130,192
 
 [Color5Faint]
-Color=164,143,225
+Color=125,130,192
 
 [Color5Intense]
-Color=164,143,225
+Color=125,130,192
 
 [Color6]
-Color=0,179,194
+Color=0,152,148
 
 [Color6Faint]
-Color=0,179,194
+Color=0,152,148
 
 [Color6Intense]
-Color=0,179,194
+Color=0,152,148
 
 [Color7]
-Color=206,206,206
+Color=153,153,153
 
 [Color7Faint]
-Color=206,206,206
+Color=153,153,153
 
 [Color7Intense]
-Color=255,253,251
+Color=239,232,221
 
 [Foreground]
-Color=206,206,206
+Color=153,153,153
 
 [ForegroundFaint]
-Color=206,206,206
+Color=153,153,153
 
 [ForegroundIntense]
-Color=255,253,251
+Color=239,232,221
 
 [General]
 Description=Penumbra Dark Contrast Plus

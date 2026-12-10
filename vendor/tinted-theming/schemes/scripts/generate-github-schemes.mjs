@@ -254,6 +254,10 @@ const T8_UI = {
   'status.info': 'fgColor-accent',
   'tooltip.background': 'bgColor-emphasis',
   'tooltip.foreground': 'fgColor-onEmphasis',
+  // Left unset, the builder derives buttons from the palette, and the ANSI
+  // white that light themes use is gray: dark text on a dark gray button.
+  'highlight.button.background': 'button-default-bgColor-rest',
+  'highlight.button.foreground': 'button-default-fgColor-rest',
 }
 
 // ─────────────────────────────────────────────────────────────────────────

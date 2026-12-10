@@ -1,0 +1,47 @@
+# vim: ft=ghostty
+# Penumbra Dark theme for Ghostty
+# Scheme Author: Neal McKee (https://github.com/nealmckee/penumbra)
+# Scheme System: base24
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# Color palette
+palette = 0=#2c2e31
+palette = 1=#ba616a
+palette = 2=#4f9158
+palette = 3=#948a1d
+palette = 4=#0081b4
+palette = 5=#7176ae
+palette = 6=#008986
+palette = 7=#8b8b8b
+palette = 8=#5e6063
+palette = 9=#ba616a
+palette = 10=#4f9158
+palette = 11=#948a1d
+palette = 12=#0081b4
+palette = 13=#9c67a1
+palette = 14=#008986
+palette = 15=#efe8dd
+palette = 16=#b3763e
+palette = 17=#9c67a1
+palette = 18=#383a3d
+palette = 19=#484a4d
+palette = 20=#777879
+palette = 21=#b4b1ad
+
+# Foreground & background colors
+background = #2c2e31
+foreground = #8b8b8b
+cursor-color = #8b8b8b
+selection-background = #8b8b8b
+selection-foreground = #484a4d
+search-background = #948a1d
+search-foreground = #383a3d
+search-selected-background = #b3763e
+search-selected-foreground = #383a3d
+
+# Set `macos-icon = custom-style` in your main configuration file to enable theming of the app icon.
+#
+# Set the ghost color to the lightest foreground:
+macos-icon-ghost-color = #efe8dd
+# Replace the official icon's blue background with the designated bright blue color:
+macos-icon-screen-color = #0081b4

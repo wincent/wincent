@@ -1,0 +1,41 @@
+# Rio Terminal base24 color theme (https://github.com/tinted-theming)
+# Color scheme: Stranger Theme Hawkins by Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+
+[colors]
+selection-background = '#e8dcc8' # base05
+selection-foreground = '#4d4339' # base02
+
+cursor         = '#e8dcc8' # base05
+tabs           = '#40362c' # base01
+tabs-active    = '#4d4339' # base02
+
+background     = '#2c2218' # base00
+foreground     = '#e8dcc8' # base05
+black          = '#2c2218' # base00
+red            = '#bf616a' # base08
+yellow         = '#ebcb8b' # base0A
+green          = '#a3be8c' # base0B
+cyan           = '#88c0d0' # base0C
+blue           = '#81a1c1' # base0D
+magenta        = '#b48ead' # base0E
+white          = '#e8dcc8' # base05
+
+dim-foreground   = '#e8dcc8' # base05
+dim-black        = '#40362c' # base01
+dim-red          = '#bf616a' # base08
+dim-yellow       = '#ebcb8b' # base0A
+dim-green        = '#a3be8c' # base0B
+dim-cyan         = '#88c0d0' # base0C
+dim-blue         = '#81a1c1' # base0D
+dim-magenta      = '#b48ead' # base0E
+dim-white        = '#b8ac98' # base04
+
+light-foreground = '#e8dcc8' # base05
+light-black      = '#9e8766' # base03
+light-red        = '#dd7f88' # base12
+light-yellow     = '#ffe9a9' # base13
+light-green      = '#c1dcaa' # base14
+light-cyan       = '#a6deee' # base15
+light-blue       = '#9fbfdf' # base16
+light-magenta    = '#d2accb' # base17
+light-white      = '#ffffff' # base07

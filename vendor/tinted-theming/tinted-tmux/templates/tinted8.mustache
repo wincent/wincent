@@ -37,6 +37,28 @@ set-window-option -g window-status-activity-style "fg=#{{ui.global.foreground.no
 # style for command messages
 set-option -g message-command-style "fg=#{{ui.global.foreground.light.hex}},bg=#{{ui.global.background.light.hex}}"
 
+# theme colours (tmux 3.8+ popups, menus and copy mode)
+set-option -sq dark-theme-black "#{{ui.global.background.normal.hex}}"
+set-option -sq dark-theme-white "#{{ui.global.foreground.normal.hex}}"
+set-option -sq dark-theme-light-grey "#{{ui.global.foreground.dark.hex}}"
+set-option -sq dark-theme-dark-grey "#{{ui.global.background.light.hex}}"
+set-option -sq dark-theme-green "#{{palette.green.normal.hex}}"
+set-option -sq dark-theme-yellow "#{{palette.yellow.normal.hex}}"
+set-option -sq dark-theme-red "#{{palette.red.normal.hex}}"
+set-option -sq dark-theme-blue "#{{palette.blue.normal.hex}}"
+set-option -sq dark-theme-cyan "#{{palette.cyan.normal.hex}}"
+set-option -sq dark-theme-magenta "#{{palette.magenta.normal.hex}}"
+set-option -sq light-theme-black "#{{ui.global.background.normal.hex}}"
+set-option -sq light-theme-white "#{{ui.global.foreground.normal.hex}}"
+set-option -sq light-theme-light-grey "#{{ui.global.foreground.dark.hex}}"
+set-option -sq light-theme-dark-grey "#{{ui.global.background.light.hex}}"
+set-option -sq light-theme-green "#{{palette.green.normal.hex}}"
+set-option -sq light-theme-yellow "#{{palette.yellow.normal.hex}}"
+set-option -sq light-theme-red "#{{palette.red.normal.hex}}"
+set-option -sq light-theme-blue "#{{palette.blue.normal.hex}}"
+set-option -sq light-theme-cyan "#{{palette.cyan.normal.hex}}"
+set-option -sq light-theme-magenta "#{{palette.magenta.normal.hex}}"
+
 # Optional active/inactive pane state
 if-shell '[ "$TINTED_TMUX_OPTION_ACTIVE" = "1" ]' {
   set-window-option -g window-active-style "fg=#{{ui.global.foreground.normal.hex}},bg=#{{ui.global.background.normal.hex}}"

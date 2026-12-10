@@ -1,0 +1,41 @@
+# Rio Terminal base16 color theme (https://github.com/tinted-theming)
+# Color scheme: Stranger Theme Starcourt by Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+
+[colors]
+selection-background = '#eaeaea' # base05
+selection-foreground = '#3d3d66' # base02
+
+cursor         = '#eaeaea' # base05
+tabs           = '#2e2e42' # base01
+tabs-active    = '#3d3d66' # base02
+
+background     = '#1a1a2e' # base00
+foreground     = '#eaeaea' # base05
+black          = '#1a1a2e' # base00
+red            = '#ff6b6b' # base08
+yellow         = '#ffd700' # base0A
+green          = '#00fa9a' # base0B
+cyan           = '#00ced1' # base0C
+blue           = '#ba55d3' # base0D
+magenta        = '#ff1493' # base0E
+white          = '#eaeaea' # base05
+
+dim-foreground   = '#eaeaea' # base05
+dim-black        = '#2e2e42' # base01
+dim-red          = '#ff6b6b' # base08
+dim-yellow       = '#ffd700' # base0A
+dim-green        = '#00fa9a' # base0B
+dim-cyan         = '#00ced1' # base0C
+dim-blue         = '#ba55d3' # base0D
+dim-magenta      = '#ff1493' # base0E
+dim-white        = '#bababa' # base04
+
+light-foreground = '#eaeaea' # base05
+light-black      = '#8c77c3' # base03
+light-red        = '#ff6b6b' # base08
+light-yellow     = '#ffd700' # base0A
+light-green      = '#00fa9a' # base0B
+light-cyan       = '#00ced1' # base0C
+light-blue       = '#ba55d3' # base0D
+light-magenta    = '#ff1493' # base0E
+light-white      = '#ffffff' # base07

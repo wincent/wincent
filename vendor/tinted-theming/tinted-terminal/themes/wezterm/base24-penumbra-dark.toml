@@ -1,0 +1,43 @@
+# base24 Penumbra Dark
+# Scheme author: Neal McKee (https://github.com/nealmckee/penumbra)
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-termihal)
+
+[colors]
+background = "#2c2e31"
+foreground = "#8b8b8b"
+
+cursor_bg = "#8b8b8b"
+cursor_border = "#8b8b8b"
+cursor_fg = "#2c2e31"
+
+selection_bg = "#8b8b8b"
+selection_fg = "#484a4d"
+
+ansi = [
+  "#2c2e31",
+  "#ba616a",
+  "#4f9158",
+  "#948a1d",
+  "#0081b4",
+  "#7176ae",
+  "#008986",
+  "#8b8b8b"
+]
+brights = [
+  "#5e6063",
+  "#ba616a",
+  "#4f9158",
+  "#948a1d",
+  "#0081b4",
+  "#9c67a1",
+  "#008986",
+  "#efe8dd"
+]
+
+[colors.indexed]
+16 = "#b3763e"
+17 = "#9c67a1"
+18 = "#383a3d"
+19 = "#484a4d"
+20 = "#777879"
+21 = "#b4b1ad"

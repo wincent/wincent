@@ -1,0 +1,43 @@
+# base16 Stranger Theme Dimension X
+# Scheme author: Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-termihal)
+
+[colors]
+background = "#1e1a1a"
+foreground = "#e8d5d5"
+
+cursor_bg = "#e8d5d5"
+cursor_border = "#e8d5d5"
+cursor_fg = "#1e1a1a"
+
+selection_bg = "#e8d5d5"
+selection_fg = "#523535"
+
+ansi = [
+  "#1e1a1a",
+  "#ff6b6b",
+  "#8fae7e",
+  "#d19a66",
+  "#c678dd",
+  "#ff55aa",
+  "#7fb5b0",
+  "#e8d5d5"
+]
+brights = [
+  "#9a7c7c",
+  "#ff6b6b",
+  "#8fae7e",
+  "#d19a66",
+  "#c678dd",
+  "#ff55aa",
+  "#7fb5b0",
+  "#ffffff"
+]
+
+[colors.indexed]
+16 = "#ff6b6b"
+17 = "#d74343"
+18 = "#322e2e"
+19 = "#523535"
+20 = "#b8a5a5"
+21 = "#f4e1e1"

@@ -1,0 +1,30 @@
+# Tinted Terminal base24 color theme (https://github.com/tinted-theming)
+# Color scheme: Stranger Theme Hawkins by Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+
+name: Base24 Stranger Theme Hawkins
+accent: "#81a1c1" # base0D
+cursor: "#e8dcc8" # base05
+background: "#2c2218" # base00
+foreground: "#e8dcc8" # base05
+details: darker
+
+terminal_colors:
+  normal:
+    black: "#2c2218" # base00
+    red: "#bf616a" # base08
+    yellow: "#ebcb8b" # base0A
+    green: "#a3be8c" # base0B
+    cyan: "#88c0d0" # base0C
+    blue: "#81a1c1" # base0D
+    magenta: "#b48ead" # base0E
+    white: "#e8dcc8" # base05
+
+  bright:
+    black: "#9e8766" # base03
+    red: "#dd7f88" # base12
+    yellow: "#ffe9a9" # base13
+    green: "#c1dcaa" # base14
+    cyan: "#a6deee" # base15
+    blue: "#9fbfdf" # base16
+    magenta: "#d2accb" # base17
+    white: "#ffffff" # base07

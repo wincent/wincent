@@ -1,0 +1,10 @@
+# Scheme name: Penumbra Dark Contrast Plus Plus
+# Scheme author: Neal McKee (https://github.com/nealmckee/penumbra)
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-xfce-terminal)
+[Scheme]
+Name=base24-penumbra-dark-contrast-plus-plus
+ColorForeground=#a9a9a9
+ColorBackground=#101317
+ColorCursor=#a9a9a9
+ColorBoldIsBright=FALSE
+ColorPalette=#101317;#e17782;#62b06c;#b4a724;#009edb;#8a90d4;#00a8a4;#a9a9a9;#575b62;#e17782;#62b06c;#b4a724;#009edb;#be7fc4;#00a8a4;#eee8dd

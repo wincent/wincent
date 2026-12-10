@@ -3,8 +3,8 @@
     "prefix": "aspects/dotfiles/files/.config/yazi/vendor/plugins",
     "url": "https://github.com/yazi-rs/plugins.git",
     "branch": "main",
-    "previous": "9166202cc1694c98bac3a639874d6f4c0eaa2dab",
-    "current": "25d992d7de29a6fbaeff8d3b27007a33225cd118"
+    "previous": "25d992d7de29a6fbaeff8d3b27007a33225cd118",
+    "current": "bebf71320366393150774da8d497b34471599870"
   },
   "github/mafredri/zsh-async": {
     "prefix": "aspects/dotfiles/files/.zsh/zsh-async",
@@ -24,8 +24,8 @@
     "prefix": "aspects/dotfiles/files/.zsh/zsh-completions",
     "url": "https://github.com/zsh-users/zsh-completions.git",
     "branch": "master",
-    "previous": "8cd3bd78e8b1f17271cfdd8269074e5557d8d7b8",
-    "current": "989b23277ab33e8d5e82df6aed936e846db9d8b8"
+    "previous": "989b23277ab33e8d5e82df6aed936e846db9d8b8",
+    "current": "cd09686037aaaaf5fa13f820d69461f98fa7b6fe"
   },
   "github/zsh-users/zsh-history-substring-search": {
     "prefix": "aspects/dotfiles/files/.zsh/zsh-history-substring-search",
@@ -38,15 +38,15 @@
     "prefix": "aspects/dotfiles/files/.zsh/zsh-syntax-highlighting",
     "url": "https://github.com/zsh-users/zsh-syntax-highlighting.git",
     "branch": "master",
-    "previous": "2fc57d63067c18b1100ecdbf684fa5baf49459d1",
-    "current": "e6683f20e5c38d3e5447f45845d04ddda75d0f23"
+    "previous": "e6683f20e5c38d3e5447f45845d04ddda75d0f23",
+    "current": "71cc62871d79f0e68bfd6ccecbc624bb1a0ebbc2"
   },
   "github/L3MON4D3/LuaSnip": {
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/LuaSnip",
     "url": "https://github.com/L3MON4D3/LuaSnip.git",
     "branch": "master",
-    "previous": "a62e1083a3cfe8b6b206e7d3d33a51091df25357",
-    "current": "0abc8f390b278c3b4aabc4c004ac8a088b65cf24"
+    "previous": "0abc8f390b278c3b4aabc4c004ac8a088b65cf24",
+    "current": "8f449f085441b134cc7c14f7b4cb55b881f6871a"
   },
   "github/vim-scripts/applescript.vim": {
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/applescript.vim",
@@ -59,8 +59,8 @@
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/base16-nvim",
     "url": "https://github.com/wincent/base16-nvim.git",
     "branch": "main",
-    "previous": "40d4d723d36fe57d75e6b6009c686390005dbf55",
-    "current": "9235d1c391e5f014f5620550bc9a99235de63ef9"
+    "previous": "9235d1c391e5f014f5620550bc9a99235de63ef9",
+    "current": "49529b51beded573b28e9f107c6a2d96f4dfe724"
   },
   "github/crispgm/cmp-beancount": {
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/cmp-beancount",
@@ -95,7 +95,7 @@
     "url": "https://github.com/hrsh7th/cmp-nvim-lsp.git",
     "branch": "main",
     "previous": "cbc7b02bb99fae35cb42f514762b89b5126651ef",
-    "current": "cbc7b02bb99fae35cb42f514762b89b5126651ef"
+    "current": "cd4ee08a988deb47ac3726f418fb27fe1a95729d"
   },
   "github/hrsh7th/cmp-nvim-lua": {
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/cmp-nvim-lua",
@@ -151,8 +151,8 @@
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/indent-blankline.nvim",
     "url": "https://github.com/lukas-reineke/indent-blankline.nvim.git",
     "branch": "master",
-    "previous": "d28a3f70721c79e3c5f6693057ae929f3d9c0a03",
-    "current": "f1e186e44d3b7f9ae918008e2c28ce37c6023d2d"
+    "previous": "f1e186e44d3b7f9ae918008e2c28ce37c6023d2d",
+    "current": "241f445e6b6e71880a5c535d450e36d9e85c9f61"
   },
   "github/wincent/loupe": {
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/loupe",
@@ -172,29 +172,29 @@
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/mini.ai",
     "url": "https://github.com/nvim-mini/mini.ai.git",
     "branch": "main",
-    "previous": "d0c4987a1ead2bcf4eb22cc9815c662d76677c08",
-    "current": "a4f5648dedf435e6306205135d1babb563b55d28"
+    "previous": "a4f5648dedf435e6306205135d1babb563b55d28",
+    "current": "813d10a43d5d4eda4816e6a27eb6bf6250f75ea8"
   },
   "github/nvim-mini/mini.extra": {
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/mini.extra",
     "url": "https://github.com/nvim-mini/mini.extra.git",
     "branch": "main",
-    "previous": "6cbc59d875a9768819091d0a56223205022cbe72",
-    "current": "1bce4ba33fdabb3c003cbb2170b68a3b09222360"
+    "previous": "1bce4ba33fdabb3c003cbb2170b68a3b09222360",
+    "current": "4384356a18a230de6f4c930a8fc720085c3fa0df"
   },
   "github/nvim-mini/mini.icons": {
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/mini.icons",
     "url": "https://github.com/nvim-mini/mini.icons.git",
     "branch": "main",
-    "previous": "9e4c1645ce2b78afd6191b6be2c38bc0f998dd48",
-    "current": "eab3e692d796d78ea6ffc978d8a380ff26fcf4e3"
+    "previous": "eab3e692d796d78ea6ffc978d8a380ff26fcf4e3",
+    "current": "5d58117d176c133f4cb5585ec8cb3450881c89a0"
   },
   "github/nvim-mini/mini.surround": {
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/mini.surround",
     "url": "https://github.com/nvim-mini/mini.surround.git",
     "branch": "main",
-    "previous": "59ce0acf79e1d930756ef3a7cb4c2369560cf548",
-    "current": "5357f00aca51a3b43e7775901b1ad9699f8c2678"
+    "previous": "5357f00aca51a3b43e7775901b1ad9699f8c2678",
+    "current": "77f376bdebb3440ad13bc40b48062b29bccb7577"
   },
   "github/eagletmt/neco-ghc": {
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/neco-ghc",
@@ -214,29 +214,29 @@
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/nvim-cmp",
     "url": "https://github.com/hrsh7th/nvim-cmp.git",
     "branch": "main",
-    "previous": "a1d504892f2bc56c2e79b65c6faded2fd21f3eca",
-    "current": "2ffe79f1f021def8dd1fcd81deb16f1bb0d989f3"
+    "previous": "2ffe79f1f021def8dd1fcd81deb16f1bb0d989f3",
+    "current": "fe29aba4117227a6df637bc41e4b4fb4e98864a0"
   },
   "github/neovim/nvim-lspconfig": {
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/nvim-lspconfig",
     "url": "https://github.com/neovim/nvim-lspconfig.git",
     "branch": "master",
-    "previous": "77b7432d4770d23b277d37923e5a08a442d8bb07",
-    "current": "cc404d425c7752f56b8eaa269107be44d888ea51"
+    "previous": "cc404d425c7752f56b8eaa269107be44d888ea51",
+    "current": "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731"
   },
   "github/kyazdani42/nvim-tree.lua": {
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/nvim-tree.lua",
     "url": "https://github.com/kyazdani42/nvim-tree.lua.git",
     "branch": "master",
-    "previous": "9a2e0006d42f292eb3ade7dfdff201a7429a780c",
-    "current": "69eb0c34ed3d836d5a0d92d913b77dd73b054f2f"
+    "previous": "69eb0c34ed3d836d5a0d92d913b77dd73b054f2f",
+    "current": "63b7330372413763319678e97cd8fba525d64994"
   },
   "github/nvim-treesitter/nvim-treesitter": {
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/nvim-treesitter",
     "url": "https://github.com/nvim-treesitter/nvim-treesitter.git",
     "branch": "main",
-    "previous": "29212d826054bb2948fa9d3a99eca9bf6a050eb2",
-    "current": "610734c5d3e59761d5f79318d120633374537fa5"
+    "previous": "610734c5d3e59761d5f79318d120633374537fa5",
+    "current": "a7250f678e38943f12cd72c6d962ad564626c0aa"
   },
   "github/nvim-treesitter/nvim-treesitter-textobjects": {
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/nvim-treesitter-textobjects",
@@ -249,8 +249,8 @@
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/oil.nvim",
     "url": "https://github.com/stevearc/oil.nvim.git",
     "branch": "master",
-    "previous": "b73018b75affd13fa38e2fc94ef753b465f770d7",
-    "current": "d3733d933833a0e59b813ecec99341527adf0c28"
+    "previous": "d3733d933833a0e59b813ecec99341527adf0c28",
+    "current": "a4f13bead0adbae0744ed8b9920144c9852e8a0f"
   },
   "github/wincent/pinnacle": {
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/pinnacle",
@@ -410,8 +410,8 @@
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/vim-slime",
     "url": "https://github.com/jpalardy/vim-slime.git",
     "branch": "main",
-    "previous": "2cfdc3b24e7ebaa64f5a1a04b00555600c622b79",
-    "current": "305b4d81ff4630af5137fdeffb54aa0fef14761b"
+    "previous": "305b4d81ff4630af5137fdeffb54aa0fef14761b",
+    "current": "375999b91aa9bd227350140d4aedc6d2ff8554ac"
   },
   "github/tpope/vim-speeddating": {
     "prefix": "aspects/nvim/files/.config/nvim/pack/bundle/opt/vim-speeddating",
@@ -445,42 +445,42 @@
     "prefix": "vendor/n",
     "url": "https://github.com/tj/n.git",
     "branch": "master",
-    "previous": "f52d2172f12cd76f0efe9524690723f52ab74f40",
-    "current": "f2fa928b6abc85c35455a929246330729e0febc3"
+    "previous": "f2fa928b6abc85c35455a929246330729e0febc3",
+    "current": "443f75e6bb425f1a2d6e36c4b2032e6e9b6e1e99"
   },
   "github/tinted-theming/schemes": {
     "prefix": "vendor/tinted-theming/schemes",
     "url": "https://github.com/tinted-theming/schemes.git",
     "branch": "spec-0.11",
-    "previous": "3ac91137e879502c442ab89ba0f1a98077d0da9d",
-    "current": "05e6e6f7e53a2745345ba3658b0172831ff54e9b"
+    "previous": "05e6e6f7e53a2745345ba3658b0172831ff54e9b",
+    "current": "6f92e2d42f1ecff784a7a7b2e1dc9da00a97b8b6"
   },
   "github/tinted-theming/tinted-shell": {
     "prefix": "vendor/tinted-theming/tinted-shell",
     "url": "https://github.com/tinted-theming/tinted-shell.git",
     "branch": "main",
-    "previous": "9359c5da5adec80f374a6ef62178ab3e5613c800",
-    "current": "bd6d7953c5ca08dc0daed0edf019f047b9244bbc"
+    "previous": "bd6d7953c5ca08dc0daed0edf019f047b9244bbc",
+    "current": "e13e5017c8d6bd76edb9cef9e0b7c4f7f4e8435d"
   },
   "github/tinted-theming/tinted-terminal": {
     "prefix": "vendor/tinted-theming/tinted-terminal",
     "url": "https://github.com/tinted-theming/tinted-terminal.git",
     "branch": "main",
-    "previous": "e7159173c6d296cd764fab2bf543233dbaa5e7d8",
-    "current": "cd1785404c94d2d812d85da51010639e2fc86ca9"
+    "previous": "cd1785404c94d2d812d85da51010639e2fc86ca9",
+    "current": "04fabf362fcee067ddf9dac1788178e398769738"
   },
   "github/tinted-theming/tinted-tmux": {
     "prefix": "vendor/tinted-theming/tinted-tmux",
     "url": "https://github.com/tinted-theming/tinted-tmux.git",
     "branch": "main",
-    "previous": "b5fc02e0114b955f74aaae1863e6f0fe92e57b74",
-    "current": "52ca6db881bcf3cdb3ce8c598ad3c68d7888be09"
+    "previous": "52ca6db881bcf3cdb3ce8c598ad3c68d7888be09",
+    "current": "d75ac4e7030e89743e476351be5dd0747fd08332"
   },
   "github/tinted-theming/tinted-vim": {
     "prefix": "vendor/tinted-theming/tinted-vim",
     "url": "https://github.com/tinted-theming/tinted-vim.git",
     "branch": "main",
-    "previous": "20b38956ff17a7f72ee51b01fbc2638a376d063d",
-    "current": "cd11247c404739be0c4a77042e862c3a3967eb26"
+    "previous": "cd11247c404739be0c4a77042e862c3a3967eb26",
+    "current": "17e8761922179d73bf0756b5eada76882564c051"
   }
 }

@@ -37,6 +37,28 @@ set-window-option -g window-status-activity-style "fg=#{{base05-hex}},bg=#{{base
 # style for command messages
 set-option -g message-command-style "fg=#{{base06-hex}},bg=#{{base01-hex}}"
 
+# theme colours (tmux 3.8+ popups, menus and copy mode)
+set-option -sq dark-theme-black "#{{base00-hex}}"
+set-option -sq dark-theme-white "#{{base05-hex}}"
+set-option -sq dark-theme-light-grey "#{{base04-hex}}"
+set-option -sq dark-theme-dark-grey "#{{base01-hex}}"
+set-option -sq dark-theme-green "#{{base0B-hex}}"
+set-option -sq dark-theme-yellow "#{{base0A-hex}}"
+set-option -sq dark-theme-red "#{{base08-hex}}"
+set-option -sq dark-theme-blue "#{{base0D-hex}}"
+set-option -sq dark-theme-cyan "#{{base0C-hex}}"
+set-option -sq dark-theme-magenta "#{{base0E-hex}}"
+set-option -sq light-theme-black "#{{base00-hex}}"
+set-option -sq light-theme-white "#{{base05-hex}}"
+set-option -sq light-theme-light-grey "#{{base04-hex}}"
+set-option -sq light-theme-dark-grey "#{{base01-hex}}"
+set-option -sq light-theme-green "#{{base0B-hex}}"
+set-option -sq light-theme-yellow "#{{base0A-hex}}"
+set-option -sq light-theme-red "#{{base08-hex}}"
+set-option -sq light-theme-blue "#{{base0D-hex}}"
+set-option -sq light-theme-cyan "#{{base0C-hex}}"
+set-option -sq light-theme-magenta "#{{base0E-hex}}"
+
 # Optional active/inactive pane state
 # BASE16_TMUX_OPTION_ACTIVE is a legacy variable
 if-shell '[ "$TINTED_TMUX_OPTION_ACTIVE" = "1" ] || [ "$BASE16_TMUX_OPTION_ACTIVE" = "1" ]' {

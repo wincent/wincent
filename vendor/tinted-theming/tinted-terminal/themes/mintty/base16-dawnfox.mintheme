@@ -1,0 +1,27 @@
+# dawnfox theme for Mintty
+# Scheme Author: EdenEast (https://github.com/EdenEast)
+# Scheme System: base16
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# The 16 color palette
+Black       = #faf4ed
+Red         = #b4637a
+Green       = #618774
+Yellow      = #ea9d34
+Blue        = #286983
+Magenta     = #907aa9
+Cyan        = #56949f
+White       = #575279
+BoldBlack   = #5f5695
+BoldRed     = #b4637a
+BoldGreen   = #618774
+BoldYellow  = #ea9d34
+BoldBlue    = #286983
+BoldMagenta = #907aa9
+BoldCyan    = #56949f
+BoldWhite   = #e6ebf3
+
+# Background & foreground colors
+BackgroundColour = #faf4ed
+ForegroundColour = #575279
+CursorColour     = #575279

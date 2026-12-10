@@ -1,31 +1,31 @@
 (*
     base16 Penumbra Dark Contrast Plus
-    Scheme author: Zachary Weiss (https://github.com/zacharyweiss)
+    Scheme author: Neal McKee (https://github.com/nealmckee/penumbra)
     Template author: Tinted Theming (https://github.com/tinted-theming)
 *)
 tell application "iTerm2"
     tell current session of current window
-        set background color to {6168, 6939, 7967}
-        set foreground color to {52942, 52942, 52942}
+        set background color to {7453, 8224, 9252}
+        set foreground color to {39321, 39321, 39321}
 
         -- Set ANSI Colors
-        set ANSI black color to {6168, 6939, 7967}
-        set ANSI red color to {57311, 32639, 30840}
-        set ANSI green color to {20560, 46517, 33924}
-        set ANSI yellow color to {40092, 42919, 18504}
-        set ANSI blue color to {24929, 41891, 59110}
-        set ANSI magenta color to {42148, 36751, 57825}
-        set ANSI cyan color to {0, 46003, 49858}
-        set ANSI white color to {52942, 52942, 52942}
+        set ANSI black color to {7453, 8224, 9252}
+        set ANSI red color to {52685, 27499, 30326}
+        set ANSI green color to {22616, 41120, 24929}
+        set ANSI yellow color to {41891, 38807, 8224}
+        set ANSI blue color to {0, 36751, 50886}
+        set ANSI magenta color to {32125, 33410, 49344}
+        set ANSI cyan color to {0, 39064, 38036}
+        set ANSI white color to {39321, 39321, 39321}
 
         -- Set Bright ANSI Colors
-        set ANSI bright black color to {25443, 25443, 25443}
-        set ANSI bright red color to {57311, 32639, 30840}
-        set ANSI bright green color to {20560, 46517, 33924}
-        set ANSI bright yellow color to {40092, 42919, 18504}
-        set ANSI bright blue color to {24929, 41891, 59110}
-        set ANSI bright magenta color to {42148, 36751, 57825}
-        set ANSI bright cyan color to {0, 46003, 49858}
-        set ANSI bright white color to {65535, 65021, 64507}
+        set ANSI bright black color to {23387, 23901, 25186}
+        set ANSI bright red color to {52685, 27499, 30326}
+        set ANSI bright green color to {22616, 41120, 24929}
+        set ANSI bright yellow color to {41891, 38807, 8224}
+        set ANSI bright blue color to {0, 36751, 50886}
+        set ANSI bright magenta color to {32125, 33410, 49344}
+        set ANSI bright cyan color to {0, 39064, 38036}
+        set ANSI bright white color to {61423, 59624, 56797}
     end tell
 end tell

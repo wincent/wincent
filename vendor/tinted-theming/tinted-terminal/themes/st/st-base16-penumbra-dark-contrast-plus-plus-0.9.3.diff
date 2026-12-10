@@ -7,7 +7,7 @@ diff '--color=auto' -u -N st-0.9.3/config.def.h st-0.9.3-mod/config.def.h
  /* Terminal colors (16 first used in escape sequence) */
 +/*
 + * Scheme name: Penumbra Dark Contrast Plus Plus
-+ * Scheme author: Zachary Weiss (https://github.com/zacharyweiss)
++ * Scheme author: Neal McKee (https://github.com/nealmckee/penumbra)
 + * Template author: Tinted Theming (https://github.com/tinted-theming)
 + */
  static const char *colorname[] = {
@@ -20,14 +20,14 @@ diff '--color=auto' -u -N st-0.9.3/config.def.h st-0.9.3-mod/config.def.h
 -	"magenta3",
 -	"cyan3",
 -	"gray90",
-+	[0] = "#0d0f13",   /* black  */
-+	[1] = "#f58c81",   /* red    */
-+	[2] = "#54c794",   /* green  */
-+	[3] = "#a9b852",   /* yellow */
-+	[4] = "#6eb2fd",   /* blue   */
-+	[5] = "#b69cf6",   /* magenta*/
-+	[6] = "#00c4d7",   /* cyan   */
-+	[7] = "#dedede",   /* white  */
++	[0] = "#101317",   /* black  */
++	[1] = "#e17782",   /* red    */
++	[2] = "#62b06c",   /* green  */
++	[3] = "#b4a724",   /* yellow */
++	[4] = "#009edb",   /* blue   */
++	[5] = "#8a90d4",   /* magenta*/
++	[6] = "#00a8a4",   /* cyan   */
++	[7] = "#a9a9a9",   /* white  */
 
  	/* 8 bright colors */
 -	"gray50",
@@ -38,14 +38,14 @@ diff '--color=auto' -u -N st-0.9.3/config.def.h st-0.9.3-mod/config.def.h
 -	"magenta",
 -	"cyan",
 -	"white",
-+	[8] = "#636363",   /* black  */
-+	[9] = "#f58c81",   /* red    */
-+	[10] = "#54c794",  /* green  */
-+	[11] = "#a9b852",  /* yellow */
-+	[12] = "#6eb2fd",  /* blue   */
-+	[13] = "#b69cf6",  /* magenta*/
-+	[14] = "#00c4d7",  /* cyan   */
-+	[15] = "#fffdfb",  /* white  */
++	[8] = "#575b62",   /* black  */
++	[9] = "#e17782",   /* red    */
++	[10] = "#62b06c",  /* green  */
++	[11] = "#b4a724",  /* yellow */
++	[12] = "#009edb",  /* blue   */
++	[13] = "#8a90d4",  /* magenta*/
++	[14] = "#00a8a4",  /* cyan   */
++	[15] = "#eee8dd",  /* white  */
 
  	[255] = 0,
 
@@ -54,8 +54,8 @@ diff '--color=auto' -u -N st-0.9.3/config.def.h st-0.9.3-mod/config.def.h
 -	"#555555",
 -	"gray90", /* default foreground colour */
 -	"black", /* default background colour */
-+	[256] = "#dedede",  /* foreground */
-+	[257] = "#0d0f13",  /* background */
++	[256] = "#a9a9a9",  /* foreground */
++	[257] = "#101317",  /* background */
  };
 
 

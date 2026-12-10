@@ -1,0 +1,41 @@
+# Rio Terminal base16 color theme (https://github.com/tinted-theming)
+# Color scheme: Lavense by Madeline Hashcube &lt;hashcube.dev&gt;
+
+[colors]
+selection-background = '#bca3b2' # base05
+selection-foreground = '#6a2b58' # base02
+
+cursor         = '#bca3b2' # base05
+tabs           = '#5b1f4b' # base01
+tabs-active    = '#6a2b58' # base02
+
+background     = '#4c143e' # base00
+foreground     = '#bca3b2' # base05
+black          = '#4c143e' # base00
+red            = '#f49ab6' # base08
+yellow         = '#deb250' # base0A
+green          = '#80d16e' # base0B
+cyan           = '#54d1bc' # base0C
+blue           = '#a3b7f3' # base0D
+magenta        = '#d0a4f0' # base0E
+white          = '#bca3b2' # base05
+
+dim-foreground   = '#bca3b2' # base05
+dim-black        = '#5b1f4b' # base01
+dim-red          = '#f49ab6' # base08
+dim-yellow       = '#deb250' # base0A
+dim-green        = '#80d16e' # base0B
+dim-cyan         = '#54d1bc' # base0C
+dim-blue         = '#a3b7f3' # base0D
+dim-magenta      = '#d0a4f0' # base0E
+dim-white        = '#834570' # base04
+
+light-foreground = '#bca3b2' # base05
+light-black      = '#773764' # base03
+light-red        = '#f49ab6' # base08
+light-yellow     = '#deb250' # base0A
+light-green      = '#80d16e' # base0B
+light-cyan       = '#54d1bc' # base0C
+light-blue       = '#a3b7f3' # base0D
+light-magenta    = '#d0a4f0' # base0E
+light-white      = '#cdc4c9' # base07

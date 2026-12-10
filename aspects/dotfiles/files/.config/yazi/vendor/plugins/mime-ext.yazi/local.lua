@@ -406,6 +406,7 @@ local EXTS = {
 	jxl = "image/jxl",
 	kar = "audio/midi",
 	karbon = "application/kde.karbon",
+	kdl = "application/kdl",
 	kfo = "application/kde.kformula",
 	kia = "application/kidspiration",
 	kml = "application/google-earth.kml+xml",

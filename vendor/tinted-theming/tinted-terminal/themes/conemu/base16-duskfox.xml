@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    base16 duskfox
+    Scheme author: EdenEast (https://github.com/EdenEast)
+    Template author: Tinted Theming (https://github.com/tinted-theming)
+    semanticClass: theme.base16.duskfox
+-->
+<key name="Palette1">
+    <value name="Name" type="string" data="base16-duskfox"/>
+    <value name="ExtendColors" type="hex" data="00"/>
+    <value name="ExtendColorIdx" type="hex" data="0e"/>
+    <value name="TextColorIdx" type="hex" data="07"/>
+    <value name="BackColorIdx" type="hex" data="00"/>
+    <value name="PopTextColorIdx" type="hex" data="07"/>
+    <value name="PopBackColorIdx" type="hex" data="00"/>
+    <value name="ColorTable00" type="dword" data="00362123"/> <!-- base00 - Black -->
+    <value name="ColorTable01" type="dword" data="00926feb"/> <!-- base08 - Red -->
+    <value name="ColorTable02" type="dword" data="008cbea3"/> <!-- base0B - Green -->
+    <value name="ColorTable03" type="dword" data="0077c1f6"/> <!-- base0A - Yellow -->
+    <value name="ColorTable04" type="dword" data="00ba9f56"/> <!-- base0D - Blue -->
+    <value name="ColorTable05" type="dword" data="00e7a7c4"/> <!-- base0E - Magenta -->
+    <value name="ColorTable06" type="dword" data="00d8cf9c"/> <!-- base0C - Cyan -->
+    <value name="ColorTable07" type="dword" data="00f4dee0"/> <!-- base05 - White -->
+    <value name="ColorTable08" type="dword" data="007d4047"/> <!-- base03 - Bright Black -->
+    <value name="ColorTable09" type="dword" data="00926feb"/> <!-- base08 - Bright Red -->
+    <value name="ColorTable10" type="dword" data="008cbea3"/> <!-- base0B - Bright Green -->
+    <value name="ColorTable11" type="dword" data="0077c1f6"/> <!-- base0A - Bright Yellow -->
+    <value name="ColorTable12" type="dword" data="00ba9f56"/> <!-- base0D - Bright Blue -->
+    <value name="ColorTable13" type="dword" data="00e7a7c4"/> <!-- base0E - Bright Magenta -->
+    <value name="ColorTable14" type="dword" data="00d8cf9c"/> <!-- base0C - Bright Cyan -->
+    <value name="ColorTable15" type="dword" data="00f7e0e2"/> <!-- base07 - Bright White -->
+    <value name="ColorTable16" type="dword" data="00979aea"/> <!-- base09 -->
+    <value name="ColorTable17" type="dword" data="00c398eb"/> <!-- base0F -->
+    <value name="ColorTable18" type="dword" data="00452a2d"/> <!-- base01 -->
+    <value name="ColorTable19" type="dword" data="00543337"/> <!-- base02 -->
+    <value name="ColorTable20" type="dword" data="00866a6e"/> <!-- base04 -->
+    <value name="ColorTable21" type="dword" data="00e0cbcd"/> <!-- base06 -->
+</key>

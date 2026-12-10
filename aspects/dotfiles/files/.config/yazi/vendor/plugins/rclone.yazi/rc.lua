@@ -4,6 +4,16 @@ function M.error(kind, message, ...) return Error.fs { kind = kind, message = st
 
 function M.socket() return rt.path.runtime_dir:join("rclone-" .. ya.id("app") .. ".sock") end
 
+function M.named_remote(name)
+	if not name:find("^[A-Za-z0-9][A-Za-z0-9_-]*$") then
+		return false -- Start with an ASCII letter or digit, also allow "_" and "-" after it.
+	elseif ya.target_os() == "windows" and name:match("^[A-Za-z]$") then
+		return false -- On Windows, rclone treats "C:" and other single-letter names as local drives.
+	else
+		return true
+	end
+end
+
 function M.http_error(status, bytes)
 	local kind = "Other"
 	if status == 400 then
@@ -46,8 +56,7 @@ function M.start()
 		"--rc-addr",
 		"unix://" .. M.socket(),
 		"--rc-no-auth",
-		"--config",
-		"",
+		"--ask-password=false",
 	}):spawn()
 	if not child then
 		return false, err

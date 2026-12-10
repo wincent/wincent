@@ -1,0 +1,30 @@
+# Tinted Terminal base16 color theme (https://github.com/tinted-theming)
+# Color scheme: Lavense by Madeline Hashcube &lt;hashcube.dev&gt;
+
+name: Base16 Lavense
+accent: "#a3b7f3" # base0D
+cursor: "#bca3b2" # base05
+background: "#4c143e" # base00
+foreground: "#bca3b2" # base05
+details: darker
+
+terminal_colors:
+  normal:
+    black: "#4c143e" # base00
+    red: "#f49ab6" # base08
+    yellow: "#deb250" # base0A
+    green: "#80d16e" # base0B
+    cyan: "#54d1bc" # base0C
+    blue: "#a3b7f3" # base0D
+    magenta: "#d0a4f0" # base0E
+    white: "#bca3b2" # base05
+
+  bright:
+    black: "#773764" # base03
+    red: "#f49ab6" # base08
+    yellow: "#deb250" # base0A
+    green: "#80d16e" # base0B
+    cyan: "#54d1bc" # base0C
+    blue: "#a3b7f3" # base0D
+    magenta: "#d0a4f0" # base0E
+    white: "#cdc4c9" # base07

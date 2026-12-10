@@ -1,0 +1,41 @@
+# Rio Terminal base16 color theme (https://github.com/tinted-theming)
+# Color scheme: terafox by EdenEast (https://github.com/EdenEast)
+
+[colors]
+selection-background = '#e6eaea' # base05
+selection-foreground = '#254147' # base02
+
+cursor         = '#e6eaea' # base05
+tabs           = '#1d3337' # base01
+tabs-active    = '#254147' # base02
+
+background     = '#152528' # base00
+foreground     = '#e6eaea' # base05
+black          = '#152528' # base00
+red            = '#e85c51' # base08
+yellow         = '#fda47f' # base0A
+green          = '#7aa4a1' # base0B
+cyan           = '#a1cdd8' # base0C
+blue           = '#5a93aa' # base0D
+magenta        = '#ad5c7c' # base0E
+white          = '#e6eaea' # base05
+
+dim-foreground   = '#e6eaea' # base05
+dim-black        = '#1d3337' # base01
+dim-red          = '#e85c51' # base08
+dim-yellow       = '#fda47f' # base0A
+dim-green        = '#7aa4a1' # base0B
+dim-cyan         = '#a1cdd8' # base0C
+dim-blue         = '#5a93aa' # base0D
+dim-magenta      = '#ad5c7c' # base0E
+dim-white        = '#587b7b' # base04
+
+light-foreground = '#e6eaea' # base05
+light-black      = '#4e5157' # base03
+light-red        = '#e85c51' # base08
+light-yellow     = '#fda47f' # base0A
+light-green      = '#7aa4a1' # base0B
+light-cyan       = '#a1cdd8' # base0C
+light-blue       = '#5a93aa' # base0D
+light-magenta    = '#ad5c7c' # base0E
+light-white      = '#eeeeee' # base07

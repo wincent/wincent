@@ -1,0 +1,43 @@
+# base16 nightfox
+# Scheme author: EdenEast (https://github.com/EdenEast)
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-termihal)
+
+[colors]
+background = "#192330"
+foreground = "#cdcecf"
+
+cursor_bg = "#cdcecf"
+cursor_border = "#cdcecf"
+cursor_fg = "#192330"
+
+selection_bg = "#cdcecf"
+selection_fg = "#29394f"
+
+ansi = [
+  "#192330",
+  "#c94f6d",
+  "#81b29a",
+  "#dbc074",
+  "#719cd6",
+  "#9d79d6",
+  "#63cdcf",
+  "#cdcecf"
+]
+brights = [
+  "#575860",
+  "#c94f6d",
+  "#81b29a",
+  "#dbc074",
+  "#719cd6",
+  "#9d79d6",
+  "#63cdcf",
+  "#e4e4e5"
+]
+
+[colors.indexed]
+16 = "#f4a261"
+17 = "#d67ad2"
+18 = "#212e3f"
+19 = "#29394f"
+20 = "#71839b"
+21 = "#aeafb0"

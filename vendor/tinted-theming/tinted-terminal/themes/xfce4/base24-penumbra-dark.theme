@@ -1,0 +1,10 @@
+# Scheme name: Penumbra Dark
+# Scheme author: Neal McKee (https://github.com/nealmckee/penumbra)
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-xfce-terminal)
+[Scheme]
+Name=base24-penumbra-dark
+ColorForeground=#8b8b8b
+ColorBackground=#2c2e31
+ColorCursor=#8b8b8b
+ColorBoldIsBright=FALSE
+ColorPalette=#2c2e31;#ba616a;#4f9158;#948a1d;#0081b4;#7176ae;#008986;#8b8b8b;#5e6063;#ba616a;#4f9158;#948a1d;#0081b4;#9c67a1;#008986;#efe8dd

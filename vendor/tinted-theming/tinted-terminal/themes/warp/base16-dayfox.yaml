@@ -1,0 +1,30 @@
+# Tinted Terminal base16 color theme (https://github.com/tinted-theming)
+# Color scheme: dayfox by EdenEast (https://github.com/EdenEast)
+
+name: Base16 dayfox
+accent: "#2848a9" # base0D
+cursor: "#3d2b5a" # base05
+background: "#f6f2ee" # base00
+foreground: "#3d2b5a" # base05
+details: lighter
+
+terminal_colors:
+  normal:
+    black: "#f6f2ee" # base00
+    red: "#a5222f" # base08
+    yellow: "#ac5402" # base0A
+    green: "#396847" # base0B
+    cyan: "#287980" # base0C
+    blue: "#2848a9" # base0D
+    magenta: "#6e33ce" # base0E
+    white: "#3d2b5a" # base05
+
+  bright:
+    black: "#534c45" # base03
+    red: "#a5222f" # base08
+    yellow: "#ac5402" # base0A
+    green: "#396847" # base0B
+    cyan: "#287980" # base0C
+    blue: "#2848a9" # base0D
+    magenta: "#6e33ce" # base0E
+    white: "#f4ece6" # base07

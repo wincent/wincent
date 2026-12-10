@@ -1,0 +1,27 @@
+# Stranger Theme Tigers theme for Mintty
+# Scheme Author: Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+# Scheme System: base24
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# The 16 color palette
+Black       = #181e18
+Red         = #cc6666
+Green       = #b5bd68
+Yellow      = #f0c674
+Blue        = #81a2be
+Magenta     = #b294bb
+Cyan        = #8abeb7
+White       = #f5f5f5
+BoldBlack   = #758975
+BoldRed     = #ea8484
+BoldGreen   = #d3db86
+BoldYellow  = #ffe492
+BoldBlue    = #9fc0dc
+BoldMagenta = #d0b2d9
+BoldCyan    = #a8dcd5
+BoldWhite   = #ffffff
+
+# Background & foreground colors
+BackgroundColour = #181e18
+ForegroundColour = #f5f5f5
+CursorColour     = #f5f5f5

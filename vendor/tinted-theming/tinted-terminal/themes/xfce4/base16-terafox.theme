@@ -1,0 +1,10 @@
+# Scheme name: terafox
+# Scheme author: EdenEast (https://github.com/EdenEast)
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-xfce-terminal)
+[Scheme]
+Name=base16-terafox
+ColorForeground=#e6eaea
+ColorBackground=#152528
+ColorCursor=#e6eaea
+ColorBoldIsBright=FALSE
+ColorPalette=#152528;#e85c51;#7aa4a1;#fda47f;#5a93aa;#ad5c7c;#a1cdd8;#e6eaea;#4e5157;#e85c51;#7aa4a1;#fda47f;#5a93aa;#ad5c7c;#a1cdd8;#eeeeee

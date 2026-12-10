@@ -1,0 +1,27 @@
+# Penumbra Light theme for Mintty
+# Scheme Author: Neal McKee (https://github.com/nealmckee/penumbra)
+# Scheme System: base24
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# The 16 color palette
+Black       = #efe8dd
+Red         = #bb626b
+Green       = #509259
+Yellow      = #958a1c
+Blue        = #0082b5
+Magenta     = #7177b0
+Cyan        = #008a87
+White       = #8b8b8b
+BoldBlack   = #b4b1ad
+BoldRed     = #bb626b
+BoldGreen   = #509259
+BoldYellow  = #958a1c
+BoldBlue    = #0082b5
+BoldMagenta = #9d68a2
+BoldCyan    = #008a87
+BoldWhite   = #2c2e31
+
+# Background & foreground colors
+BackgroundColour = #efe8dd
+ForegroundColour = #8b8b8b
+CursorColour     = #8b8b8b

@@ -1,0 +1,43 @@
+# base16 Stranger Theme Hawkins
+# Scheme author: Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-termihal)
+
+[colors]
+background = "#2c2218"
+foreground = "#e8dcc8"
+
+cursor_bg = "#e8dcc8"
+cursor_border = "#e8dcc8"
+cursor_fg = "#2c2218"
+
+selection_bg = "#e8dcc8"
+selection_fg = "#4d4339"
+
+ansi = [
+  "#2c2218",
+  "#bf616a",
+  "#a3be8c",
+  "#ebcb8b",
+  "#81a1c1",
+  "#b48ead",
+  "#88c0d0",
+  "#e8dcc8"
+]
+brights = [
+  "#9e8766",
+  "#bf616a",
+  "#a3be8c",
+  "#ebcb8b",
+  "#81a1c1",
+  "#b48ead",
+  "#88c0d0",
+  "#ffffff"
+]
+
+[colors.indexed]
+16 = "#d08770"
+17 = "#a85f48"
+18 = "#40362c"
+19 = "#4d4339"
+20 = "#b8ac98"
+21 = "#f4e8d4"

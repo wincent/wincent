@@ -25,7 +25,7 @@ return {
   apex = {
     install_info = {
       location = 'apex',
-      revision = '218083d5ddd8d8614e9e31a6c203807f61f43348',
+      revision = '06b8d2dc9258066df4139592c876bf5c37ce9fe5',
       url = 'https://github.com/aheber/tree-sitter-sfapex',
     },
     tier = 2,
@@ -83,7 +83,7 @@ return {
   },
   beancount = {
     install_info = {
-      revision = 'c8a9780610dbe8ade4888045b1f2caa7a0a9d8aa',
+      revision = '97e38a1f9a20ec3d34ea9381bb45f2ba988c0de0',
       url = 'https://github.com/polarmutex/tree-sitter-beancount',
     },
     tier = 2,
@@ -104,7 +104,7 @@ return {
   },
   bitbake = {
     install_info = {
-      revision = 'a5d04fdb5a69a02b8fa8eb5525a60dfb5309b73b',
+      revision = '9e1af186266318c15899a35cb4f44feb3e1215dc',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-bitbake',
     },
     tier = 2,
@@ -118,7 +118,7 @@ return {
   },
   bp = {
     install_info = {
-      revision = 'ee641d15390183d7535777947ce0f2f1fbcee69f',
+      revision = '7fcdf705e70651ac4e767a88a6977f639ecad73a',
       url = 'https://github.com/ambroisie/tree-sitter-bp',
     },
     readme_note = 'Android Blueprint',
@@ -126,7 +126,7 @@ return {
   },
   bpftrace = {
     install_info = {
-      revision = '75d72c276910304b19cd76a990fe6ba7beebb59b',
+      revision = 'fbfd2612d3a8f56973672d978fe9facd7c33dbb4',
       url = 'https://github.com/sgruszka/tree-sitter-bpftrace',
     },
     tier = 2,
@@ -140,21 +140,21 @@ return {
   },
   c = {
     install_info = {
-      revision = 'b780e47fc780ddc8da13afa35a3f4ed5c157823d',
-      url = 'https://github.com/tree-sitter/tree-sitter-c',
+      revision = 'f3202ac4f1041e0b0a2b908147d5dd0e951da7b1',
+      url = 'https://github.com/tree-sitter-grammars/tree-sitter-c',
     },
     tier = 2,
   },
   c3 = {
     install_info = {
-      revision = 'e4d3418873ff9f36c71474b5b08c204289f46fb0',
+      revision = 'a279a2fe3c3ed07b40ded315cf72de8a76236dae',
       url = 'https://github.com/c3lang/tree-sitter-c3',
     },
     tier = 2,
   },
   c_sharp = {
     install_info = {
-      revision = 'v0.23.5',
+      revision = 'v0.24.0',
       url = 'https://github.com/tree-sitter/tree-sitter-c-sharp',
     },
     tier = 1,
@@ -189,14 +189,14 @@ return {
   },
   circom = {
     install_info = {
-      revision = '75f447fd955ec59082103f7e12fa46953d3f9484',
+      revision = '2b08e767722ba5474f5ae1d10158f78956602e2a',
       url = 'https://github.com/Decurity/tree-sitter-circom',
     },
     tier = 2,
   },
   clojure = {
     install_info = {
-      revision = 'e43eff80d17cf34852dcd92ca5e6986d23a7040f',
+      revision = '56a4c9de7940d18bad086cce0815544e0ac2b7f6',
       url = 'https://github.com/sogaiu/tree-sitter-clojure',
     },
     tier = 2,
@@ -409,7 +409,7 @@ return {
   },
   elixir = {
     install_info = {
-      revision = 'cb32ccbe17c67037b09e31bf9beb22cdae6ed8e9',
+      revision = '549a016863d32733e3ec0e6d47a05d8f8076d2d6',
       url = 'https://github.com/elixir-lang/tree-sitter-elixir',
     },
     tier = 2,
@@ -451,7 +451,7 @@ return {
   },
   erlang = {
     install_info = {
-      revision = '62c82e67b73e13f3ef06e4c8c07ff035a8235d30',
+      revision = 'd40106aa0d6077beea08c5e14b901d98ab79d224',
       url = 'https://github.com/WhatsApp/tree-sitter-erlang',
     },
     tier = 2,
@@ -465,14 +465,14 @@ return {
   },
   faust = {
     install_info = {
-      revision = '6074204d3511392fd0b9c4fa1cef347ded65b246',
+      revision = 'v2.0.1',
       url = 'https://github.com/khiner/tree-sitter-faust',
     },
-    tier = 2,
+    tier = 1,
   },
   fennel = {
     install_info = {
-      revision = '8c0d338cdb95285eb5d59a70b513ddaae374786c',
+      revision = '7221fb4f80dd74669e009c2094d6e03ab8c69836',
       url = 'https://github.com/alexmozaidze/tree-sitter-fennel',
     },
     tier = 2,
@@ -514,7 +514,7 @@ return {
   },
   fortran = {
     install_info = {
-      revision = '72f8759dea28ff6671e0868a9ed5ad4a18413917',
+      revision = 'd05165a6f0bd044ba1f89865927a752dd5168e66',
       url = 'https://github.com/stadelmanma/tree-sitter-fortran',
     },
     tier = 2,
@@ -529,7 +529,7 @@ return {
   fsharp = {
     install_info = {
       location = 'fsharp',
-      revision = 'aefd0c8741bdf3aeb827a228aa4a996a6536697e',
+      revision = '2e040feeae1044d9b763b592d83f829de5b4ec82',
       url = 'https://github.com/ionide/tree-sitter-fsharp',
     },
     tier = 2,
@@ -589,7 +589,7 @@ return {
   },
   gitattributes = {
     install_info = {
-      revision = '1b7af09d45b579f9f288453b95ad555f1f431645',
+      revision = '8aa2846322d8d4f0711156418a51edcb149ff66a',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-gitattributes',
     },
     tier = 2,
@@ -657,15 +657,15 @@ return {
   },
   gnuplot = {
     install_info = {
-      revision = 'v4.2.1',
+      revision = 'v5.0.0',
       url = 'https://github.com/dpezto/tree-sitter-gnuplot',
     },
     tier = 1,
   },
   go = {
     install_info = {
-      revision = '2346a3ab1bb3857b48b29d779a1ef9799a248cd7',
-      url = 'https://github.com/tree-sitter/tree-sitter-go',
+      revision = '8a58344a705a0a2bc6cbfe8a47889505c7e989d5',
+      url = 'https://github.com/stefanvanburen/tree-sitter-go',
     },
     tier = 2,
   },
@@ -926,7 +926,7 @@ return {
   },
   javadoc = {
     install_info = {
-      revision = 'c760949aa76745f9f6f7b023cccfe5f01679ae90',
+      revision = 'd2b4d375f354aa70cd61fad28c62e80dd84e3ad2',
       url = 'https://github.com/rmuir/tree-sitter-javadoc',
     },
     tier = 2,
@@ -1020,7 +1020,7 @@ return {
   },
   kcl = {
     install_info = {
-      revision = '6a5cc921928660cd6756cd6e0d636d9e24ea348e',
+      revision = '28e40b9df67f0f463dacccb65d0d0ed3721a4de2',
       url = 'https://github.com/kcl-lang/tree-sitter-kcl',
     },
     tier = 2,
@@ -1055,7 +1055,7 @@ return {
   },
   kotlin = {
     install_info = {
-      revision = '7719bd3b91ce55e00bfc067c8c6ec9993e2da210',
+      revision = 'd6af96d2e23ef0a8ff5ab512864378cf08fba311',
       url = 'https://github.com/fwcd/tree-sitter-kotlin',
     },
     tier = 2,
@@ -1084,7 +1084,7 @@ return {
   latex = {
     install_info = {
       generate = true,
-      revision = 'fa8df448fc2c0192a8c2f8cfc97de53cb2b4ecb9',
+      revision = '1d8222213289185a99ca1098c4cd67742e4d71e6',
       url = 'https://github.com/latex-lsp/tree-sitter-latex',
     },
     tier = 2,
@@ -1119,7 +1119,7 @@ return {
   },
   liquidsoap = {
     install_info = {
-      revision = '087fc44803a167ded3494ae2b38594dff18d4e50',
+      revision = '270e01c2b590b79d48955df1e02b8431ae9d5356',
       url = 'https://github.com/savonet/tree-sitter-liquidsoap',
     },
     tier = 2,
@@ -1196,15 +1196,15 @@ return {
   },
   matlab = {
     install_info = {
-      revision = 'f03d0347acd8bb05d4edd8c845ac1718729e1fad',
+      revision = '1bdb8cf5e73620892a199f659ceb9c06d02e4b2f',
       url = 'https://github.com/acristoffers/tree-sitter-matlab',
     },
     tier = 2,
   },
   menhir = {
     install_info = {
-      revision = 'be8866a6bcc2b563ab0de895af69daeffa88fe70',
-      url = 'https://github.com/Kerl13/tree-sitter-menhir',
+      revision = 'c627248d76a61be0bd8114f0b11e6320eb83666e',
+      url = 'https://github.com/tmcgilchrist/tree-sitter-menhir',
     },
     tier = 2,
   },
@@ -1217,7 +1217,7 @@ return {
   },
   meson = {
     install_info = {
-      revision = 'aa8d472034956f94f51f2ef2cbfec4cc07efbfde',
+      revision = '3c4304db4aca0498c5c6e238b5e1c0050bd986da',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-meson',
     },
     tier = 2,
@@ -1275,7 +1275,7 @@ return {
   },
   nix = {
     install_info = {
-      revision = '37500eb28efff87b07af3df45e37d5726429b03a',
+      revision = '5c5a01a977ff641f8a239fa543a0e1ef2b0c5511',
       url = 'https://github.com/nix-community/tree-sitter-nix',
     },
     tier = 2,
@@ -1289,7 +1289,7 @@ return {
   },
   nu = {
     install_info = {
-      revision = '4f577aaa735154f934594b598a69ed7b1b707cf6',
+      revision = '5a5f9c25f9c356f703a637bb3658248a29713684',
       url = 'https://github.com/nushell/tree-sitter-nu',
     },
     tier = 2,
@@ -1312,7 +1312,7 @@ return {
   ocaml = {
     install_info = {
       location = 'grammars/ocaml',
-      revision = '3b2e14e0697d405c9aa0beddfa09b71f45abc504',
+      revision = 'a1c562e73ab787dcc69fdc2e5510c53bbce5364f',
       url = 'https://github.com/tree-sitter/tree-sitter-ocaml',
     },
     tier = 2,
@@ -1320,7 +1320,7 @@ return {
   ocaml_interface = {
     install_info = {
       location = 'grammars/interface',
-      revision = '3b2e14e0697d405c9aa0beddfa09b71f45abc504',
+      revision = 'a1c562e73ab787dcc69fdc2e5510c53bbce5364f',
       url = 'https://github.com/tree-sitter/tree-sitter-ocaml',
     },
     requires = { 'ocaml' },
@@ -1343,7 +1343,7 @@ return {
   },
   pascal = {
     install_info = {
-      revision = '042119eca2e18a60e56317fb06ee3ba5c32cb447',
+      revision = '3a274dce7346b7d5e3238ff7450e0a45c0701d78',
       url = 'https://github.com/Isopod/tree-sitter-pascal',
     },
     tier = 2,
@@ -1365,7 +1365,7 @@ return {
   perl = {
     install_info = {
       generate = true,
-      revision = 'd0a9590e3150543032a3b1703fd082b3f4656e45',
+      revision = 'b5093852a9403eefd1ff87ea932bae141737d57c',
       url = 'https://github.com/tree-sitter-perl/tree-sitter-perl',
     },
     tier = 2,
@@ -1373,7 +1373,7 @@ return {
   php = {
     install_info = {
       location = 'php',
-      revision = '58d5643086ae60e93a3746cca648363ee97c8761',
+      revision = 'c1e13490bd656b8869cd47e6f74997ed46750a08',
       url = 'https://github.com/tree-sitter/tree-sitter-php',
     },
     readme_note = 'PHP with embedded HTML',
@@ -1383,7 +1383,7 @@ return {
   php_only = {
     install_info = {
       location = 'php_only',
-      revision = '58d5643086ae60e93a3746cca648363ee97c8761',
+      revision = 'c1e13490bd656b8869cd47e6f74997ed46750a08',
       url = 'https://github.com/tree-sitter/tree-sitter-php',
     },
     readme_note = 'PHP without embedded HTML',
@@ -1405,7 +1405,7 @@ return {
   },
   pkl = {
     install_info = {
-      revision = 'c837eff683d62f3cb5e6309b44c257640f202d4b',
+      revision = '438dc0ddd3785ffa4d173a91fa956e193957d022',
       url = 'https://github.com/apple/tree-sitter-pkl',
     },
     tier = 2,
@@ -1479,7 +1479,7 @@ return {
   },
   proto = {
     install_info = {
-      revision = '18366491f37d43d6d5d02cbb1e79b650b5728145',
+      revision = '68a898a1715f1b0fce0d21ae6d1f4e24c60fcb2c',
       url = 'https://github.com/coder3101/tree-sitter-proto',
     },
     tier = 2,
@@ -1646,7 +1646,7 @@ return {
   },
   rescript = {
     install_info = {
-      revision = '90643a6302057b969c51e1bf235b8ecf1da49232',
+      revision = 'd93f5cb4187bc233e8d76d2b19f4a2fe3084bce7',
       url = 'https://github.com/rescript-lang/tree-sitter-rescript',
     },
     tier = 2,
@@ -1723,7 +1723,7 @@ return {
   },
   scala = {
     install_info = {
-      revision = 'c76bab0092b622e34df4916d80b117436683d16e',
+      revision = '5bcbc364dd22214a2b7266da7fb9f8150846845a',
       url = 'https://github.com/tree-sitter/tree-sitter-scala',
     },
     tier = 2,
@@ -1753,7 +1753,7 @@ return {
   sflog = {
     install_info = {
       location = 'sflog',
-      revision = '218083d5ddd8d8614e9e31a6c203807f61f43348',
+      revision = '06b8d2dc9258066df4139592c876bf5c37ce9fe5',
       url = 'https://github.com/aheber/tree-sitter-sfapex',
     },
     readme_note = 'Salesforce debug log',
@@ -1820,7 +1820,7 @@ return {
   soql = {
     install_info = {
       location = 'soql',
-      revision = '218083d5ddd8d8614e9e31a6c203807f61f43348',
+      revision = '06b8d2dc9258066df4139592c876bf5c37ce9fe5',
       url = 'https://github.com/aheber/tree-sitter-sfapex',
     },
     tier = 2,
@@ -1828,7 +1828,7 @@ return {
   sosl = {
     install_info = {
       location = 'sosl',
-      revision = '218083d5ddd8d8614e9e31a6c203807f61f43348',
+      revision = '06b8d2dc9258066df4139592c876bf5c37ce9fe5',
       url = 'https://github.com/aheber/tree-sitter-sfapex',
     },
     tier = 2,
@@ -1857,7 +1857,7 @@ return {
   sql = {
     install_info = {
       branch = 'gh-pages',
-      revision = '174cebb880f10bc7c5a24aa289431949d26d3c09',
+      revision = '2d088525f3f986108d969dab526a0d7129281e24',
       url = 'https://github.com/derekstride/tree-sitter-sql',
     },
     tier = 2,
@@ -1878,7 +1878,7 @@ return {
   },
   starlark = {
     install_info = {
-      revision = 'a453dbf3ba433db0e5ec621a38a7e59d72e4dc69',
+      revision = '5654e4512e83f3a3f7dfab3de80715c1e2eea4a4',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-starlark',
     },
     tier = 2,
@@ -1937,7 +1937,7 @@ return {
   swift = {
     install_info = {
       generate = true,
-      revision = '9e3b87f66f1fd2f3b931376fd3723ab788e337c3',
+      revision = '1522fed823178386830423694566de6ec27afe22',
       url = 'https://github.com/alex-pinkus/tree-sitter-swift',
     },
     tier = 2,
@@ -1958,14 +1958,14 @@ return {
   },
   systemverilog = {
     install_info = {
-      revision = '08c5e379b9b6022d4c433a9249e6d54dedd051ba',
+      revision = 'ad3921ba232ba50cf95935bf07554b63b39a1e39',
       url = 'https://github.com/gmlarumbe/tree-sitter-systemverilog',
     },
     tier = 2,
   },
   t32 = {
     install_info = {
-      revision = 'ee48a9a8a1314698b26af74e1397af6a8dd13f45',
+      revision = '45b3830dfd4684e4764c1486bb966ab37ab869fe',
       url = 'https://github.com/xasc/tree-sitter-t32',
     },
     tier = 2,
@@ -1986,7 +1986,7 @@ return {
   },
   tcl = {
     install_info = {
-      revision = '850a72ab6436e06645b33b11cfa60cbdb04b1f01',
+      revision = '90e87ed495a04fd0bf18db4be12b7033cd7402f6',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-tcl',
     },
     tier = 2,
@@ -2001,14 +2001,14 @@ return {
   },
   templ = {
     install_info = {
-      revision = 'a9f01903f715432c289065fd608806f53523ec3e',
+      revision = '825362ec1c6974e5403bf1a9f8773a6ad1ecd492',
       url = 'https://github.com/vrischmann/tree-sitter-templ',
     },
     tier = 2,
   },
   tera = {
     install_info = {
-      revision = '54b3f8b43aecdbcf12a7366920f0bc8274af1dd0',
+      revision = '5fff1363a3e474765ee8dfd546630c2a8a7c6cc4',
       url = 'https://github.com/uncenter/tree-sitter-tera',
     },
     tier = 2,
@@ -2164,14 +2164,14 @@ return {
   v = {
     install_info = {
       location = 'tree_sitter_v',
-      revision = '925d4570d1668746762a2cdf0ecb9a25be704a67',
+      revision = '1edcc6f0a634c6943cbd9df748fb3c6d5b94c467',
       url = 'https://github.com/vlang/v-analyzer',
     },
     tier = 2,
   },
   vala = {
     install_info = {
-      revision = '97e6db3c8c73b15a9541a458d8e797a07f588ef4',
+      revision = 'dff1b1cf0c80ce625902b90359dbd50be6bfdbde',
       url = 'https://github.com/vala-lang/tree-sitter-vala',
     },
     tier = 2,
@@ -2185,7 +2185,7 @@ return {
   },
   vhdl = {
     install_info = {
-      revision = '0d5d60b269c7f9861c2bada7cef58fe62e6e7879',
+      revision = '9227191efb27264fd10544936126a26cb21522da',
       url = 'https://github.com/jpt13653903/tree-sitter-vhdl',
     },
     tier = 2,
@@ -2206,7 +2206,7 @@ return {
   },
   vimdoc = {
     install_info = {
-      revision = 'a13c5c7e09aa2ec2f724ac5c0fdb91a4a7eeabba',
+      revision = 'cf5f03718e699c0e37e4f26a4417fb744c714ba2',
       url = 'https://github.com/neovim/tree-sitter-vimdoc',
     },
     tier = 2,
@@ -2330,7 +2330,7 @@ return {
   },
   zsh = {
     install_info = {
-      revision = '7a593401efb5418ffdedbe3c0e4c61c6d240166d',
+      revision = '77eee01fa3226133e7ae49c2297de558ebb75df0',
       url = 'https://github.com/georgeharker/tree-sitter-zsh',
     },
     tier = 2,

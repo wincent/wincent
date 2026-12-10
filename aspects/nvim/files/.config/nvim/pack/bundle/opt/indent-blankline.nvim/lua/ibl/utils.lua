@@ -260,38 +260,38 @@ end
 ---@field tab_char_start string?
 ---@field tab_char_fill string
 ---@field tab_char_end string?
+---@field leadtab_char_start string?
+---@field leadtab_char_fill string?
+---@field leadtab_char_end string?
 
 ---@param bufnr number
 ---@return ibl.listchars
 M.get_listchars = function(bufnr)
-    local listchars
-    ---@diagnostic disable-next-line
-    local list = vim.opt.list:get()
-    if list then
-        listchars = vim.opt.listchars:get()
-    end
-
+    ---@type vim.api.keyset.option
+    local opts = { win = 0 }
     if bufnr ~= vim.api.nvim_get_current_buf() then
         local win = M.get_win(bufnr)
-        if win then
-            list = vim.api.nvim_get_option_value("list", { win = win })
-            if list then
-                local raw_value = vim.api.nvim_get_option_value("listchars", { win = win })
-                listchars = {}
-                for _, key_value_str in ipairs(M.split(raw_value, ",")) do
-                    local key, value = unpack(M.split(key_value_str, ":"))
-                    listchars[vim.trim(key)] = value
-                end
-            end
-        end
+        opts = win and { win = win } or { scope = "global" }
     end
 
+    local list = vim.api.nvim_get_option_value("list", opts)
     if list then
+        ---@type table<string, string>
+        local listchars = {}
+        local raw_value = vim.api.nvim_get_option_value("listchars", opts)
+        for _, key_value_str in ipairs(M.split(raw_value, ",", { trimempty = true })) do
+            local key, value = key_value_str:match "^([^:]+):(.*)$"
+            if key then
+                listchars[vim.trim(key)] = value
+            end
+        end
+
         local tabstop_overwrite = false
         local tab_char
         local space_char = M.encode(listchars.space) or " "
         local multispace_chars
         local leadmultispace_chars
+        local leadtab_char = {}
         if listchars.tab then
             tab_char = vim.fn.split(M.encode(listchars.tab), "\\zs")
         else
@@ -304,6 +304,9 @@ M.get_listchars = function(bufnr)
         if listchars.leadmultispace then
             leadmultispace_chars = vim.fn.split(M.encode(listchars.leadmultispace), "\\zs")
         end
+        if listchars.leadtab then
+            leadtab_char = vim.fn.split(M.encode(listchars.leadtab), "\\zs")
+        end
         return {
             tabstop_overwrite = tabstop_overwrite,
             space_char = space_char,
@@ -314,6 +317,9 @@ M.get_listchars = function(bufnr)
             tab_char_start = tab_char[1] or space_char,
             tab_char_fill = tab_char[2] or space_char,
             tab_char_end = tab_char[3],
+            leadtab_char_start = leadtab_char[1],
+            leadtab_char_fill = leadtab_char[2],
+            leadtab_char_end = leadtab_char[3],
         }
     end
     return {
@@ -456,8 +462,13 @@ end
 ---@vararg T
 ---@return T
 M.tbl_join = function(...)
-    ---@diagnostic disable-next-line: deprecated
-    return vim.iter and vim.iter({ ... }):flatten():totable() or vim.tbl_flatten { ... }
+    local result = {}
+    for i = 1, select("#", ...) do
+        for _, v in ipairs(select(i, ...) or {}) do
+            table.insert(result, v)
+        end
+    end
+    return result
 end
 
 ---@generic T
@@ -468,17 +479,29 @@ M.tbl_get_index = function(list, i)
     return list[((i - 1) % #list) + 1]
 end
 
----@param whitespace_tbl ibl.indent.whitespace[]
+--- Removes the first `left_offset` display cells from virtual text
+---
+--- Overlay virtual text anchored left of the window's leftcol is drawn from the first screen
+--- column with its full text, so the part that is scrolled out of view has to be cut off.
+--- A chunk that is only partially scrolled out of view is replaced with spaces.
+---@param virt_text ibl.virtual_text
 ---@param left_offset number
----@return ibl.indent.whitespace[]
-M.fix_horizontal_scroll = function(whitespace_tbl, left_offset)
+---@return ibl.virtual_text
+M.fix_horizontal_scroll = function(virt_text, left_offset)
     if left_offset <= 0 then
-        return whitespace_tbl
+        return virt_text
     end
 
     local result = {}
-    for i = left_offset + 1, #whitespace_tbl do
-        result[#result + 1] = whitespace_tbl[i]
+    local cells = 0
+    for _, chunk in ipairs(virt_text) do
+        local width = vim.fn.strwidth(chunk[1])
+        if cells >= left_offset then
+            result[#result + 1] = chunk
+        elseif cells + width > left_offset then
+            result[#result + 1] = { string.rep(" ", cells + width - left_offset), chunk[2] }
+        end
+        cells = cells + width
     end
     return result
 end

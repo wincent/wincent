@@ -1,0 +1,47 @@
+# vim: ft=ghostty
+# Lavense theme for Ghostty
+# Scheme Author: Madeline Hashcube &lt;hashcube.dev&gt;
+# Scheme System: base16
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# Color palette
+palette = 0=#4c143e
+palette = 1=#f49ab6
+palette = 2=#80d16e
+palette = 3=#deb250
+palette = 4=#a3b7f3
+palette = 5=#d0a4f0
+palette = 6=#54d1bc
+palette = 7=#bca3b2
+palette = 8=#773764
+palette = 9=#f49ab6
+palette = 10=#80d16e
+palette = 11=#deb250
+palette = 12=#a3b7f3
+palette = 13=#d0a4f0
+palette = 14=#54d1bc
+palette = 15=#cdc4c9
+palette = 16=#f3a286
+palette = 17=#ec9ad1
+palette = 18=#5b1f4b
+palette = 19=#6a2b58
+palette = 20=#834570
+palette = 21=#c4b4be
+
+# Foreground & background colors
+background = #4c143e
+foreground = #bca3b2
+cursor-color = #bca3b2
+selection-background = #bca3b2
+selection-foreground = #6a2b58
+search-background = #deb250
+search-foreground = #5b1f4b
+search-selected-background = #f3a286
+search-selected-foreground = #5b1f4b
+
+# Set `macos-icon = custom-style` in your main configuration file to enable theming of the app icon.
+#
+# Set the ghost color to the lightest foreground:
+macos-icon-ghost-color = #cdc4c9
+# Replace the official icon's blue background with the designated bright blue color:
+macos-icon-screen-color = #a3b7f3

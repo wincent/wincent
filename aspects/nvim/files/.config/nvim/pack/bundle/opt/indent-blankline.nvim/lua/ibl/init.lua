@@ -311,8 +311,6 @@ M.refresh = function(bufnr)
 
         -- do the same calculations as in the main loop below, but note that the scope
         -- start and end will never be on a blankline, so these cases simplify a lot
-        whitespace_tbl = utils.fix_horizontal_scroll(whitespace_tbl, left_offset)
-
         for _, fn in
             pairs(hooks.get(bufnr, hooks.type.WHITESPACE) --[=[@as ibl.hooks.cb.whitespace[]]=])
         do
@@ -343,7 +341,8 @@ M.refresh = function(bufnr)
         end
 
         local whitespace = utils.get_whitespace(line)
-        local foldclosed = utils.get_foldclosed(bufnr, row)
+        -- folds are only checked for the current buffer, skip the lookup otherwise
+        local foldclosed = is_current_buffer and utils.get_foldclosed(bufnr, row) or -1
         if is_current_buffer and foldclosed == row and not has_empty_foldtext then
             local foldtext = utils.get_foldtextresult(bufnr, row)
             local foldtext_whitespace = utils.get_whitespace(foldtext)
@@ -433,9 +432,6 @@ M.refresh = function(bufnr)
             end
         end
 
-        -- Fix horizontal scroll
-        whitespace_tbl = utils.fix_horizontal_scroll(whitespace_tbl, left_offset)
-
         for _, fn in
             pairs(hooks.get(bufnr, hooks.type.WHITESPACE) --[=[@as ibl.hooks.cb.whitespace[]]=])
         do
@@ -499,6 +495,10 @@ M.refresh = function(bufnr)
         do
             virt_text = fn(buffer_state.tick, bufnr, row - 1, virt_text)
         end
+
+        -- Fix horizontal scroll
+        -- Everything above works with buffer columns, only the drawn virtual text is cut off
+        virt_text = utils.fix_horizontal_scroll(virt_text, left_offset)
 
         -- Indent
         if #virt_text > 0 then

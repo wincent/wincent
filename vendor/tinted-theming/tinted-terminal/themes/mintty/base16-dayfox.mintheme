@@ -1,0 +1,27 @@
+# dayfox theme for Mintty
+# Scheme Author: EdenEast (https://github.com/EdenEast)
+# Scheme System: base16
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# The 16 color palette
+Black       = #f6f2ee
+Red         = #a5222f
+Green       = #396847
+Yellow      = #ac5402
+Blue        = #2848a9
+Magenta     = #6e33ce
+Cyan        = #287980
+White       = #3d2b5a
+BoldBlack   = #534c45
+BoldRed     = #a5222f
+BoldGreen   = #396847
+BoldYellow  = #ac5402
+BoldBlue    = #2848a9
+BoldMagenta = #6e33ce
+BoldCyan    = #287980
+BoldWhite   = #f4ece6
+
+# Background & foreground colors
+BackgroundColour = #f6f2ee
+ForegroundColour = #3d2b5a
+CursorColour     = #3d2b5a

@@ -1,0 +1,41 @@
+# Rio Terminal base16 color theme (https://github.com/tinted-theming)
+# Color scheme: Stranger Theme The Lab by Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+
+[colors]
+selection-background = '#e0e5ec' # base05
+selection-foreground = '#3c3f48' # base02
+
+cursor         = '#e0e5ec' # base05
+tabs           = '#2e313a' # base01
+tabs-active    = '#3c3f48' # base02
+
+background     = '#1a1d26' # base00
+foreground     = '#e0e5ec' # base05
+black          = '#1a1d26' # base00
+red            = '#ff4136' # base08
+yellow         = '#ffdc00' # base0A
+green          = '#2ecc40' # base0B
+cyan           = '#39cccc' # base0C
+blue           = '#7fdbff' # base0D
+magenta        = '#b10dc9' # base0E
+white          = '#e0e5ec' # base05
+
+dim-foreground   = '#e0e5ec' # base05
+dim-black        = '#2e313a' # base01
+dim-red          = '#ff4136' # base08
+dim-yellow       = '#ffdc00' # base0A
+dim-green        = '#2ecc40' # base0B
+dim-cyan         = '#39cccc' # base0C
+dim-blue         = '#7fdbff' # base0D
+dim-magenta      = '#b10dc9' # base0E
+dim-white        = '#b0b5bc' # base04
+
+light-foreground = '#e0e5ec' # base05
+light-black      = '#73879c' # base03
+light-red        = '#ff4136' # base08
+light-yellow     = '#ffdc00' # base0A
+light-green      = '#2ecc40' # base0B
+light-cyan       = '#39cccc' # base0C
+light-blue       = '#7fdbff' # base0D
+light-magenta    = '#b10dc9' # base0E
+light-white      = '#ffffff' # base07

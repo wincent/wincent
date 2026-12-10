@@ -1,0 +1,43 @@
+# base16 terafox
+# Scheme author: EdenEast (https://github.com/EdenEast)
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-termihal)
+
+[colors]
+background = "#152528"
+foreground = "#e6eaea"
+
+cursor_bg = "#e6eaea"
+cursor_border = "#e6eaea"
+cursor_fg = "#152528"
+
+selection_bg = "#e6eaea"
+selection_fg = "#254147"
+
+ansi = [
+  "#152528",
+  "#e85c51",
+  "#7aa4a1",
+  "#fda47f",
+  "#5a93aa",
+  "#ad5c7c",
+  "#a1cdd8",
+  "#e6eaea"
+]
+brights = [
+  "#4e5157",
+  "#e85c51",
+  "#7aa4a1",
+  "#fda47f",
+  "#5a93aa",
+  "#ad5c7c",
+  "#a1cdd8",
+  "#eeeeee"
+]
+
+[colors.indexed]
+16 = "#ff8349"
+17 = "#cb7985"
+18 = "#1d3337"
+19 = "#254147"
+20 = "#587b7b"
+21 = "#cbd9d8"

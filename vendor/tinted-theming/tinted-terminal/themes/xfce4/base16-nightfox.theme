@@ -1,0 +1,10 @@
+# Scheme name: nightfox
+# Scheme author: EdenEast (https://github.com/EdenEast)
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-xfce-terminal)
+[Scheme]
+Name=base16-nightfox
+ColorForeground=#cdcecf
+ColorBackground=#192330
+ColorCursor=#cdcecf
+ColorBoldIsBright=FALSE
+ColorPalette=#192330;#c94f6d;#81b29a;#dbc074;#719cd6;#9d79d6;#63cdcf;#cdcecf;#575860;#c94f6d;#81b29a;#dbc074;#719cd6;#9d79d6;#63cdcf;#e4e4e5

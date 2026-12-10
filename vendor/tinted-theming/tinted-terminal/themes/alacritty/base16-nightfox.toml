@@ -1,0 +1,58 @@
+# base16 nightfox 256 - alacritty color config
+# EdenEast (https://github.com/EdenEast)
+
+# Default colors
+[colors.primary]
+background = '0x192330'
+foreground = '0xcdcecf'
+
+# Colors the cursor will use if `custom_cursor_colors` is true
+[colors.cursor]
+text = '0x192330'
+cursor = '0xcdcecf'
+
+# Normal colors
+[colors.normal]
+black = '0x192330'
+red = '0xc94f6d'
+green = '0x81b29a'
+yellow = '0xdbc074'
+blue = '0x719cd6'
+magenta = '0x9d79d6'
+cyan = '0x63cdcf'
+white = '0xcdcecf'
+
+# Bright colors
+[colors.bright]
+black = '0x575860'
+red = '0xc94f6d'
+green = '0x81b29a'
+yellow = '0xdbc074'
+blue = '0x719cd6'
+magenta = '0x9d79d6'
+cyan = '0x63cdcf'
+white = '0xe4e4e5'
+
+[[colors.indexed_colors]]
+index = 16
+color = "0xf4a261"
+
+[[colors.indexed_colors]]
+index = 17
+color = "0xd67ad2"
+
+[[colors.indexed_colors]]
+index = 18
+color = "0x212e3f"
+
+[[colors.indexed_colors]]
+index = 19
+color = "0x29394f"
+
+[[colors.indexed_colors]]
+index = 20
+color = "0x71839b"
+
+[[colors.indexed_colors]]
+index = 21
+color = "0xaeafb0"

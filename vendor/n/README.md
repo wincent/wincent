@@ -135,8 +135,8 @@ Numeric version numbers can be complete or incomplete, with an optional leading 
 There are labels for three especially useful versions:
 
 - `lts`: newest Long Term Support release
-- `latest`: newest release
-- `current`: newest release ignoring alpha versions
+- `latest`: newest release ignoring alpha versions
+- `latest-any`: newest release including alpha versions
 
 There is an `auto` label to read the target version from a file in the current directory, or any parent directory. `n` looks for in order:
 
@@ -184,7 +184,7 @@ You can show the path to the downloaded `node` version:
 
 Or run a downloaded `node` version with the `n run` command:
 
-    n run 8.11.3 --debug some.js
+    n run 8.11.3 -e 'console.log(process.versions.node)' 
 
 Or execute a command with `PATH` modified so `node` and `npm` will be from the downloaded Node.js version.
 (NB: `npm` run this way will be using global node_modules from the target node version folder.)

@@ -398,7 +398,7 @@
 ---```
 ---@field enabled? boolean
 ---@field offline? _.lspconfig.settings.jdtls.Java.Import.Maven.Offline
----Specifies the template used to name imported Maven projects, e.g. `[groupId]-[artifactId]-[version]`. This is helpful when importing projects with the same groupId and artifactId but a different version. Supported variables are `[groupId]`, `[artifactId]`, `[version]` and `[name]`. Already imported projects keep their name until the workspace is cleaned.
+---Specifies the template used to name imported Maven projects, e.g. `[groupId]-[artifactId]-[version]`. This is helpful when importing projects with the same groupId and artifactId but a different version. Supported variables are `[groupId]`, `[artifactId]`, `[version]` and `[name]`. Already imported projects keep their name until the workspace is cleaned. In a multi-root workspace, it can be set per workspace folder.
 ---@field projectNameTemplate? string
 
 ---@class _.lspconfig.settings.jdtls.Java.Import
@@ -597,6 +597,14 @@
 
 ---@class _.lspconfig.settings.jdtls.Java.Jdt
 ---@field ls? _.lspconfig.settings.jdtls.Java.Jdt.Ls
+
+---@class _.lspconfig.settings.jdtls.Java.Jshell
+---Enable/disable classpath-aware content assist (completion, diagnostics, hover) for .jsh (JShell script) files. Disabling this does not affect syntax highlighting.
+---
+---```lua
+---default = true
+---```
+---@field enabled? boolean
 
 ---@class _.lspconfig.settings.jdtls.Java.Maven
 ---Enable/disable download of Maven source artifacts as part of importing Maven projects.
@@ -892,6 +900,7 @@
 ---@field imports? _.lspconfig.settings.jdtls.Java.Imports
 ---@field inlayHints? _.lspconfig.settings.jdtls.Java.InlayHints
 ---@field jdt? _.lspconfig.settings.jdtls.Java.Jdt
+---@field jshell? _.lspconfig.settings.jdtls.Java.Jshell
 ---@field maven? _.lspconfig.settings.jdtls.Java.Maven
 ---Max simultaneous project builds
 ---

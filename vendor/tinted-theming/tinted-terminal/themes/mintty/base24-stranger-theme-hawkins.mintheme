@@ -1,0 +1,27 @@
+# Stranger Theme Hawkins theme for Mintty
+# Scheme Author: Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+# Scheme System: base24
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# The 16 color palette
+Black       = #2c2218
+Red         = #bf616a
+Green       = #a3be8c
+Yellow      = #ebcb8b
+Blue        = #81a1c1
+Magenta     = #b48ead
+Cyan        = #88c0d0
+White       = #e8dcc8
+BoldBlack   = #9e8766
+BoldRed     = #dd7f88
+BoldGreen   = #c1dcaa
+BoldYellow  = #ffe9a9
+BoldBlue    = #9fbfdf
+BoldMagenta = #d2accb
+BoldCyan    = #a6deee
+BoldWhite   = #ffffff
+
+# Background & foreground colors
+BackgroundColour = #2c2218
+ForegroundColour = #e8dcc8
+CursorColour     = #e8dcc8

@@ -37,6 +37,28 @@ set-window-option -g window-status-activity-style "fg=#{{base05-hex}},bg=#{{base
 # style for command messages
 set-option -g message-command-style "fg=#{{base06-hex}},bg=#{{base02-hex}}"
 
+# theme colours (tmux 3.8+ popups, menus and copy mode)
+set-option -sq dark-theme-black "#{{base01-hex}}"
+set-option -sq dark-theme-white "#{{base05-hex}}"
+set-option -sq dark-theme-light-grey "#{{base04-hex}}"
+set-option -sq dark-theme-dark-grey "#{{base02-hex}}"
+set-option -sq dark-theme-green "#{{base0B-hex}}"
+set-option -sq dark-theme-yellow "#{{base0A-hex}}"
+set-option -sq dark-theme-red "#{{base08-hex}}"
+set-option -sq dark-theme-blue "#{{base0D-hex}}"
+set-option -sq dark-theme-cyan "#{{base0C-hex}}"
+set-option -sq dark-theme-magenta "#{{base0E-hex}}"
+set-option -sq light-theme-black "#{{base01-hex}}"
+set-option -sq light-theme-white "#{{base05-hex}}"
+set-option -sq light-theme-light-grey "#{{base04-hex}}"
+set-option -sq light-theme-dark-grey "#{{base02-hex}}"
+set-option -sq light-theme-green "#{{base0B-hex}}"
+set-option -sq light-theme-yellow "#{{base0A-hex}}"
+set-option -sq light-theme-red "#{{base08-hex}}"
+set-option -sq light-theme-blue "#{{base0D-hex}}"
+set-option -sq light-theme-cyan "#{{base0C-hex}}"
+set-option -sq light-theme-magenta "#{{base0E-hex}}"
+
 # Optional active/inactive pane state
 if-shell '[ "$TINTED_TMUX_OPTION_ACTIVE" = "1" ]' {
   set-window-option -g window-active-style "fg=#{{base05-hex}},bg=#{{base00-hex}}"
@@ -53,8 +75,8 @@ if-shell '[ "$TINTED_TMUX_OPTION_STATUSBAR" = "1" ]' {
   set-option -g status-right "#[fg=#{{base02-hex}},bg=#{{base01-hex}} nobold, nounderscore, noitalics]#[fg=#{{base04-hex}},bg=#{{base02-hex}}] %Y-%m-%d  %H:%M #[fg=#{{base05-hex}},bg=#{{base02-hex}},nobold,noitalics,nounderscore]#[fg=#{{base01-hex}},bg=#{{base05-hex}}] #h "
   set-option -g status-right-length "80"
   set-option -g status-right-style none
-  set-window-option -g window-status-current-format "#[fg=#{{base01-hex}},bg=#{{base0A-hex}},nobold,noitalics,nounderscore]#[fg=#{{base02-hex}},bg=#{{base0A-hex}}] #I #[fg=#{{base02-hex}},bg=#{{base0A-hex}},bold] #W#{?window_zoomed_flag,*Z,}} #[fg=#{{base0A-hex}},bg=#{{base01-hex}},nobold,noitalics,nounderscore]"
-  set-window-option -g window-status-format "#[fg=#{{base01-hex}},bg=#{{base02-hex}},noitalics]#[fg=#{{base06-hex}},bg=#{{base02-hex}}] #I #[fg=#{{base06-hex}},bg=#{{base02-hex}}] #W#{?window_zoomed_flag,*Z,}} #[fg=#{{base02-hex}},bg=#{{base01-hex}},noitalics]"
+  set-window-option -g window-status-current-format "#[fg=#{{base01-hex}},bg=#{{base0A-hex}},nobold,noitalics,nounderscore]#[fg=#{{base02-hex}},bg=#{{base0A-hex}}] #I #[fg=#{{base02-hex}},bg=#{{base0A-hex}},bold] #W#{?window_zoomed_flag,*Z,} #[fg=#{{base0A-hex}},bg=#{{base01-hex}},nobold,noitalics,nounderscore]"
+  set-window-option -g window-status-format "#[fg=#{{base01-hex}},bg=#{{base02-hex}},noitalics]#[fg=#{{base06-hex}},bg=#{{base02-hex}}] #I #[fg=#{{base06-hex}},bg=#{{base02-hex}}] #W#{?window_zoomed_flag,*Z,} #[fg=#{{base02-hex}},bg=#{{base01-hex}},noitalics]"
   set-window-option -g window-status-separator ""
 }
 

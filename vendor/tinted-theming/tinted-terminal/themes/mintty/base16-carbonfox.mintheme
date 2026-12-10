@@ -1,0 +1,27 @@
+# carbonfox theme for Mintty
+# Scheme Author: EdenEast (https://github.com/EdenEast)
+# Scheme System: base16
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# The 16 color palette
+Black       = #161616
+Red         = #ee5396
+Green       = #25be6a
+Yellow      = #08bdba
+Blue        = #78a9ff
+Magenta     = #be95ff
+Cyan        = #33b1ff
+White       = #f2f4f8
+BoldBlack   = #484848
+BoldRed     = #ee5396
+BoldGreen   = #25be6a
+BoldYellow  = #08bdba
+BoldBlue    = #78a9ff
+BoldMagenta = #be95ff
+BoldCyan    = #33b1ff
+BoldWhite   = #e4e4e5
+
+# Background & foreground colors
+BackgroundColour = #161616
+ForegroundColour = #f2f4f8
+CursorColour     = #f2f4f8

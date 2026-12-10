@@ -1,0 +1,10 @@
+# Scheme name: Stranger Theme The Lab
+# Scheme author: Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-xfce-terminal)
+[Scheme]
+Name=base24-stranger-theme-the-lab
+ColorForeground=#e0e5ec
+ColorBackground=#1a1d26
+ColorCursor=#e0e5ec
+ColorBoldIsBright=FALSE
+ColorPalette=#1a1d26;#ff4136;#2ecc40;#ffdc00;#7fdbff;#b10dc9;#39cccc;#e0e5ec;#73879c;#ff5f54;#4cea5e;#fffa1e;#9df9ff;#cf2be7;#57eaea;#ffffff

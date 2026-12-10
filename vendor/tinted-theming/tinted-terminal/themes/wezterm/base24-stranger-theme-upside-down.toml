@@ -1,0 +1,43 @@
+# base24 Stranger Theme Upside Down
+# Scheme author: Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-termihal)
+
+[colors]
+background = "#0d1117"
+foreground = "#f8f8f2"
+
+cursor_bg = "#f8f8f2"
+cursor_border = "#f8f8f2"
+cursor_fg = "#0d1117"
+
+selection_bg = "#f8f8f2"
+selection_fg = "#2a3c4a"
+
+ansi = [
+  "#0d1117",
+  "#e06c75",
+  "#98c379",
+  "#e5c07b",
+  "#61afef",
+  "#c678dd",
+  "#56b6c2",
+  "#f8f8f2"
+]
+brights = [
+  "#7a8495",
+  "#fe8a93",
+  "#b6e197",
+  "#ffde99",
+  "#7fcdff",
+  "#e496fb",
+  "#74d4e0",
+  "#ffffff"
+]
+
+[colors.indexed]
+16 = "#d19a66"
+17 = "#a9723e"
+18 = "#21252b"
+19 = "#2a3c4a"
+20 = "#c8c8c2"
+21 = "#fffffe"

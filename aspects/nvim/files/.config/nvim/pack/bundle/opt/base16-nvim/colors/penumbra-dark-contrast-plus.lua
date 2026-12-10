@@ -1,4 +1,4 @@
--- Penumbra Dark Contrast Plus scheme by Zachary Weiss (https://github.com/zacharyweiss)
+-- Penumbra Dark Contrast Plus scheme by Neal McKee (https://github.com/nealmckee/penumbra)
 --
 -- Generated from this template:
 --
@@ -13,32 +13,32 @@
 --   by the Tinted Theming contributors.
 
 -- Base16 colors.
-local gui00 = "#181B1F"
-local gui01 = "#24272B"
-local gui02 = "#3E4044"
-local gui03 = "#636363"
-local gui04 = "#9E9E9E"
-local gui05 = "#CECECE"
-local gui06 = "#FFF7ED"
-local gui07 = "#FFFDFB"
-local gui08 = "#DF7F78"
-local gui09 = "#CE9042"
-local gui0A = "#9CA748"
-local gui0B = "#50B584"
-local gui0C = "#00B3C2"
-local gui0D = "#61A3E6"
-local gui0E = "#A48FE1"
-local gui0F = "#D080B6"
+local gui00 = "#1D2024"
+local gui01 = "#292B30"
+local gui02 = "#404246"
+local gui03 = "#5B5D62"
+local gui04 = "#7F7F81"
+local gui05 = "#999999"
+local gui06 = "#BAB8B4"
+local gui07 = "#EFE8DD"
+local gui08 = "#CD6B76"
+local gui09 = "#C58145"
+local gui0A = "#A39720"
+local gui0B = "#58A061"
+local gui0C = "#009894"
+local gui0D = "#008FC6"
+local gui0E = "#7D82C0"
+local gui0F = "#AC72B2"
 
 -- Base24 colors.
-local gui10 = "#181B1F"
-local gui11 = "#181B1F"
-local gui12 = "#DF7F78"
-local gui13 = "#9CA748"
-local gui14 = "#50B584"
-local gui15 = "#00B3C2"
-local gui16 = "#61A3E6"
-local gui17 = "#A48FE1"
+local gui10 = "#131418"
+local gui11 = "#131418"
+local gui12 = "#CD6B76"
+local gui13 = "#A39720"
+local gui14 = "#58A061"
+local gui15 = "#009894"
+local gui16 = "#008FC6"
+local gui17 = "#AC72B2"
 
 -- Base16 colors.
 local cterm00 = 0

@@ -1,0 +1,27 @@
+# Penumbra Dark Contrast Plus theme for Mintty
+# Scheme Author: Neal McKee (https://github.com/nealmckee/penumbra)
+# Scheme System: base24
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# The 16 color palette
+Black       = #1d2024
+Red         = #cd6b76
+Green       = #58a061
+Yellow      = #a39720
+Blue        = #008fc6
+Magenta     = #7d82c0
+Cyan        = #009894
+White       = #999999
+BoldBlack   = #5b5d62
+BoldRed     = #cd6b76
+BoldGreen   = #58a061
+BoldYellow  = #a39720
+BoldBlue    = #008fc6
+BoldMagenta = #ac72b2
+BoldCyan    = #009894
+BoldWhite   = #efe8dd
+
+# Background & foreground colors
+BackgroundColour = #1d2024
+ForegroundColour = #999999
+CursorColour     = #999999

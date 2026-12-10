@@ -16,9 +16,15 @@ end
 
 local function relative(path) return (tostring(path):gsub("^/+", "")) end
 
-local function filesystem(opts)
+local function filesystem(url, opts)
 	local backend = opts.backend
-	if type(backend) ~= "table" or type(backend.type) ~= "string" then
+	if backend == nil then
+		local name = url.spec.domain
+		if not rc.named_remote(name) then
+			return nil, rc.error("InvalidInput", "Invalid rclone remote name: %s", name)
+		end
+		return name .. ":"
+	elseif type(backend) ~= "table" or type(backend.type) ~= "string" then
 		return nil, rc.error("InvalidInput", "rclone VFS requires `backend.type`")
 	end
 
@@ -38,7 +44,7 @@ local function filesystem(opts)
 end
 
 local function target(opts, url)
-	local base, err = filesystem(opts)
+	local base, err = filesystem(url, opts)
 	if not base then
 		return nil, err
 	end
@@ -62,7 +68,7 @@ local function endpoint(opts, url)
 		return nil, nil, rc.error("CrossesDevices", "rclone copy requires local or rclone endpoints")
 	end
 
-	local base, err = filesystem(opts)
+	local base, err = filesystem(url, opts)
 	if base then
 		return base, relative(url.path)
 	else
@@ -80,7 +86,7 @@ local function stat(item)
 end
 
 local function item(opts, url)
-	local base, err = filesystem(opts)
+	local base, err = filesystem(url, opts)
 	if not base then
 		return nil, err
 	end
@@ -110,8 +116,9 @@ function M.Capabilities()
 		create_dir = 1,
 		create_file = 1,
 		create_file_new = 1,
+		domains = 1,
 		file = 1,
-		metadata = 1,
+		lstat = 1,
 		open = 1,
 		read_dir = 1,
 		remove_dir = 1,
@@ -120,7 +127,7 @@ function M.Capabilities()
 		rename = 1,
 		reroute = 1,
 		revalidate = 1,
-		symlink_metadata = 1,
+		stat = 1,
 	}
 end
 
@@ -130,16 +137,32 @@ function M.Canonicalize(job) return M.Absolute(job) end
 
 function M.Casefold(job) return job.url end
 
-function M.Metadata(job)
+function M.Stat(job)
 	local item, err = item(job.opts, job.url)
 	return item and stat(item), err
 end
 
-function M.SymlinkMetadata(job) return M.Metadata(job) end
+function M.Lstat(job) return M.Stat(job) end
+
+function M.Domains()
+	local output, err = Command("rclone"):arg({ "listremotes", "--ask-password=false" }):output()
+	if not output then
+		return nil, err
+	elseif not output.status.success then
+		return nil, rc.error("Other", "rclone listremotes: %s", output.stderr)
+	end
+
+	return ya.iter(vf.rclone or {})
+		:keys()
+		:chain(output.stdout:gmatch("([^\r\n]+):[\r\n]"))
+		:filter(rc.named_remote)
+		:unique()
+		:into()
+end
 
 function M.ReadDir(job)
 	return ya.co(function()
-		local base, err = filesystem(job.opts)
+		local base, err = filesystem(job.url, job.opts)
 		if not base then
 			return nil, err
 		end
@@ -163,7 +186,7 @@ function M.ReadDir(job)
 end
 
 function M.File(job)
-	local stat, err = M.Metadata(job)
+	local stat, err = M.Stat(job)
 	return stat and File { url = job.url, stat = stat, lstat = stat }, err
 end
 
@@ -196,7 +219,7 @@ function M.Open(job)
 	end
 
 	if d.read or (d.truncate and not (d.create or d.create_new)) then
-		local stat, err = M.Metadata(job)
+		local stat, err = M.Stat(job)
 		if not stat then
 			return nil, err
 		elseif stat.is_dir then
@@ -205,15 +228,9 @@ function M.Open(job)
 	end
 
 	if d.create_new then
-		local ok, err = M.CreateFileNew(job)
-		if not ok then
-			return nil, err
-		end
+		return M.CreateFileNew(job)
 	elseif d.truncate then
-		local ok, err = M.CreateFile(job)
-		if not ok then
-			return nil, err
-		end
+		return M.CreateFile(job)
 	end
 	return { id = ya.id("ft"), random = "read" }
 end
@@ -224,35 +241,38 @@ function M.CreateFile(job)
 	job.stream = stream
 
 	local _, err = M.Write(job)()
-	return err == nil, err
+	if err then
+		return nil, err
+	end
+	return { id = ya.id("ft"), random = "read" }
 end
 
 function M.CreateFileNew(job)
-	local stat, err = M.Metadata(job)
+	local stat, err = M.Stat(job)
 	if stat and stat.is_dir then
-		return false, rc.error("IsADirectory", "rclone path is a directory: %s", job.url)
+		return nil, rc.error("IsADirectory", "rclone path is a directory: %s", job.url)
 	elseif stat then
-		return false, rc.error("AlreadyExists", "rclone file already exists: %s", job.url)
+		return nil, rc.error("AlreadyExists", "rclone file already exists: %s", job.url)
 	elseif err.kind ~= "NotFound" then
-		return false, err
+		return nil, err
 	end
 
 	local dest, err = target(job.opts, job.url)
 	if not dest then
-		return false, err
+		return nil, err
 	end
 
 	local result, err = rc.call("core/command", job.opts, { command = "touch", arg = { dest }, opt = {} })
 	if not result then
-		return false, err
+		return nil, err
 	elseif result.error then
-		return false, rc.error("Other", "%s", result.result or "rclone touch failed")
+		return nil, rc.error("Other", "%s", result.result or "rclone touch failed")
 	end
-	return true
+	return { id = ya.id("ft"), random = "read" }
 end
 
 function M.CreateDir(job)
-	local base, err = filesystem(job.opts)
+	local base, err = filesystem(job.url, job.opts)
 	if not base then
 		return false, err
 	end
@@ -262,7 +282,7 @@ function M.CreateDir(job)
 end
 
 function M.RemoveDir(job)
-	local base, err = filesystem(job.opts)
+	local base, err = filesystem(job.url, job.opts)
 	if not base then
 		return false, err
 	end
@@ -296,7 +316,7 @@ function M.RemoveDirAll(job)
 end
 
 function M.RemoveFile(job)
-	local base, err = filesystem(job.opts)
+	local base, err = filesystem(job.url, job.opts)
 	if not base then
 		return false, err
 	end
@@ -306,18 +326,18 @@ function M.RemoveFile(job)
 end
 
 function M.Rename(job)
-	local base, err = filesystem(job.opts)
+	local base, err = filesystem(job.from, job.opts)
 	if not base then
-		return false, err
+		return nil, err
 	end
 
 	local result, err = rc.call("operations/movefile", job.opts, {
 		srcFs = base,
 		srcRemote = relative(job.from.path),
 		dstFs = base,
-		dstRemote = relative(job.to),
+		dstRemote = relative(job.to.path),
 	})
-	return result ~= nil, err
+	return result and job.to, err
 end
 
 function M.Read(job)
@@ -350,15 +370,9 @@ function M.Read(job)
 		end
 
 		local tail = ""
-		while true do
-			local chunk, err = resp:chunk()
+		for chunk, err in resp do
 			if not chunk then
-				if err then
-					return nil, err
-				elseif tail ~= "{}\n" then
-					return nil, rc.error("InvalidData", "Incomplete rclone command output")
-				end
-				return
+				return nil, err
 			end
 
 			tail = tail .. chunk
@@ -369,6 +383,9 @@ function M.Read(job)
 				end
 				tail = tail:sub(-3)
 			end
+		end
+		if tail ~= "{}\n" then
+			return nil, rc.error("InvalidData", "Incomplete rclone command output")
 		end
 	end)
 end
@@ -393,7 +410,7 @@ function M.Write(job)
 		local tx, part = ya.http.part("file", { filename = name, content_type = "application/octet-stream" })
 		local session = req:part(part):start()
 		while true do
-			local chunk, ok = job.stream:recv()
+			local chunk, ok = job.stream()
 			if not chunk or not ok then
 				break
 			end

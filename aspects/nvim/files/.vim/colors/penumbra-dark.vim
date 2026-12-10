@@ -2,7 +2,7 @@
 
 " tinted-vim (https://github.com/tinted-theming/tinted-vim)
 " Scheme name: Penumbra Dark
-" Scheme author: Zachary Weiss (https://github.com/zacharyweiss)
+" Scheme author: Neal McKee (https://github.com/nealmckee/penumbra)
 " Template author: Tinted Theming (https://github.com/tinted-theming)
 
 " This enables the coresponding base16-shell script to run so that
@@ -11,35 +11,35 @@
 "   let g:tinted_shell_path=path/to/shell/scripts
 if !has('gui_running')
   if exists('g:tinted_shell_path')
-    execute 'silent !/bin/sh '.g:tinted_shell_path.'/base16/penumbra-dark.sh'
+    execute 'silent !/bin/sh '.g:tinted_shell_path.'/base24/penumbra-dark.sh'
   endif
 endif
 
 " GUI colors
-let s:gui00        = '24272B'
-let s:gui01        = '303338'
-let s:gui02        = '3E4044'
-let s:gui03        = '636363'
-let s:gui04        = '8F8F8F'
-let s:gui05        = 'BEBEBE'
-let s:gui06        = 'FFF7ED'
-let s:gui07        = 'FFFDFB'
-let s:gui08        = 'CA736C'
-let s:gui09        = 'BA823A'
-let s:gui0A        = '8D9741'
-let s:gui0B        = '47A477'
-let s:gui0C        = '00A2AF'
-let s:gui0D        = '5794D0'
-let s:gui0E        = '9481CC'
-let s:gui0F        = 'BC73A4'
-let s:gui10        = '24272B'
-let s:gui11        = '24272B'
-let s:gui12        = 'CA736C'
-let s:gui13        = '8D9741'
-let s:gui14        = '47A477'
-let s:gui15        = '00A2AF'
-let s:gui16        = '5794D0'
-let s:gui17        = '9481CC'
+let s:gui00        = '2C2E31'
+let s:gui01        = '383A3D'
+let s:gui02        = '484A4D'
+let s:gui03        = '5E6063'
+let s:gui04        = '777879'
+let s:gui05        = '8B8B8B'
+let s:gui06        = 'B4B1AD'
+let s:gui07        = 'EFE8DD'
+let s:gui08        = 'BA616A'
+let s:gui09        = 'B3763E'
+let s:gui0A        = '948A1D'
+let s:gui0B        = '4F9158'
+let s:gui0C        = '008986'
+let s:gui0D        = '0081B4'
+let s:gui0E        = '7176AE'
+let s:gui0F        = '9C67A1'
+let s:gui10        = '202225'
+let s:gui11        = '202225'
+let s:gui12        = 'BA616A'
+let s:gui13        = '948A1D'
+let s:gui14        = '4F9158'
+let s:gui15        = '008986'
+let s:gui16        = '0081B4'
+let s:gui17        = '9C67A1'
 
 " Terminal colors
 let s:cterm00  = '00'
@@ -95,22 +95,22 @@ call s:create_color_globals()
 
 " Integrated Terminal colors
 let s:colors = [
-  \ '#24272B',
-  \ '#CA736C',
-  \ '#47A477',
-  \ '#8D9741',
-  \ '#5794D0',
-  \ '#9481CC',
-  \ '#00A2AF',
-  \ '#BEBEBE',
-  \ '#636363',
-  \ '#CA736C',
-  \ '#47A477',
-  \ '#8D9741',
-  \ '#5794D0',
-  \ '#9481CC',
-  \ '#00A2AF',
-  \ '#FFFDFB'
+  \ '#2C2E31',
+  \ '#BA616A',
+  \ '#4F9158',
+  \ '#948A1D',
+  \ '#0081B4',
+  \ '#7176AE',
+  \ '#008986',
+  \ '#8B8B8B',
+  \ '#5E6063',
+  \ '#BA616A',
+  \ '#4F9158',
+  \ '#948A1D',
+  \ '#0081B4',
+  \ '#9C67A1',
+  \ '#008986',
+  \ '#EFE8DD'
 \]
 
 if has('nvim')
@@ -160,7 +160,7 @@ let s:attrs = {
       \}
 
 " Theme setup
-let g:colors_name = 'base16-penumbra-dark'
+let g:colors_name = 'base24-penumbra-dark'
 
 " Highlighting function
 " Optional variables are attributes and guisp

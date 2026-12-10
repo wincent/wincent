@@ -1,0 +1,41 @@
+# Rio Terminal base16 color theme (https://github.com/tinted-theming)
+# Color scheme: carbonfox by EdenEast (https://github.com/EdenEast)
+
+[colors]
+selection-background = '#f2f4f8' # base05
+selection-foreground = '#353535' # base02
+
+cursor         = '#f2f4f8' # base05
+tabs           = '#252525' # base01
+tabs-active    = '#353535' # base02
+
+background     = '#161616' # base00
+foreground     = '#f2f4f8' # base05
+black          = '#161616' # base00
+red            = '#ee5396' # base08
+yellow         = '#08bdba' # base0A
+green          = '#25be6a' # base0B
+cyan           = '#33b1ff' # base0C
+blue           = '#78a9ff' # base0D
+magenta        = '#be95ff' # base0E
+white          = '#f2f4f8' # base05
+
+dim-foreground   = '#f2f4f8' # base05
+dim-black        = '#252525' # base01
+dim-red          = '#ee5396' # base08
+dim-yellow       = '#08bdba' # base0A
+dim-green        = '#25be6a' # base0B
+dim-cyan         = '#33b1ff' # base0C
+dim-blue         = '#78a9ff' # base0D
+dim-magenta      = '#be95ff' # base0E
+dim-white        = '#7b7c7e' # base04
+
+light-foreground = '#f2f4f8' # base05
+light-black      = '#484848' # base03
+light-red        = '#ee5396' # base08
+light-yellow     = '#08bdba' # base0A
+light-green      = '#25be6a' # base0B
+light-cyan       = '#33b1ff' # base0C
+light-blue       = '#78a9ff' # base0D
+light-magenta    = '#be95ff' # base0E
+light-white      = '#e4e4e5' # base07

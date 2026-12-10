@@ -1,0 +1,10 @@
+# Scheme name: duskfox
+# Scheme author: EdenEast (https://github.com/EdenEast)
+# Template author: Tinted Theming (https://github.com/tinted-theming/tinted-xfce-terminal)
+[Scheme]
+Name=base16-duskfox
+ColorForeground=#e0def4
+ColorBackground=#232136
+ColorCursor=#e0def4
+ColorBoldIsBright=FALSE
+ColorPalette=#232136;#eb6f92;#a3be8c;#f6c177;#569fba;#c4a7e7;#9ccfd8;#e0def4;#47407d;#eb6f92;#a3be8c;#f6c177;#569fba;#c4a7e7;#9ccfd8;#e2e0f7

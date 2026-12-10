@@ -1,0 +1,47 @@
+# vim: ft=ghostty
+# nordfox theme for Ghostty
+# Scheme Author: EdenEast (https://github.com/EdenEast)
+# Scheme System: base16
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# Color palette
+palette = 0=#2e3440
+palette = 1=#bf616a
+palette = 2=#a3be8c
+palette = 3=#ebcb8b
+palette = 4=#81a1c1
+palette = 5=#b48ead
+palette = 6=#88c0d0
+palette = 7=#cdcecf
+palette = 8=#465780
+palette = 9=#bf616a
+palette = 10=#a3be8c
+palette = 11=#ebcb8b
+palette = 12=#81a1c1
+palette = 13=#b48ead
+palette = 14=#88c0d0
+palette = 15=#e7ecf4
+palette = 16=#c9826b
+palette = 17=#bf88bc
+palette = 18=#39404f
+palette = 19=#444c5e
+palette = 20=#7e8188
+palette = 21=#abb1bb
+
+# Foreground & background colors
+background = #2e3440
+foreground = #cdcecf
+cursor-color = #cdcecf
+selection-background = #cdcecf
+selection-foreground = #444c5e
+search-background = #ebcb8b
+search-foreground = #39404f
+search-selected-background = #c9826b
+search-selected-foreground = #39404f
+
+# Set `macos-icon = custom-style` in your main configuration file to enable theming of the app icon.
+#
+# Set the ghost color to the lightest foreground:
+macos-icon-ghost-color = #e7ecf4
+# Replace the official icon's blue background with the designated bright blue color:
+macos-icon-screen-color = #81a1c1

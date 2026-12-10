@@ -1,0 +1,27 @@
+# Stranger Theme Upside Down theme for Mintty
+# Scheme Author: Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+# Scheme System: base16
+# Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
+
+# The 16 color palette
+Black       = #0d1117
+Red         = #e06c75
+Green       = #98c379
+Yellow      = #e5c07b
+Blue        = #61afef
+Magenta     = #c678dd
+Cyan        = #56b6c2
+White       = #f8f8f2
+BoldBlack   = #7a8495
+BoldRed     = #e06c75
+BoldGreen   = #98c379
+BoldYellow  = #e5c07b
+BoldBlue    = #61afef
+BoldMagenta = #c678dd
+BoldCyan    = #56b6c2
+BoldWhite   = #ffffff
+
+# Background & foreground colors
+BackgroundColour = #0d1117
+ForegroundColour = #f8f8f2
+CursorColour     = #f8f8f2

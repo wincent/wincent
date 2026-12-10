@@ -1,0 +1,30 @@
+# Tinted Terminal base24 color theme (https://github.com/tinted-theming)
+# Color scheme: Stranger Theme Upside Down by Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+
+name: Base24 Stranger Theme Upside Down
+accent: "#61afef" # base0D
+cursor: "#f8f8f2" # base05
+background: "#0d1117" # base00
+foreground: "#f8f8f2" # base05
+details: darker
+
+terminal_colors:
+  normal:
+    black: "#0d1117" # base00
+    red: "#e06c75" # base08
+    yellow: "#e5c07b" # base0A
+    green: "#98c379" # base0B
+    cyan: "#56b6c2" # base0C
+    blue: "#61afef" # base0D
+    magenta: "#c678dd" # base0E
+    white: "#f8f8f2" # base05
+
+  bright:
+    black: "#7a8495" # base03
+    red: "#fe8a93" # base12
+    yellow: "#ffde99" # base13
+    green: "#b6e197" # base14
+    cyan: "#74d4e0" # base15
+    blue: "#7fcdff" # base16
+    magenta: "#e496fb" # base17
+    white: "#ffffff" # base07

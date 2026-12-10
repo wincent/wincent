@@ -1,0 +1,58 @@
+# base24 Stranger Theme Upside Down 256 - alacritty color config
+# Stranger Theme (https://github.com/stranger-theme/stranger-theme)
+
+# Default colors
+[colors.primary]
+background = '0x0d1117'
+foreground = '0xf8f8f2'
+
+# Colors the cursor will use if `custom_cursor_colors` is true
+[colors.cursor]
+text = '0x0d1117'
+cursor = '0xf8f8f2'
+
+# Normal colors
+[colors.normal]
+black = '0x0d1117'
+red = '0xe06c75'
+green = '0x98c379'
+yellow = '0xe5c07b'
+blue = '0x61afef'
+magenta = '0xc678dd'
+cyan = '0x56b6c2'
+white = '0xf8f8f2'
+
+# Bright colors
+[colors.bright]
+black = '0x7a8495'
+red = '0xfe8a93'
+green = '0xb6e197'
+yellow = '0xffde99'
+blue = '0x7fcdff'
+magenta = '0xe496fb'
+cyan = '0x74d4e0'
+white = '0xffffff'
+
+[[colors.indexed_colors]]
+index = 16
+color = "0xd19a66"
+
+[[colors.indexed_colors]]
+index = 17
+color = "0xa9723e"
+
+[[colors.indexed_colors]]
+index = 18
+color = "0x21252b"
+
+[[colors.indexed_colors]]
+index = 19
+color = "0x2a3c4a"
+
+[[colors.indexed_colors]]
+index = 20
+color = "0xc8c8c2"
+
+[[colors.indexed_colors]]
+index = 21
+color = "0xfffffe"

@@ -7,7 +7,7 @@ diff '--color=auto' -u -N st-0.9.3/config.def.h st-0.9.3-mod/config.def.h
  /* Terminal colors (16 first used in escape sequence) */
 +/*
 + * Scheme name: Penumbra Light
-+ * Scheme author: Zachary Weiss (https://github.com/zacharyweiss)
++ * Scheme author: Neal McKee (https://github.com/nealmckee/penumbra)
 + * Template author: Tinted Theming (https://github.com/tinted-theming)
 + */
  static const char *colorname[] = {
@@ -20,14 +20,14 @@ diff '--color=auto' -u -N st-0.9.3/config.def.h st-0.9.3-mod/config.def.h
 -	"magenta3",
 -	"cyan3",
 -	"gray90",
-+	[0] = "#fffdfb",   /* black  */
-+	[1] = "#ca736c",   /* red    */
-+	[2] = "#47a477",   /* green  */
-+	[3] = "#8d9741",   /* yellow */
-+	[4] = "#5794d0",   /* blue   */
-+	[5] = "#9481cc",   /* magenta*/
-+	[6] = "#00a2af",   /* cyan   */
-+	[7] = "#636363",   /* white  */
++	[0] = "#efe8dd",   /* black  */
++	[1] = "#bb626b",   /* red    */
++	[2] = "#509259",   /* green  */
++	[3] = "#958a1c",   /* yellow */
++	[4] = "#0082b5",   /* blue   */
++	[5] = "#7177b0",   /* magenta*/
++	[6] = "#008a87",   /* cyan   */
++	[7] = "#8b8b8b",   /* white  */
 
  	/* 8 bright colors */
 -	"gray50",
@@ -38,14 +38,14 @@ diff '--color=auto' -u -N st-0.9.3/config.def.h st-0.9.3-mod/config.def.h
 -	"magenta",
 -	"cyan",
 -	"white",
-+	[8] = "#bebebe",   /* black  */
-+	[9] = "#ca736c",   /* red    */
-+	[10] = "#47a477",  /* green  */
-+	[11] = "#8d9741",  /* yellow */
-+	[12] = "#5794d0",  /* blue   */
-+	[13] = "#9481cc",  /* magenta*/
-+	[14] = "#00a2af",  /* cyan   */
-+	[15] = "#24272b",  /* white  */
++	[8] = "#b4b1ad",   /* black  */
++	[9] = "#bb626b",   /* red    */
++	[10] = "#509259",  /* green  */
++	[11] = "#958a1c",  /* yellow */
++	[12] = "#0082b5",  /* blue   */
++	[13] = "#7177b0",  /* magenta*/
++	[14] = "#008a87",  /* cyan   */
++	[15] = "#2c2e31",  /* white  */
 
  	[255] = 0,
 
@@ -54,8 +54,8 @@ diff '--color=auto' -u -N st-0.9.3/config.def.h st-0.9.3-mod/config.def.h
 -	"#555555",
 -	"gray90", /* default foreground colour */
 -	"black", /* default background colour */
-+	[256] = "#636363",  /* foreground */
-+	[257] = "#fffdfb",  /* background */
++	[256] = "#8b8b8b",  /* foreground */
++	[257] = "#efe8dd",  /* background */
  };
 
 
