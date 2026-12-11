@@ -5,11 +5,6 @@
       "url": null,
       "note": "tart pulls in openai/tools/softnet, so trust the whole tap",
       "trust": ["tap"]
-    },
-    {
-      "name": "oven-sh/bun",
-      "url": null,
-      "note": null
     }
   ],
   "formulae": [
@@ -87,8 +82,8 @@
     },
     {
       "name": "bun",
-      "tap": "oven-sh/bun",
-      "description": "Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.",
+      "tap": "homebrew/core",
+      "description": "Incredibly fast JavaScript runtime, bundler, test runner, and package manager",
       "args": [],
       "restartService": false,
       "note": null

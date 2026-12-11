@@ -21,16 +21,6 @@ task('trust openai/tools tap', async () => {
   await command('brew', ['trust', 'openai/tools']);
 });
 
-task('tap oven-sh/bun', async () => {
-  await command('brew', ['tap', 'oven-sh/bun'], {
-    creates: '/opt/homebrew/Library/Taps/oven-sh/homebrew-bun',
-  });
-});
-
-task('trust oven-sh/bun/bun formula', async () => {
-  await command('brew', ['trust', '--formula', 'oven-sh/bun/bun']);
-});
-
 //
 // Formulae.
 //
@@ -98,9 +88,9 @@ task('install btop formula', async () => {
   });
 });
 
-// Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
+// Incredibly fast JavaScript runtime, bundler, test runner, and package manager.
 task('install bun formula', async () => {
-  await command('brew', ['install', 'oven-sh/bun/bun'], {
+  await command('brew', ['install', 'bun'], {
     creates: '/opt/homebrew/Cellar/bun',
   });
 });
