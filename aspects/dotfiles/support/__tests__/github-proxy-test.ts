@@ -600,3 +600,71 @@ sys.exit(90)
   const after = fingerprint();
   assert.notEqual(after, before);
 });
+
+test('GitHub checkout routing works in bare+worktrees and standard linked worktrees', async (t) => {
+  const {env} = await generationFixture(t);
+  const {git, repo, runAt} = checkout(t, env);
+  const base = dirname(repo);
+  const gitEnv = {
+    HOME: base,
+    PATH: process.env.PATH,
+    GIT_CONFIG_GLOBAL: '/dev/null',
+    GIT_CONFIG_SYSTEM: '/dev/null',
+    GIT_AUTHOR_NAME: 'Test',
+    GIT_AUTHOR_EMAIL: 'test@example.com',
+    GIT_COMMITTER_NAME: 'Test',
+    GIT_COMMITTER_EMAIL: 'test@example.com',
+  };
+  writeFileSync(join(repo, 'README.md'), 'hello\n');
+  execFileSync('/usr/bin/git', ['-C', repo, 'add', 'README.md'], {env: gitEnv});
+  execFileSync('/usr/bin/git', ['-C', repo, 'commit', '-q', '-m', 'init'], {
+    env: gitEnv,
+  });
+  git('remote', 'add', 'origin', 'git@github.com:owner/repo.git');
+
+  // Standard `git worktree add` linked worktree (root + subdirectory).
+  const linked = join(base, 'linked-wt');
+  execFileSync(
+    '/usr/bin/git',
+    ['-C', repo, 'worktree', 'add', '-q', '-b', 'feat', linked],
+    {env: gitEnv},
+  );
+  const linkedSub = join(linked, 'nested/sub');
+  mkdirSync(linkedSub, {recursive: true});
+  for (const dir of [linked, linkedSub]) {
+    const res = runAt(dir);
+    assert.equal(res.status, 0, res.stderr);
+    assert.deepEqual(binding(res.stdout), ['/repos/owner/repo', 'normal']);
+  }
+
+  // Bare+worktrees layout (root + subdirectory).
+  const bareContainer = join(base, 'bare-project');
+  const bareGit = join(bareContainer, '.git');
+  mkdirSync(bareContainer);
+  execFileSync('/usr/bin/git', ['clone', '--bare', '-q', repo, bareGit], {
+    env: gitEnv,
+  });
+  execFileSync(
+    '/usr/bin/git',
+    ['-C', bareGit, 'remote', 'set-url', 'origin', 'git@ddoghq:DataDog/wt.git'],
+    {env: gitEnv},
+  );
+  const bareWt = join(bareContainer, 'main');
+  execFileSync(
+    '/usr/bin/git',
+    ['-C', bareGit, 'worktree', 'add', '-q', bareWt],
+    {
+      env: gitEnv,
+    },
+  );
+  const bareSub = join(bareWt, 'a/b');
+  mkdirSync(bareSub, {recursive: true});
+  for (const dir of [bareWt, bareSub]) {
+    const res = runAt(dir);
+    assert.equal(res.status, 0, res.stderr);
+    assert.deepEqual(binding(res.stdout), [
+      '/repos/DataDog/wt',
+      'managed_account',
+    ]);
+  }
+});

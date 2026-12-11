@@ -1,11 +1,12 @@
 import * as assert from 'node:assert/strict';
-import {spawnSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 import {
   chmodSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  realpathSync,
   rmSync,
   statSync,
   symlinkSync,
@@ -34,9 +35,11 @@ function fixture(t: {after: (fn: () => void) => void}) {
   const temp = join(dir, 'temp space');
   const root = join(temp, 'pi-sockets');
   const home = join(dir, "home with spaces and 'quote");
+  const workdir = join(dir, 'cwd');
   const runtime = join(home, 'n/bin/pi');
   mkdirSync(bin);
   mkdirSync(temp);
+  mkdirSync(workdir);
   mkdirSync(dirname(runtime), {recursive: true});
   writeFileSync(runtime, '#!/bin/bash\nprintf "%s\\0" pi "$@"\n', {
     mode: 0o755,
@@ -107,6 +110,7 @@ esac
     overrides: NodeJS.ProcessEnv = {},
     args: string[] = [],
     launcher = 'pi',
+    cwd = workdir,
   ) => {
     const result = spawnSync('/bin/bash', [
       '-c',
@@ -115,6 +119,7 @@ esac
       launcher,
       ...args,
     ], {
+      cwd,
       env: {...env, ...overrides},
       encoding: 'utf8',
       // Allow for slow macOS process startup while other test files run.
@@ -124,7 +129,20 @@ esac
     assert.equal(result.signal, null, result.stderr);
     return result;
   };
-  return {bin, bundle, ca, home, proxyPort, runtime, temp, root, run, script};
+  return {
+    bin,
+    bundle,
+    ca,
+    dir,
+    home,
+    proxyPort,
+    runtime,
+    temp,
+    root,
+    run,
+    script,
+    workdir,
+  };
 }
 
 test('Pi launcher leases shared nono-proxy, secures socket root, and locks sandbox to proxy port and CA files', (t) => {
@@ -443,7 +461,7 @@ printf '%s\\n' "$HOME/github scoped.json"
 });
 
 test('cp-agent-sandbox still uses native agent_launch_exec_sandbox with profile pi and github-proxy-layer --file', (t) => {
-  const {bin, home, runtime, temp, run} = fixture(t);
+  const {bin, home, runtime, temp, run, workdir} = fixture(t);
   const cpScript = readFileSync(join(launcherBin, 'cp-agent-sandbox'), 'utf8');
   assert.match(cpScript, /agent_launch_exec_sandbox /);
   assert.doesNotMatch(cpScript, /agent_launch_exec_proxied_sandbox|nono-proxy/);
@@ -464,7 +482,7 @@ printf '%s\\n' "$HOME/cp-github.json"
     '#!/bin/bash\nprintf "%s\\0" "$@"\n',
     {mode: 0o755},
   );
-  const invoke = (extra: NodeJS.ProcessEnv = {}) =>
+  const invoke = (extra: NodeJS.ProcessEnv = {}, cwd = workdir) =>
     spawnSync('/bin/bash', [
       '-c',
       `. "$HOME/.zsh/bin/helpers/agent-launch.bash" && agent_launch_exec_sandbox "$1" cp --silent -- "$2"`,
@@ -472,6 +490,7 @@ printf '%s\\n' "$HOME/cp-github.json"
       fakeNono,
       runtime,
     ], {
+      cwd,
       env: {
         ...process.env,
         HOME: home,
@@ -815,4 +834,380 @@ test('Pi sandbox profile exports socket roots and grants only their subtrees', (
     profile.environment.set_vars.XDG_STATE_HOME,
     '$HOME/.local/state/nono-pi',
   );
+});
+
+function initGitRepo(repoDir: string, home: string) {
+  const gitEnv = {
+    HOME: home,
+    PATH: process.env.PATH,
+    GIT_CONFIG_GLOBAL: '/dev/null',
+    GIT_CONFIG_SYSTEM: '/dev/null',
+    GIT_AUTHOR_NAME: 'Test',
+    GIT_AUTHOR_EMAIL: 'test@example.com',
+    GIT_COMMITTER_NAME: 'Test',
+    GIT_COMMITTER_EMAIL: 'test@example.com',
+  };
+  const git = (cwd: string, ...args: string[]) =>
+    execFileSync('/usr/bin/git', args, {cwd, env: gitEnv, encoding: 'utf8'});
+  mkdirSync(repoDir, {recursive: true});
+  git(repoDir, 'init', '-q', '-b', 'main');
+  writeFileSync(join(repoDir, 'README.md'), 'hello\n');
+  git(repoDir, 'add', 'README.md');
+  git(repoDir, 'commit', '-q', '-m', 'init');
+  return git;
+}
+
+test('sandbox launchers grant --allow <common_dir> for bare+worktrees and standard linked worktrees', (t) => {
+  const {bin, bundle, ca, dir, home, proxyPort, runtime, temp, run} = fixture(
+    t,
+  );
+  const fakeNono = join(bin, 'fake-cp-nono');
+  writeFileSync(fakeNono, '#!/bin/bash\nprintf "%s\\0" "$@"\n', {mode: 0o755});
+  const runCpSandboxHelper = (cwd: string) => {
+    const result = spawnSync('/bin/bash', [
+      '-c',
+      `set -e; . "$HOME/.zsh/bin/helpers/agent-launch.bash" && agent_launch_exec_sandbox "$1" cp --silent --no-rollback -- "$2"`,
+      'cp-wt-test',
+      fakeNono,
+      runtime,
+    ], {
+      cwd,
+      env: {
+        ...process.env,
+        HOME: home,
+        TMPDIR: temp + '/',
+        NONO_GITHUB_SSH_ACCOUNTS: undefined,
+      },
+      encoding: 'utf8',
+      timeout: 15_000,
+    });
+    assert.ifError(result.error);
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.split('\0');
+  };
+
+  // 1. Bare+worktrees layout (with spaces and quotes in the path).
+  const sourceRepo = join(dir, 'source repo');
+  const git = initGitRepo(sourceRepo, home);
+  const bareContainer = join(dir, "bare project 'wt");
+  const bareCommon = join(bareContainer, '.git');
+  mkdirSync(bareContainer, {recursive: true});
+  git(bareContainer, 'clone', '--bare', '-q', sourceRepo, bareCommon);
+  const bareMainWt = join(bareContainer, 'main');
+  git(bareCommon, 'worktree', 'add', '-q', bareMainWt, 'main');
+  const bareSubdir = join(bareMainWt, 'nested/sub dir');
+  mkdirSync(bareSubdir, {recursive: true});
+  const bareCommonReal = realpathSync(bareCommon);
+
+  for (const cwd of [bareMainWt, bareSubdir]) {
+    // Proxied sandbox (pi default).
+    const proxied = run({}, ['--print'], 'pi', cwd);
+    assert.equal(proxied.status, 0, proxied.stderr);
+    assert.deepEqual(proxied.stdout.split('\0'), [
+      'nono',
+      temp + '/',
+      '0022',
+      'run',
+      '--profile',
+      'pi-sandbox',
+      '--allow-cwd',
+      '--allow',
+      bareCommonReal,
+      '--block-net',
+      '--open-port',
+      proxyPort,
+      '--read-file',
+      ca,
+      '--read-file',
+      bundle,
+      '--',
+      runtime,
+      '--print',
+      '',
+    ]);
+
+    // Native embedded proxy sandbox (NONO_PI_SHARED_PROXY=0).
+    const native = run({NONO_PI_SHARED_PROXY: '0'}, ['--print'], 'pi', cwd);
+    assert.equal(native.status, 0, native.stderr);
+    assert.deepEqual(native.stdout.split('\0'), [
+      'nono',
+      temp + '/',
+      '0022',
+      'run',
+      '--profile',
+      'pi',
+      '--allow-cwd',
+      '--allow',
+      bareCommonReal,
+      '--',
+      runtime,
+      '--print',
+      '',
+    ]);
+
+    // cp-agent-sandbox style: extra --allow must appear before "$@" flags.
+    assert.deepEqual(runCpSandboxHelper(cwd), [
+      'run',
+      '--profile',
+      'pi',
+      '--allow-cwd',
+      '--allow',
+      bareCommonReal,
+      '--silent',
+      '--no-rollback',
+      '--',
+      runtime,
+      '',
+    ]);
+  }
+
+  // 2. Standard `git worktree add` linked worktree (including detached HEAD
+  //    and relative gitdir paths).
+  const stdWt = join(dir, 'standard-linked-wt');
+  git(sourceRepo, 'worktree', 'add', '-q', '--detach', stdWt, 'HEAD');
+  const stdCommonReal = realpathSync(join(sourceRepo, '.git'));
+  const stdProxied = run({}, ['--print'], 'pi', stdWt);
+  assert.equal(stdProxied.status, 0, stdProxied.stderr);
+  assert.deepEqual(stdProxied.stdout.split('\0'), [
+    'nono',
+    temp + '/',
+    '0022',
+    'run',
+    '--profile',
+    'pi-sandbox',
+    '--allow-cwd',
+    '--allow',
+    stdCommonReal,
+    '--block-net',
+    '--open-port',
+    proxyPort,
+    '--read-file',
+    ca,
+    '--read-file',
+    bundle,
+    '--',
+    runtime,
+    '--print',
+    '',
+  ]);
+
+  // Relative gitdir: and back-pointer gitdir paths also resolve cleanly.
+  const relWt = join(dir, 'relative-linked-wt');
+  git(sourceRepo, 'worktree', 'add', '-q', '-b', 'rel-branch', relWt);
+  const relAdmin = join(sourceRepo, '.git/worktrees/relative-linked-wt');
+  writeFileSync(
+    join(relWt, '.git'),
+    'gitdir: ../source repo/.git/worktrees/relative-linked-wt\n',
+  );
+  writeFileSync(
+    join(relAdmin, 'gitdir'),
+    '../../../../relative-linked-wt/.git\n',
+  );
+  const relNative = run({NONO_PI_SHARED_PROXY: '0'}, [], 'pi', relWt);
+  assert.equal(relNative.status, 0, relNative.stderr);
+  assert.deepEqual(relNative.stdout.split('\0'), [
+    'nono',
+    temp + '/',
+    '0022',
+    'run',
+    '--profile',
+    'pi',
+    '--allow-cwd',
+    '--allow',
+    stdCommonReal,
+    '--',
+    runtime,
+    '',
+  ]);
+});
+
+test('sandbox launchers do not add extra --allow for normal checkouts, non-git dirs, submodules, or hostile .git files', (t) => {
+  const {bundle, ca, dir, home, proxyPort, runtime, temp, run} = fixture(t);
+  const expectNoExtraGrant = (cwd: string, label: string) => {
+    const proxied = run({}, ['--print'], 'pi', cwd);
+    assert.equal(proxied.status, 0, `${label} (proxied): ${proxied.stderr}`);
+    assert.deepEqual(
+      proxied.stdout.split('\0'),
+      [
+        'nono',
+        temp + '/',
+        '0022',
+        'run',
+        '--profile',
+        'pi-sandbox',
+        '--allow-cwd',
+        '--block-net',
+        '--open-port',
+        proxyPort,
+        '--read-file',
+        ca,
+        '--read-file',
+        bundle,
+        '--',
+        runtime,
+        '--print',
+        '',
+      ],
+      `${label} (proxied)`,
+    );
+    const native = run({NONO_PI_SHARED_PROXY: '0'}, ['--print'], 'pi', cwd);
+    assert.equal(native.status, 0, `${label} (native): ${native.stderr}`);
+    assert.deepEqual(
+      native.stdout.split('\0'),
+      [
+        'nono',
+        temp + '/',
+        '0022',
+        'run',
+        '--profile',
+        'pi',
+        '--allow-cwd',
+        '--',
+        runtime,
+        '--print',
+        '',
+      ],
+      `${label} (native)`,
+    );
+  };
+
+  // Normal checkout at root and in a subdirectory.
+  const normalRepo = join(dir, 'normal-repo');
+  const git = initGitRepo(normalRepo, home);
+  const normalSubdir = join(normalRepo, 'packages/foo');
+  mkdirSync(normalSubdir, {recursive: true});
+  expectNoExtraGrant(normalRepo, 'normal checkout root');
+  expectNoExtraGrant(normalSubdir, 'normal checkout subdirectory');
+
+  // Non-git directory.
+  const nonGit = join(dir, 'non-git');
+  mkdirSync(nonGit);
+  expectNoExtraGrant(nonGit, 'non-git directory');
+
+  // Submodule-like .git pointer (.git/modules/<name>, no commondir).
+  const subModuleDir = join(normalRepo, 'submod');
+  const subModuleGit = join(normalRepo, '.git/modules/submod');
+  mkdirSync(subModuleDir, {recursive: true});
+  mkdirSync(join(subModuleGit, 'objects'), {recursive: true});
+  writeFileSync(join(subModuleGit, 'HEAD'), 'ref: refs/heads/main\n');
+  writeFileSync(join(subModuleDir, '.git'), `gitdir: ${subModuleGit}\n`);
+  expectNoExtraGrant(subModuleDir, 'git submodule pointer');
+
+  // Hostile .git pointing directly at $HOME or /.
+  const pointHome = join(dir, 'hostile-home');
+  mkdirSync(pointHome);
+  writeFileSync(join(pointHome, '.git'), `gitdir: ${home}\n`);
+  expectNoExtraGrant(pointHome, '.git pointing to HOME');
+
+  const pointRoot = join(dir, 'hostile-root');
+  mkdirSync(pointRoot);
+  writeFileSync(join(pointRoot, '.git'), 'gitdir: /\n');
+  expectNoExtraGrant(pointRoot, '.git pointing to /');
+
+  // Hostile .git trying to hijack another worktree's real admin dir (fails
+  // bidirectional gitdir back-pointer check).
+  const legitWt = join(dir, 'legit-wt');
+  git(normalRepo, 'worktree', 'add', '-q', '-b', 'legit', legitWt);
+  const stealWt = join(dir, 'hostile-steal');
+  mkdirSync(stealWt);
+  writeFileSync(
+    join(stealWt, '.git'),
+    `gitdir: ${join(normalRepo, '.git/worktrees/legit-wt')}\n`,
+  );
+  expectNoExtraGrant(stealWt, 'hijacked worktree admin dir');
+
+  // Symlinked .git file pointing to a legitimate linked worktree's .git.
+  const symlinkDotGit = join(dir, 'hostile-symlink-dotgit');
+  mkdirSync(symlinkDotGit);
+  symlinkSync(join(legitWt, '.git'), join(symlinkDotGit, '.git'));
+  expectNoExtraGrant(symlinkDotGit, 'symlinked .git pointer');
+
+  // Crafted worktree admin dir whose commondir resolves to $HOME (even if
+  // $HOME itself has fake HEAD and objects/).
+  mkdirSync(join(home, 'objects'), {recursive: true});
+  writeFileSync(join(home, 'HEAD'), 'ref: refs/heads/main\n');
+  const fakeHomeAdmin = join(home, 'worktrees/evil');
+  mkdirSync(fakeHomeAdmin, {recursive: true});
+  const craftedHomeWt = join(dir, 'hostile-crafted-home');
+  mkdirSync(craftedHomeWt);
+  writeFileSync(join(craftedHomeWt, '.git'), `gitdir: ${fakeHomeAdmin}\n`);
+  writeFileSync(join(fakeHomeAdmin, 'HEAD'), 'ref: refs/heads/main\n');
+  writeFileSync(join(fakeHomeAdmin, 'commondir'), '../..\n');
+  writeFileSync(
+    join(fakeHomeAdmin, 'gitdir'),
+    `${join(craftedHomeWt, '.git')}\n`,
+  );
+  expectNoExtraGrant(craftedHomeWt, 'crafted commondir resolving to HOME');
+
+  // Crafted worktree admin dir whose commondir is an ancestor of $HOME.
+  const fakeAncestorAdmin = join(dir, 'worktrees/evil');
+  mkdirSync(fakeAncestorAdmin, {recursive: true});
+  mkdirSync(join(dir, 'objects'), {recursive: true});
+  writeFileSync(join(dir, 'HEAD'), 'ref: refs/heads/main\n');
+  const craftedAncestorWt = join(dir, 'hostile-crafted-ancestor');
+  mkdirSync(craftedAncestorWt);
+  writeFileSync(
+    join(craftedAncestorWt, '.git'),
+    `gitdir: ${fakeAncestorAdmin}\n`,
+  );
+  writeFileSync(join(fakeAncestorAdmin, 'HEAD'), 'ref: refs/heads/main\n');
+  writeFileSync(join(fakeAncestorAdmin, 'commondir'), '../..\n');
+  writeFileSync(
+    join(fakeAncestorAdmin, 'gitdir'),
+    `${join(craftedAncestorWt, '.git')}\n`,
+  );
+  expectNoExtraGrant(
+    craftedAncestorWt,
+    'crafted commondir containing HOME',
+  );
+
+  // Crafted worktree admin dir pointing at a non-git common dir (no objects/).
+  const fakeCommon = join(dir, 'fake-common-no-objects');
+  const fakeAdmin = join(fakeCommon, 'worktrees/wt');
+  mkdirSync(fakeAdmin, {recursive: true});
+  writeFileSync(join(fakeCommon, 'HEAD'), 'ref: refs/heads/main\n');
+  const craftedNoObjectsWt = join(dir, 'hostile-no-objects');
+  mkdirSync(craftedNoObjectsWt);
+  writeFileSync(join(craftedNoObjectsWt, '.git'), `gitdir: ${fakeAdmin}\n`);
+  writeFileSync(join(fakeAdmin, 'HEAD'), 'ref: refs/heads/main\n');
+  writeFileSync(join(fakeAdmin, 'commondir'), '../..\n');
+  writeFileSync(
+    join(fakeAdmin, 'gitdir'),
+    `${join(craftedNoObjectsWt, '.git')}\n`,
+  );
+  expectNoExtraGrant(craftedNoObjectsWt, 'common dir without objects/');
+
+  // Malformed / multi-line / shell-metacharacter .git pointer files.
+  const sentinel = join(dir, 'should-not-exist');
+  for (
+    const [name, content] of [['empty', ''], [
+      'garbage',
+      'not a gitdir pointer\n',
+    ], [
+      'multiline',
+      `gitdir: ${join(normalRepo, '.git/worktrees/legit-wt')}\nextra\n`,
+    ], ['shell-injection', `gitdir: $(touch ${sentinel})\n`]] as const
+  ) {
+    const badDir = join(dir, `hostile-${name}`);
+    mkdirSync(badDir);
+    writeFileSync(join(badDir, '.git'), content);
+    expectNoExtraGrant(badDir, `malformed .git (${name})`);
+  }
+  assert.equal(existsSync(sentinel), false);
+
+  // Common dir already inside $PWD needs no redundant --allow grant.
+  const nestedCommonWt = join(dir, 'common-inside-pwd');
+  const insideCommon = join(nestedCommonWt, 'inner-git');
+  const insideAdmin = join(insideCommon, 'worktrees/self');
+  mkdirSync(join(insideCommon, 'objects'), {recursive: true});
+  mkdirSync(insideAdmin, {recursive: true});
+  writeFileSync(join(insideCommon, 'HEAD'), 'ref: refs/heads/main\n');
+  writeFileSync(join(insideAdmin, 'HEAD'), 'ref: refs/heads/main\n');
+  writeFileSync(join(insideAdmin, 'commondir'), '../..\n');
+  writeFileSync(
+    join(insideAdmin, 'gitdir'),
+    `${join(nestedCommonWt, '.git')}\n`,
+  );
+  writeFileSync(join(nestedCommonWt, '.git'), `gitdir: ${insideAdmin}\n`);
+  expectNoExtraGrant(nestedCommonWt, 'common dir already inside PWD');
 });
