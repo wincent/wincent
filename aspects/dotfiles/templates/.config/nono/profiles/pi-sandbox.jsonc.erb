@@ -52,6 +52,11 @@
       "XDG_CACHE_HOME": "$HOME/.cache/nono-pi",
       "XDG_STATE_HOME": "$HOME/.local/state/nono-pi",
 
+      // Keep sandboxed parent and child transcripts separate from unsandboxed
+      // `pi-naked` session stores (`sessions`, `subagent-sessions`).
+      "PI_CODING_AGENT_SESSION_DIR": "$HOME/.pi/agent/nono-sessions",
+      "PI_SUBAGENT_SESSIONS_DIR": "$HOME/.pi/agent/nono-subagent-sessions",
+
       // Socket path limits are tighter than filesystem path limits. The pi wrapper
       // creates this private root before nono resolves the matching grant.
       "PI_SUBAGENT_SOCKET_ROOT": "$TMPDIR/pi-sockets"
@@ -69,10 +74,11 @@
       "~/.local/run/nono-pi",
       "~/.local/state/nono-pi",
 
-      // Runtime history only, never the parent agent directory. Installed Pi
-      // configuration is copied out of the checkout by ./install dotfiles.
-      "~/.pi/agent/sessions",
-      "~/.pi/agent/subagent-sessions",
+      // Sandboxed runtime history only, never the parent agent directory or
+      // unsandboxed `sessions`/`subagent-sessions`. Installed Pi configuration
+      // is copied out of the checkout by ./install dotfiles.
+      "~/.pi/agent/nono-sessions",
+      "~/.pi/agent/nono-subagent-sessions",
 
       "~/.config/jj/repos"
     ],
@@ -187,6 +193,11 @@
 
       // Don't leak unsandboxed nvim undo/view/shada to the agent.
       "~/.local/state/nvim",
+
+      // Keep unsandboxed `pi-naked` transcripts inaccessible even if `--allow-cwd`
+      // is pointed at `~`, `~/.pi`, or `~/.pi/agent`.
+      "~/.pi/agent/sessions",
+      "~/.pi/agent/subagent-sessions",
 
       // nono cannot grant individual files under a denied directory without
       // also granting (and bypassing) the directory, which is recursive. Carve

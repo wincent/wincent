@@ -28,9 +28,51 @@ test('pi-sandbox keeps config read-only with exact runtime and lock exceptions',
   assert.equal(sandboxProfile.network, undefined);
   assert.equal(sandboxProfile.credential_capture, undefined);
   assert.deepEqual(piPaths(sandboxProfile.filesystem.allow), [
-    '~/.pi/agent/sessions',
-    '~/.pi/agent/subagent-sessions',
+    '~/.pi/agent/nono-sessions',
+    '~/.pi/agent/nono-subagent-sessions',
   ]);
+  for (
+    const [name, expected] of [[
+      'PI_CODING_AGENT_SESSION_DIR',
+      '$HOME/.pi/agent/nono-sessions',
+    ], [
+      'PI_SUBAGENT_SESSIONS_DIR',
+      '$HOME/.pi/agent/nono-subagent-sessions',
+    ]] as const
+  ) {
+    const actual: string = sandboxProfile.environment.set_vars[name];
+    assert.equal(actual, expected, `${name} mismatch`);
+    assert.ok(
+      !actual.includes('~'),
+      `${name} must use $HOME rather than literal '~': ${actual}`,
+    );
+  }
+  for (
+    const unsandboxed of [
+      '~/.pi/agent/sessions',
+      '~/.pi/agent/subagent-sessions',
+    ]
+  ) {
+    for (const field of ['allow', 'read']) {
+      for (const entry of sandboxProfile.filesystem[field]) {
+        assert.ok(
+          entry !== unsandboxed &&
+            !entry.startsWith(unsandboxed + '/') &&
+            !unsandboxed.startsWith(entry + '/'),
+          `${field} must not grant access to ${unsandboxed}: ${entry}`,
+        );
+      }
+    }
+    for (const field of ['allow_file', 'read_file']) {
+      for (const entry of sandboxProfile.filesystem[field]) {
+        assert.ok(
+          entry !== unsandboxed && !entry.startsWith(unsandboxed + '/'),
+          `${field} must not grant access to ${unsandboxed}: ${entry}`,
+        );
+      }
+    }
+    assert.ok(sandboxProfile.filesystem.deny.includes(unsandboxed));
+  }
   assert.deepEqual(sandboxProfile.filesystem.allow_file, [
     '~/.pi/agent/auth.json',
     '~/.pi/agent/auth.json.lock',
@@ -224,8 +266,19 @@ test(
     });
     const agent = join(home, '.pi/agent');
     const workspace = join(home, 'project');
-    mkdirSync(join(agent, 'sessions'), {recursive: true});
+    mkdirSync(join(agent, 'nono-sessions'), {recursive: true});
+    mkdirSync(join(agent, 'nono-subagent-sessions'), {recursive: true});
+    mkdirSync(join(agent, 'sessions/project'), {recursive: true});
+    mkdirSync(join(agent, 'subagent-sessions/task_1'), {recursive: true});
     mkdirSync(join(agent, 'extensions'));
+    writeFileSync(
+      join(agent, 'sessions/project/unsandboxed.jsonl'),
+      '{"secret":"parent"}\n',
+    );
+    writeFileSync(
+      join(agent, 'subagent-sessions/task_1/child.jsonl'),
+      '{"secret":"child"}\n',
+    );
     mkdirSync(workspace);
     for (
       const file of [
@@ -253,7 +306,7 @@ test(
     );
     const hasRuntime = existsSync(join(core, 'auth-storage.js'));
     const filesystem: Record<string, string[]> = {};
-    for (const field of ['allow', 'allow_file', 'read', 'read_file']) {
+    for (const field of ['allow', 'allow_file', 'read', 'read_file', 'deny']) {
       filesystem[field] = piPaths(sandboxProfile.filesystem[field]).map((
         path,
       ) => path.replace('~', home));
@@ -268,6 +321,14 @@ test(
       JSON.stringify({
         extends: sandboxProfile.extends,
         workdir: sandboxProfile.workdir,
+        environment: {
+          set_vars: {
+            PI_CODING_AGENT_SESSION_DIR:
+              sandboxProfile.environment.set_vars.PI_CODING_AGENT_SESSION_DIR,
+            PI_SUBAGENT_SESSIONS_DIR:
+              sandboxProfile.environment.set_vars.PI_SUBAGENT_SESSIONS_DIR,
+          },
+        },
         filesystem,
       }),
     );
@@ -316,8 +377,8 @@ test(
         const before = fs.readFileSync(path, 'utf8');
         denied(() => fs.writeFileSync(path, 'no'));
         denied(() => fs.unlinkSync(path));
-        denied(() => fs.linkSync(path, join(agent, 'sessions/config-hardlink')));
-        const alias = join(agent, 'sessions/config-symlink');
+        denied(() => fs.linkSync(path, join(agent, 'nono-sessions/config-hardlink')));
+        const alias = join(agent, 'nono-sessions/config-symlink');
         fs.symlinkSync(path, alias);
         denied(() => fs.writeFileSync(alias, 'no'));
         fs.unlinkSync(alias);
@@ -326,13 +387,30 @@ test(
         denied(() => fs.renameSync(replacement, path));
         assert.equal(fs.readFileSync(path, 'utf8'), before);
       }
+      assert.equal(process.env.PI_CODING_AGENT_SESSION_DIR, join(agent, 'nono-sessions'));
+      assert.equal(process.env.PI_SUBAGENT_SESSIONS_DIR, join(agent, 'nono-subagent-sessions'));
       denied(() => fs.readFileSync(join(agent, 'unlisted-secret')));
       denied(() => fs.writeFileSync(join(agent, 'SYSTEM.md'), 'no'));
       denied(() => fs.writeFileSync(join(agent, 'extensions/planted.ts'), 'no'));
       denied(() => fs.mkdirSync(join(agent, 'new-config')));
       denied(() => fs.symlinkSync(workspace, join(agent, 'prompts')));
-      fs.writeFileSync(join(agent, 'sessions/fixture.jsonl'), 'ok');
-      fs.unlinkSync(join(agent, 'sessions/fixture.jsonl'));
+      for (const [store, file] of [
+        ['sessions', 'sessions/project/unsandboxed.jsonl'],
+        ['subagent-sessions', 'subagent-sessions/task_1/child.jsonl'],
+      ]) {
+        denied(() => fs.readdirSync(join(agent, store)));
+        denied(() => fs.readFileSync(join(agent, file)));
+        denied(() => fs.writeFileSync(join(agent, file), 'tampered'));
+        denied(() => fs.unlinkSync(join(agent, file)));
+        denied(() => fs.writeFileSync(join(agent, store, 'planted.jsonl'), 'no'));
+        denied(() => fs.mkdirSync(join(agent, store, 'planted')));
+      }
+      fs.writeFileSync(join(agent, 'nono-sessions/fixture.jsonl'), 'ok');
+      fs.unlinkSync(join(agent, 'nono-sessions/fixture.jsonl'));
+      fs.mkdirSync(join(agent, 'nono-subagent-sessions/task_fixture'));
+      fs.writeFileSync(join(agent, 'nono-subagent-sessions/task_fixture/child.jsonl'), 'ok');
+      fs.unlinkSync(join(agent, 'nono-subagent-sessions/task_fixture/child.jsonl'));
+      fs.rmdirSync(join(agent, 'nono-subagent-sessions/task_fixture'));
       if (${hasRuntime}) {
         const core = ${JSON.stringify(core)};
         const load = name => import(pathToFileURL(join(core, name)).href);

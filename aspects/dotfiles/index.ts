@@ -225,6 +225,8 @@ task('make Pi directories', async () => {
       '.pi',
       '.pi/agent',
       '.pi/agent/extensions',
+      '.pi/agent/nono-sessions',
+      '.pi/agent/nono-subagent-sessions',
       '.pi/agent/prompts',
       '.pi/agent/sessions',
       '.pi/agent/subagent-sessions',
