@@ -75,10 +75,13 @@
       "~/.local/state/nono-pi",
 
       // Sandboxed runtime history only, never the parent agent directory or
-      // unsandboxed `sessions`/`subagent-sessions`. Installed Pi configuration
-      // is copied out of the checkout by ./install dotfiles.
+      // unsandboxed `sessions`/`subagent-sessions` — except the shared
+      // `dev.wincent.tasks` subtree used by `tasks run` (`--session`).
+      // Installed Pi configuration is copied out of the checkout by
+      // ./install dotfiles.
       "~/.pi/agent/nono-sessions",
       "~/.pi/agent/nono-subagent-sessions",
+      "~/.pi/agent/sessions/dev.wincent.tasks",
 
       "~/.config/jj/repos"
     ],
@@ -208,8 +211,13 @@
     ],
 
     // Lift `deny_credentials` on "~/.gnupg" so the read/socket grants above
-    // can take effect. Does not grant access by itself.
-    "bypass_protection": ["~/.gnupg"]
+    // can take effect, and lift the parent `~/.pi/agent/sessions` deny on the
+    // shared `dev.wincent.tasks` leaf for `tasks run`. Does not grant access by
+    // itself.
+    "bypass_protection": [
+      "~/.gnupg",
+      "~/.pi/agent/sessions/dev.wincent.tasks"
+    ]
   },
 
   "open_urls": {

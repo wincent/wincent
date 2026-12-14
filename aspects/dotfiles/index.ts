@@ -229,6 +229,7 @@ task('make Pi directories', async () => {
       '.pi/agent/nono-subagent-sessions',
       '.pi/agent/prompts',
       '.pi/agent/sessions',
+      '.pi/agent/sessions/dev.wincent.tasks',
       '.pi/agent/subagent-sessions',
     ]
   ) {

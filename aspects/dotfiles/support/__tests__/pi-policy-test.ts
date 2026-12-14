@@ -27,9 +27,14 @@ test('pi-sandbox keeps config read-only with exact runtime and lock exceptions',
   assert.equal(sandboxProfile.extends, 'default');
   assert.equal(sandboxProfile.network, undefined);
   assert.equal(sandboxProfile.credential_capture, undefined);
+  const sharedTasksSessions = '~/.pi/agent/sessions/dev.wincent.tasks';
   assert.deepEqual(piPaths(sandboxProfile.filesystem.allow), [
     '~/.pi/agent/nono-sessions',
     '~/.pi/agent/nono-subagent-sessions',
+    sharedTasksSessions,
+  ]);
+  assert.deepEqual(piPaths(sandboxProfile.filesystem.bypass_protection), [
+    sharedTasksSessions,
   ]);
   for (
     const [name, expected] of [[
@@ -53,8 +58,15 @@ test('pi-sandbox keeps config read-only with exact runtime and lock exceptions',
       '~/.pi/agent/subagent-sessions',
     ]
   ) {
-    for (const field of ['allow', 'read']) {
+    for (const field of ['allow', 'read', 'bypass_protection']) {
       for (const entry of sandboxProfile.filesystem[field]) {
+        if (
+          (field === 'allow' || field === 'bypass_protection') &&
+          unsandboxed === '~/.pi/agent/sessions' &&
+          entry === sharedTasksSessions
+        ) {
+          continue;
+        }
         assert.ok(
           entry !== unsandboxed &&
             !entry.startsWith(unsandboxed + '/') &&
@@ -268,9 +280,14 @@ test(
     const workspace = join(home, 'project');
     mkdirSync(join(agent, 'nono-sessions'), {recursive: true});
     mkdirSync(join(agent, 'nono-subagent-sessions'), {recursive: true});
+    mkdirSync(join(agent, 'sessions/dev.wincent.tasks'), {recursive: true});
     mkdirSync(join(agent, 'sessions/project'), {recursive: true});
     mkdirSync(join(agent, 'subagent-sessions/task_1'), {recursive: true});
     mkdirSync(join(agent, 'extensions'));
+    writeFileSync(
+      join(agent, 'sessions/dev.wincent.tasks/fixture.jsonl'),
+      '{"type":"session","id":"task-fixture"}\n',
+    );
     writeFileSync(
       join(agent, 'sessions/project/unsandboxed.jsonl'),
       '{"secret":"parent"}\n',
@@ -306,7 +323,16 @@ test(
     );
     const hasRuntime = existsSync(join(core, 'auth-storage.js'));
     const filesystem: Record<string, string[]> = {};
-    for (const field of ['allow', 'allow_file', 'read', 'read_file', 'deny']) {
+    for (
+      const field of [
+        'allow',
+        'allow_file',
+        'read',
+        'read_file',
+        'deny',
+        'bypass_protection',
+      ]
+    ) {
       filesystem[field] = piPaths(sandboxProfile.filesystem[field]).map((
         path,
       ) => path.replace('~', home));
@@ -394,17 +420,36 @@ test(
       denied(() => fs.writeFileSync(join(agent, 'extensions/planted.ts'), 'no'));
       denied(() => fs.mkdirSync(join(agent, 'new-config')));
       denied(() => fs.symlinkSync(workspace, join(agent, 'prompts')));
-      for (const [store, file] of [
-        ['sessions', 'sessions/project/unsandboxed.jsonl'],
-        ['subagent-sessions', 'subagent-sessions/task_1/child.jsonl'],
+      for (const [store, subdir, file] of [
+        ['sessions', 'sessions/project', 'sessions/project/unsandboxed.jsonl'],
+        ['subagent-sessions', 'subagent-sessions/task_1', 'subagent-sessions/task_1/child.jsonl'],
       ]) {
         denied(() => fs.readdirSync(join(agent, store)));
+        denied(() => fs.readdirSync(join(agent, subdir)));
         denied(() => fs.readFileSync(join(agent, file)));
         denied(() => fs.writeFileSync(join(agent, file), 'tampered'));
         denied(() => fs.unlinkSync(join(agent, file)));
         denied(() => fs.writeFileSync(join(agent, store, 'planted.jsonl'), 'no'));
         denied(() => fs.mkdirSync(join(agent, store, 'planted')));
       }
+      const tasksDir = join(agent, 'sessions/dev.wincent.tasks');
+      const taskFixture = join(tasksDir, 'fixture.jsonl');
+      const taskOriginal = '{"type":"session","id":"task-fixture"}\\n';
+      assert.ok(fs.readdirSync(tasksDir).includes('fixture.jsonl'));
+      assert.equal(fs.readFileSync(taskFixture, 'utf8'), taskOriginal);
+      fs.appendFileSync(taskFixture, '{"type":"message","text":"ok"}\\n');
+      assert.equal(
+        fs.readFileSync(taskFixture, 'utf8'),
+        taskOriginal + '{"type":"message","text":"ok"}\\n',
+      );
+      fs.writeFileSync(taskFixture, taskOriginal);
+      const taskCreated = join(tasksDir, 'new-task.jsonl');
+      fs.writeFileSync(taskCreated, '{"type":"session","id":"new"}\\n');
+      assert.equal(
+        fs.readFileSync(taskCreated, 'utf8'),
+        '{"type":"session","id":"new"}\\n',
+      );
+      fs.unlinkSync(taskCreated);
       fs.writeFileSync(join(agent, 'nono-sessions/fixture.jsonl'), 'ok');
       fs.unlinkSync(join(agent, 'nono-sessions/fixture.jsonl'));
       fs.mkdirSync(join(agent, 'nono-subagent-sessions/task_fixture'));
