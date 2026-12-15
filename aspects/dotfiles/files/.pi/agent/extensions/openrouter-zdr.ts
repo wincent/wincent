@@ -6,21 +6,21 @@
 // catalog untouched. Both models use the real OpenRouter slug, so ordinary
 // requests and summaries work without an agent-loop request rewrite hook.
 //
-// See: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017
+// See: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214
 
 import type {
   ExtensionAPI,
   ProviderModelConfig,
 } from '@earendil-works/pi-coding-agent';
 
-const UPSTREAM_ID = 'deepseek/deepseek-v4.1-flash-1017';
+const UPSTREAM_ID = 'deepseek/deepseek-v4.1-flash-1214';
 
 // Pi 0.99 adds image and classifier variants. Narrow to chat before Omit;
 // reasoning also exists in the pre-0.99 model type, unlike the new type tag.
 type ChatModelConfig = Extract<ProviderModelConfig, {reasoning: boolean}>;
 
 const deepseekV41Flash: Omit<ChatModelConfig, 'cost' | 'id'> = {
-  name: 'DeepSeek V4.1 Flash 1017',
+  name: 'DeepSeek V4.1 Flash 1214',
   reasoning: true,
   thinkingLevelMap: {
     off: null,
@@ -31,7 +31,7 @@ const deepseekV41Flash: Omit<ChatModelConfig, 'cost' | 'id'> = {
     xhigh: 'max',
     max: 'max',
   },
-  input: ['text'],
+  input: ['text', 'image'],
   contextWindow: 1048576,
   maxTokens: 131072,
   compat: {
@@ -50,13 +50,13 @@ export default function (pi: ExtensionAPI) {
     models: [{
       ...deepseekV41Flash,
       id: UPSTREAM_ID,
-      name: 'DeepSeek V4.1 Flash 1017 (Fireworks, ZDR)',
+      name: 'DeepSeek V4.1 Flash 1214 (Fireworks, ZDR)',
       // Fireworks allows up to the full context window; OpenRouter caps this
-      // endpoint at 943718 completion tokens (DeepInfra caps at 131072).
+      // endpoint at 943718 completion tokens (DeepInfra caps at 393216).
       maxTokens: 943718,
       // USD per million tokens:
-      // https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash-1017
-      cost: {input: 0.30, output: 1.20, cacheRead: 0.006, cacheWrite: 0},
+      // https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash-1214
+      cost: {input: 0.15, output: 0.60, cacheRead: 0.003, cacheWrite: 0},
       compat: {
         ...deepseekV41Flash.compat,
         openRouterRouting: {
@@ -77,9 +77,10 @@ export default function (pi: ExtensionAPI) {
     models: [{
       ...deepseekV41Flash,
       id: UPSTREAM_ID,
-      name: 'DeepSeek V4.1 Flash 1017 (DeepInfra, ZDR)',
+      name: 'DeepSeek V4.1 Flash 1214 (DeepInfra, ZDR)',
+      maxTokens: 393216,
       // USD per million tokens:
-      // https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash-1017
+      // https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash-1214
       //
       // (Promotional pricing: 51% off list price of
       // 0.20 input / 0.60 output / 0.006 cached input).

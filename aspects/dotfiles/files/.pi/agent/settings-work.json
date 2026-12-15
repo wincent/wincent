@@ -12,8 +12,8 @@
     "openai-codex/gpt-6.2-sol",
     "openai-codex/gpt-6.1-terra",
     "openai-codex/gpt-6.2-astra",
-    "openrouter-zdr-fireworks/deepseek/deepseek-v4.1-flash-1017",
-    "openrouter-zdr-deepinfra/deepseek/deepseek-v4.1-flash-1017",
+    "openrouter-zdr-fireworks/deepseek/deepseek-v4.1-flash-1214",
+    "openrouter-zdr-deepinfra/deepseek/deepseek-v4.1-flash-1214",
     "xai/grok-4.7"
   ],
   "extensions": [

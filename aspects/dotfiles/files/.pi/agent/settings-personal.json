@@ -1,9 +1,9 @@
 {
-  "defaultModel": "deepseek/deepseek-v4.1-flash-1017",
+  "defaultModel": "deepseek/deepseek-v4.1-flash-1214",
   "defaultProvider": "openrouter-zdr-deepinfra",
   "enabledModels": [
-    "openrouter-zdr-fireworks/deepseek/deepseek-v4.1-flash-1017",
-    "openrouter-zdr-deepinfra/deepseek/deepseek-v4.1-flash-1017",
+    "openrouter-zdr-fireworks/deepseek/deepseek-v4.1-flash-1214",
+    "openrouter-zdr-deepinfra/deepseek/deepseek-v4.1-flash-1214",
     "xai/grok-4.7"
   ]
 }
