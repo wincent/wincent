@@ -33,6 +33,7 @@
       // ("~/.cache", "~/.cargo", "~/.local/state", "~/Library/Caches") while
       // persisting across $TMPDIR cleanup and reboots.
       "CARGO_HOME": "$HOME/.cache/nono-pi/cargo",
+      "CARGO_TARGET_DIR": "$HOME/.cache/nono-pi/cargo-target",
       "DPRINT_CACHE_DIR": "$HOME/.cache/nono-pi/dprint",
       // gh expects to be able to read its config even with a token env var.
       // Give the child its own location; host capture keeps its own env.
