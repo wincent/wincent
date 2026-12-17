@@ -9,6 +9,7 @@ agent:
   launches:
     sandboxed:
       launcher: ["~/.zsh/bin/cp-agent-sandbox"]
+      sessionDir: "~/.pi/agent/nono-sessions"
     naked:
       launcher: ["~/.zsh/bin/cp-agent-proxy"]
     builtin:
