@@ -288,17 +288,6 @@ task('clone wincent-agent-plugins', async () => {
   );
 });
 
-task('link Claude marketplace to wincent-agent-plugins', async () => {
-  await file({path: '~/.claude/plugins', state: 'directory'});
-  await file({path: '~/.claude/plugins/marketplaces', state: 'directory'});
-  await file({
-    force: true,
-    path: '~/.claude/plugins/marketplaces/wincent-agent-plugins',
-    src: path.home.join('.local/share/agents/wincent-agent-plugins'),
-    state: 'link',
-  });
-});
-
 task('fill templates', async () => {
   const templates = variable.paths('templates');
 

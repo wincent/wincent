@@ -96,21 +96,6 @@ task('install dprint', async () => {
   prependPath('~/.dprint/bin');
 });
 
-task('download Claude Code installer', async () => {
-  await fetch({
-    dest: 'vendor/vm/claude-install.sh',
-    mode: '0755',
-    url: 'https://claude.ai/install.sh',
-  });
-});
-
-task('install Claude Code', async () => {
-  await command('vendor/vm/claude-install.sh', [], {
-    creates: '~/.claude/local/bin/claude',
-  });
-  prependPath('~/.claude/local/bin');
-});
-
 task('clone tmux', async () => {
   await file({path: '~/code', state: 'directory'});
 

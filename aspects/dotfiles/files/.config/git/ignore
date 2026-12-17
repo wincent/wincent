@@ -4,7 +4,6 @@
 .DS_Store
 .agent-notes
 .agent-worktrees
-**/.claude/settings.local.json
 \#*\#
 
 # Logs written by `wincent.debug.log()` in Neovim

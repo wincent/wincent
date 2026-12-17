@@ -22,7 +22,6 @@
 /node_modules
 
 # Plaintext versions of encrypted files.
-/aspects/dotfiles/files/.claude/host/comp-ktw7q4c5jh.md
 /aspects/dotfiles/files/.config/Raycast/Script Commands/github-commits.sh
 /aspects/dotfiles/files/.config/Raycast/Script Commands/github-pulls.sh
 /aspects/dotfiles/files/.config/Raycast/Script Commands/github-repo.sh

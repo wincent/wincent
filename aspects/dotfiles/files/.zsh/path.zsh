@@ -38,7 +38,6 @@ prepend_to PATH /usr/local/sbin
 prepend_to PATH /usr/local/opt/srm/bin
 prepend_to PATH "$HOME/.cargo/bin"
 prepend_to PATH "$HOME/.dprint/bin"
-prepend_to PATH "$HOME/.claude/local/bin"
 prepend_to PATH "$HOME/code/go/bin"
 prepend_to PATH /opt/nvim/squashfs-root/usr/bin
 

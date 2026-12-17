@@ -53,7 +53,6 @@ install_ssh_key() { record key; }
 git() { printf 'fixture\\n'; }
 sb_ssh() { if [[ "$2" == hostname ]]; then printf 'fixture\\n'; else record identity; fi; }
 init_repo() { record init; }
-configure_claude() { record claude; }
 cmd_destroy() { record destroy; }
 cmd_inject() {
   [[ "$1" == --force ]]
@@ -91,7 +90,6 @@ for (const command of ['create', 'reset'] as const) {
       'key',
       'identity',
       'init',
-      'claude',
       'inject',
       'hook',
     ]);

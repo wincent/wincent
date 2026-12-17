@@ -184,7 +184,7 @@ install_ssh_key() {
     quoted="$(printf '%q' "$pubkey")"
     # Bootstrap: this is the operation that *installs* the key, so we use
     # password auth here. After this succeeds, every subsequent `sb_ssh` call
-    # — here in `bootstrap_vm`, in `provision`, `init_repo`, `configure_claude`,
+    # — here in `bootstrap_vm`, in `provision`, `init_repo`,
     # `setup_git_remote`, runtime `sb ssh`, etc. — uses key-based auth.
     sb_ssh_password "$ip" "mkdir -p ~/.ssh && chmod 700 ~/.ssh && \
                            touch ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys && \
@@ -266,15 +266,6 @@ echo "Working tree has uncommitted changes; refusing push." >&2
 echo "Use 'sb inject --force' to override." >&2
 exit 1
 HOOK
-}
-
-configure_claude() {
-    local ip="$1"
-
-    echo "Configuring Claude..."
-    sb_ssh "$ip" 'mkdir -p ~/.claude && cat > ~/.claude.json <<EOF
-{"hasCompletedOnboarding": true}
-EOF'
 }
 
 setup_git_remote() {
@@ -449,7 +440,6 @@ cmd_create() {
 
     bootstrap_vm "$ip"
     init_repo "$ip"
-    configure_claude "$ip"
 
     # Bootstrap inject: the base image may already have a (stale) repo at
     # $VM_REPO_PATH from a previous bake; force-clobber it with the host's
