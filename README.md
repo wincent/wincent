@@ -141,7 +141,7 @@ If there are background processes, a yellow asterisk is shown:
 
 | Platform                               | Status                                                                                                                                                     |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| macOS                                  | :1st_place_medal: Currently the most tested platform, as well as the one with most aspects (because my daily driver is macOS 26 "Tahoe")                   |
+| macOS                                  | :1st_place_medal: Currently the most tested platform, as well as the one with most aspects (because my daily driver is macOS 27 "Golden Gate")             |
 | Debian/Ubuntu                          | :2nd_place_medal: Less tested, fewer aspects involved; I use this for running coding agents in VMs for isolation, so it's a somewhat artificial "flavor"   |
 | Arch Linux                             | :3rd_place_medal: Not actively tested, fewer aspects involved; I was using Arch Linux on my "leisure" desktop machine, but installed Windows to play games |
 | Red Hat Linux and related (eg. CentOS) | :skull: Abandoned, but in the past (2011-2018) this was the distro I used full-time at work                                                                |
