@@ -20,7 +20,3 @@
 
 # Third-party.
 /node_modules
-
-# Plaintext versions of encrypted files.
-/aspects/dotfiles/files/.zsh/exports.private.zsh
-/aspects/dotfiles/files/.zsh/hash.private.zsh

@@ -6,7 +6,7 @@
   # local SOME_DIR=...
   # test -d $SOME_DIR && hash -d $SHORTCUT=$SOME_DIR
 
-  # Source if decrypted.
-  local PRIVATE="$HOME/.zsh/hash.private.zsh"
+  # Source private shortcuts from overlay if present.
+  local PRIVATE="$HOME/.zsh.private/hash.zsh"
   test -e "$PRIVATE" && source "$PRIVATE"
 }

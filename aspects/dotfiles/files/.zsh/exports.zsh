@@ -211,7 +211,7 @@ export SB_CONFIG_PATH="$HOME/.config/sb/repos"
 export WATCHMAN_CONFIG_FILE=$HOME/.config/watchman/config.json
 
 () {
-  # Source if decrypted.
-  local PRIVATE="$HOME/.zsh/exports.private.zsh"
+  # Source private exports from overlay if present.
+  local PRIVATE="$HOME/.zsh.private/exports.zsh"
   test -e "$PRIVATE" && source "$PRIVATE"
 }

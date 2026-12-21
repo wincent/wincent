@@ -2,14 +2,12 @@ import {
   attributes,
   backup,
   command,
-  fail,
   file,
   fs,
   log,
   mergePaths,
   options,
   path,
-  prompt,
   resource,
   task,
   template,
@@ -65,96 +63,6 @@ variables(async ({hostHandle}) => {
     vcsUserEmail: is('wincent') ? 'greg@hurrell.net' : '',
     vcsUserName: is('wincent') ? 'Greg Hurrell' : '',
   };
-});
-
-// How to describe each state that `wage status --porcelain` can report, and
-// what to do about it.
-const CRYPT_STATES: {
-  [state: string]: {description: string; remedy: Array<string>};
-} = {
-  diverged: {
-    description: 'plaintext does not match the ciphertext beside it',
-    remedy: [
-      'Run `bin/decrypt <file>` to replace the plaintext with the committed',
-      'ciphertext, or `bin/encrypt <file>` to publish local plaintext edits.',
-    ],
-  },
-  encrypted: {
-    description: 'plaintext is missing',
-    remedy: ['Run `bin/decrypt <file>` to create it.'],
-  },
-  unreadable: {
-    description: 'ciphertext cannot be decrypted',
-    remedy: [
-      'Something else is wrong (eg. unresolved conflict markers in',
-      'the ciphertext, or a recipient whose identity this machine does not',
-      'hold); resolve it by hand.',
-    ],
-  },
-};
-
-task('check encryption status', when('wincent', not('vm')), async () => {
-  const result = await command('bin/crypt-status', ['--porcelain'], {
-    failedWhen: () => false,
-  });
-
-  if (result === null) {
-    return;
-  }
-
-  // `wage status` exits 1 when at least one file needs attention, so a non-zero
-  // status is expected here. It reserves 2 for "couldn't get far enough to
-  // tell" (eg. the identity is unreachable), which is the only case where there
-  // is nothing per-file to report.
-  if (result.status !== 0 && result.status !== 1) {
-    log.warn('Unable to determine encryption status of any file.\n');
-
-    if (!(await prompt.confirm('Continue anyway'))) {
-      fail('encryption status check failed');
-    }
-
-    return;
-  }
-
-  // One "STATE<TAB>PATH" line per file needing attention; group by state so
-  // that each group can be reported along with its remedy.
-  const grouped = new Map<string, Array<string>>();
-
-  for (const line of result.stdout.split(/\n/)) {
-    const match = line.match(/^(\S+)\t(.+)$/);
-
-    if (match) {
-      const [, state, file] = match;
-      const files = grouped.get(state);
-
-      if (files) {
-        files.push(file);
-      } else {
-        grouped.set(state, [file]);
-      }
-    }
-  }
-
-  if (grouped.size) {
-    const sections = [...grouped.entries()].map(([state, files]) => {
-      const info = CRYPT_STATES[state];
-
-      return [
-        info ? `${state} (${info.description}):` : `${state}:`,
-        '',
-        ...files.map((file) => `  ${file}`),
-        ...(info ? ['', ...info.remedy.map((line) => `  ${line}`)] : []),
-      ].join('\n');
-    });
-
-    log.warn(
-      `Encrypted files needing attention:\n\n${sections.join('\n\n')}\n`,
-    );
-
-    if (!(await prompt.confirm('Continue anyway'))) {
-      fail('encryption status check failed');
-    }
-  }
 });
 
 task('make directories', async () => {
