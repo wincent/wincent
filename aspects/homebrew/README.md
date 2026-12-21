@@ -23,25 +23,25 @@ jj diff
 
 ## Regenerating the common, personal, and work task lists
 
-The per-profile task modules (`common.ts`, `personal.ts`, `work.ts`) and their corresponding metadata files (`support/common.json`, `support/personal.json`, `support/work.json`) are generated from `brew bundle dump` output.
+The per-profile task modules (`common.ts`, `personal.ts`, and `aspects/homebrew/index.ts` in the work overlay) and their corresponding metadata files (`support/common.json`, `support/personal.json`, and `aspects/homebrew/support/work.json` in the work overlay) are generated from `brew bundle dump` output.
 
 To regenerate after installing/removing packages:
 
 1. On the work machine: `brew bundle dump --file=- > /tmp/work.dump`
 2. On the personal machine: `brew bundle dump --file=- > /tmp/personal.dump`
-3. Copy both dumps onto a single machine, then:
+3. Copy both dumps onto a single machine, then (either passing `--work-dir` or running from inside the work overlay repo):
 
    ```sh
    bin/brew-bundle-dump \
+     --work-dir=~/dd/wincent \
      --work-dump=/tmp/work.dump \
      --personal-dump=/tmp/personal.dump
    ```
 
 4. Review the regenerated files (any human-supplied `note` annotations and `binary` overrides in the `support/*.json` files are preserved).
-5. `bin/format` (the generator emits unwrapped source; this fixes any formatter drift).
-6. If `work.ts` or `support/work.json` changed, re-run `bin/encrypt` (do this _after_ formatting, or the ciphertext will lag the formatted plaintext).
+5. Run `bin/format` in both repositories (the generator emits unwrapped source; this fixes any formatter drift).
 
-If you only want to regenerate the `.ts` files from the current JSON metadata (eg. after hand-editing a `note` or adding a package as described previously), run `bin/brew-bundle-dump` with no arguments.
+If you only want to regenerate the `.ts` files from the current JSON metadata (eg. after hand-editing a `note` or adding a package as described previously), run `bin/brew-bundle-dump` with no arguments (or with `--work-dir=~/dd/wincent` / from inside `~/dd/wincent` to also regenerate the work overlay).
 
 ## Annotations
 

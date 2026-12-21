@@ -1,15 +1,4 @@
-import {existsSync} from 'node:fs';
-import {dirname, join} from 'node:path';
-import {fileURLToPath, pathToFileURL} from 'node:url';
-
 import {command, fail, fetch, log, prompt, task} from '@wincent/fig';
-import {when} from '../../helpers.ts';
-
-// `work.ts` contains potentially sensitive corp details (tap URLs, internal
-// formula/cask names) so it is encrypted; only imported when its plaintext is
-// available on disk.
-const workPath = join(dirname(fileURLToPath(import.meta.url)), 'work.ts');
-const workDecrypted = existsSync(workPath);
 
 //
 // Tasks are executed in registration order, so the bootstrap tasks below must
@@ -62,26 +51,12 @@ task('update Homebrew', async () => {
   await command('brew', ['update']);
 });
 
-task('warn if work tasks are encrypted', when('work'), async () => {
-  if (!workDecrypted) {
-    await log.warn(
-      `"${workPath}" does not exist; run "bin/decrypt" to populate`,
-    );
-  }
-});
-
 //
 // Per-profile package installation tasks.
 //
 
 await import('./common.ts');
 await import('./personal.ts');
-
-if (workDecrypted) {
-  // Import by computed URL so TypeScript doesn't attempt to resolve the
-  // specifier at compile time (the file may not exist on fresh checkouts).
-  await import(pathToFileURL(workPath).href);
-}
 
 //
 // Cleanup runs after everything has been installed.

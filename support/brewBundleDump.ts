@@ -25,7 +25,8 @@
 
 import {execFileSync} from 'node:child_process';
 import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
-import {dirname, join} from 'node:path';
+import {homedir} from 'node:os';
+import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -305,8 +306,28 @@ function splitMetadata(
 /**
  * Loads `<profile>.json` if it exists, otherwise returns empty metadata.
  */
-function loadExisting(profile: Profile): Metadata {
-  const path = join(SUPPORT_DIR, `${profile}.json`);
+function supportPath(profile: Profile, workDir: string | null): string {
+  if (profile === 'work') {
+    if (!workDir) {
+      throw new Error('work overlay directory is required for work profile');
+    }
+    return join(workDir, 'aspects/homebrew/support/work.json');
+  }
+  return join(SUPPORT_DIR, `${profile}.json`);
+}
+
+function modulePath(profile: Profile, workDir: string | null): string {
+  if (profile === 'work') {
+    if (!workDir) {
+      throw new Error('work overlay directory is required for work profile');
+    }
+    return join(workDir, 'aspects/homebrew/index.ts');
+  }
+  return join(ASPECT_DIR, `${profile}.ts`);
+}
+
+function loadExisting(profile: Profile, workDir: string | null): Metadata {
+  const path = supportPath(profile, workDir);
   if (!existsSync(path)) {
     return emptyMetadata();
   }
@@ -652,7 +673,7 @@ function trustTargetsForTap(
  * Renders a generated `.ts` module for the given profile.
  */
 function render(profile: Profile, metadata: Metadata): string {
-  const guard = profile === 'common' ? null : profile;
+  const guard = profile === 'personal' ? 'personal' : null;
   const hasItems = metadata.taps.length > 0
     || metadata.formulae.length > 0
     || metadata.casks.length > 0
@@ -885,21 +906,42 @@ function render(profile: Profile, metadata: Metadata): string {
   return body.join('\n');
 }
 
+function expandPath(raw: string): string {
+  if (raw === '~') {
+    return homedir();
+  } else if (raw.startsWith('~/')) {
+    return join(homedir(), raw.slice(2));
+  }
+  return resolve(raw);
+}
+
+function inferWorkDir(): string | null {
+  const cwd = resolve(process.cwd());
+  if (cwd !== resolve(REPO_ROOT) && existsSync(join(cwd, 'aspects/homebrew'))) {
+    return cwd;
+  }
+  return null;
+}
+
 function parseArgs(argv: Array<string>): {
   workDump: string | null;
   personalDump: string | null;
+  workDir: string | null;
 } {
   let workDump: string | null = null;
   let personalDump: string | null = null;
+  let workDir: string | null = null;
 
   for (const arg of argv) {
     if (arg.startsWith('--work-dump=')) {
       workDump = arg.slice('--work-dump='.length);
     } else if (arg.startsWith('--personal-dump=')) {
       personalDump = arg.slice('--personal-dump='.length);
+    } else if (arg.startsWith('--work-dir=')) {
+      workDir = expandPath(arg.slice('--work-dir='.length));
     } else if (arg === '-h' || arg === '--help') {
       console.log(
-        'Usage: bin/brew-bundle-dump [--work-dump=<file> --personal-dump=<file>]',
+        'Usage: bin/brew-bundle-dump [--work-dir=<overlay-dir>] [--work-dump=<file> --personal-dump=<file>]',
       );
       process.exit(0);
     } else {
@@ -915,13 +957,31 @@ function parseArgs(argv: Array<string>): {
     process.exit(1);
   }
 
-  return {workDump, personalDump};
+  if (workDir === null) {
+    workDir = inferWorkDir();
+  }
+
+  if (workDump && personalDump && !workDir) {
+    console.error(
+      'error: --work-dir=<overlay-dir> is required when splitting dumps (or run from inside the work overlay repo)',
+    );
+    process.exit(1);
+  }
+
+  return {workDump, personalDump, workDir};
 }
 
 function main(): void {
-  const {workDump, personalDump} = parseArgs(process.argv.slice(2));
+  const {workDump, personalDump, workDir} = parseArgs(process.argv.slice(2));
 
   mkdirSync(SUPPORT_DIR, {recursive: true});
+  if (workDir) {
+    mkdirSync(join(workDir, 'aspects/homebrew/support'), {recursive: true});
+  }
+
+  const profiles: ReadonlyArray<Profile> = workDir
+    ? ['common', 'personal', 'work']
+    : ['common', 'personal'];
 
   let metadata: Record<Profile, Metadata>;
 
@@ -942,15 +1002,15 @@ function main(): void {
     const split = splitMetadata(workItems, personalItems);
 
     metadata = {
-      common: merge(split.common, loadExisting('common')),
-      personal: merge(split.personal, loadExisting('personal')),
-      work: merge(split.work, loadExisting('work')),
+      common: merge(split.common, loadExisting('common', workDir)),
+      personal: merge(split.personal, loadExisting('personal', workDir)),
+      work: merge(split.work, loadExisting('work', workDir)),
     };
 
     fetchDescriptions(metadata);
 
-    for (const profile of ['common', 'personal', 'work'] as const) {
-      const path = join(SUPPORT_DIR, `${profile}.json`);
+    for (const profile of profiles) {
+      const path = supportPath(profile, workDir);
       writeFileSync(path, JSON.stringify(metadata[profile], null, 2) + '\n');
       console.error(`  wrote ${relativeToRepo(path)}`);
     }
@@ -958,14 +1018,14 @@ function main(): void {
     // No dumps supplied: regenerate only the `.ts` files from the existing
     // JSON metadata.
     metadata = {
-      common: loadExisting('common'),
-      personal: loadExisting('personal'),
-      work: loadExisting('work'),
+      common: loadExisting('common', workDir),
+      personal: loadExisting('personal', workDir),
+      work: workDir ? loadExisting('work', workDir) : emptyMetadata(),
     };
   }
 
-  for (const profile of ['common', 'personal', 'work'] as const) {
-    const path = join(ASPECT_DIR, `${profile}.ts`);
+  for (const profile of profiles) {
+    const path = modulePath(profile, workDir);
     writeFileSync(path, render(profile, metadata[profile]));
     console.error(`  wrote ${relativeToRepo(path)}`);
   }
