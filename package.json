@@ -18,7 +18,7 @@
   },
   "devDependencies": {
     "@types/node": "*",
-    "dprint": "*"
+    "dprint": "0.66.3"
   },
   "engines": {
     "node": ">=24.22.1"
