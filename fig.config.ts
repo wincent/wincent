@@ -5,7 +5,6 @@ export default {
         'meta',
         'backup',
         'dotfiles',
-        'fonts',
         'homebrew',
         'node',
         'karabiner',
