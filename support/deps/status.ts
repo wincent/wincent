@@ -53,7 +53,7 @@ Examples:
   bin/deps status --all --no-worktree
 `.trim();
 
-const CACHE_LABELS: { [key in Status['cache']]: string } = {
+const CACHE_LABELS: {[key in Status['cache']]: string} = {
   absent: 'absent',
   ahead: 'ahead',
   behind: 'behind',

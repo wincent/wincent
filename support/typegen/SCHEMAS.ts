@@ -75,7 +75,7 @@ type StringType = {
   enum?: Array<string>;
 };
 
-const REF: { [K in RefKeys]: {$ref: RefPath<K>} } = {
+const REF: {[K in RefKeys]: {$ref: RefPath<K>}} = {
   Aspect: {$ref: '#/definitions/Aspect'},
   JSONValue: {$ref: '#/definitions/JSONValue'},
   Platform: {$ref: '#/definitions/Platform'},

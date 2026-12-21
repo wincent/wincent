@@ -76,12 +76,12 @@
   ],
   // Update with: `dprint config update`.
   "plugins": [
-    "https://plugins.dprint.dev/typescript-0.95.15.wasm",
-    "https://plugins.dprint.dev/json-0.21.1.wasm",
-    "https://plugins.dprint.dev/markdown-0.21.1.wasm",
-    "https://plugins.dprint.dev/toml-0.7.0.wasm",
-    "https://plugins.dprint.dev/prettier-0.62.0.json@80fefd1450bfd3f469590cc6a3f40f6ace26974f948b9602124f486036fbdfab",
-    "https://plugins.dprint.dev/g-plane/pretty_yaml-v0.6.0.wasm",
-    "https://plugins.dprint.dev/g-plane/markup_fmt-v0.25.3.wasm"
+    "npm:@dprint/typescript@0.104.2",
+    "npm:@dprint/json@0.28.3",
+    "npm:@dprint/markdown@0.31.1",
+    "npm:@dprint/toml@0.11.3",
+    "npm:@dprint/prettier@0.73.2@3f27dbfe92b2b0feef9d34a0af96279807a95c3a771acce28722d7fffc19dbb8",
+    "npm:dprint-plugin-yaml@0.6.0",
+    "npm:dprint-plugin-markup@0.28.0"
   ]
 }

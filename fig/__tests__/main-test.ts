@@ -197,8 +197,8 @@ Context.execute = (scope, callback) => {
 const notice = log.notice;
 log.notice = async (message) => {
   if (message === '${
-        kind === 'task' ? 'Task' : 'Handler'
-      }: meta | not started') {
+    kind === 'task' ? 'Task' : 'Handler'
+  }: meta | not started') {
     logging.resolve();
     await failed.promise;
     // Let the original worker-level failure observer run before logging ends.
@@ -209,10 +209,10 @@ log.notice = async (message) => {
   }
 };
 ${
-        kind === 'handler'
-          ? "task('notify', async () => { await Context.informChanged('fixture', 'fail'); });"
-          : ''
-      }
+  kind === 'handler'
+    ? "task('notify', async () => { await Context.informChanged('fixture', 'fail'); });"
+    : ''
+}
 ${kind}('fail', async () => {
   await logging.promise;
   throw new Error('expected failure');
@@ -220,10 +220,10 @@ ${kind}('fail', async () => {
 `,
       meta: `
 ${
-        kind === 'handler'
-          ? "task('notify', async () => { await Context.informChanged('fixture', 'not started'); });"
-          : ''
-      }
+  kind === 'handler'
+    ? "task('notify', async () => { await Context.informChanged('fixture', 'not started'); });"
+    : ''
+}
 ${kind}('not started', async () => { console.log('EVENT unwanted peer'); });
 `,
       node:

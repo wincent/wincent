@@ -1,26 +1,26 @@
 {
   "name": "wincent",
-  "description": "\"dotfiles\" and system configuration",
   "version": "0.0.1",
-  "main": "/dev/null",
   "private": true,
+  "description": "\"dotfiles\" and system configuration",
   "repository": "https://github.com/wincent/wincent.git",
-  "author": "Greg Hurrell <greg@hurrell.net>",
   "license": "Unlicense",
+  "author": "Greg Hurrell <greg@hurrell.net>",
+  "type": "module",
+  "main": "/dev/null",
   "scripts": {
     "format:check": "bin/check-format",
     "format": "bin/format",
     "test": "bin/test"
   },
-  "type": "module",
+  "dependencies": {
+    "typescript": "7.0.2"
+  },
   "devDependencies": {
     "@types/node": "*",
     "dprint": "*"
   },
   "engines": {
     "node": ">=24.22.1"
-  },
-  "dependencies": {
-    "typescript": "7.0.2"
   }
 }

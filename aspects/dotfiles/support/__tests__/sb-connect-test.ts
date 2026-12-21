@@ -111,10 +111,11 @@ test('without a connect hook, setup preserves stdin for the remote command', (t)
 });
 
 for (
-  const [command, extra] of [['cmd_ssh', ''], ['cmd_ssh', "SB_SSH_EXEC=''"], [
-    'cmd_ssh cat',
-    '',
-  ]]
+  const [command, extra] of [
+    ['cmd_ssh', ''],
+    ['cmd_ssh', "SB_SSH_EXEC=''"],
+    ['cmd_ssh cat', ''],
+  ]
 ) {
   test(`inherited connect hook runs before setup in isolation: ${command} ${extra}`, (t) => {
     const {project, run} = fixture(t, baseHook, 'sb_provision() { exit 19; }');

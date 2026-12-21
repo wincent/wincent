@@ -142,9 +142,11 @@ test('version mismatch replaces the runtime without retaining a release history'
 });
 
 for (
-  const failure of [{FAIL_NPM: '1'}, {MOCK_VERSION: 'wrong-version'}, {
-    FAIL_ACTIVATION: '1',
-  }]
+  const failure of [
+    {FAIL_NPM: '1'},
+    {MOCK_VERSION: 'wrong-version'},
+    {FAIL_ACTIVATION: '1'},
+  ]
 ) {
   test(`failure preserves the old runtime and command link: ${JSON.stringify(failure)}`, (t) => {
     const {bin, runtime, existing, run, clean} = fixture(t);

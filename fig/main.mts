@@ -214,8 +214,8 @@ async function main() {
                 [n]o:       skip the ${kind}
                 [q]uit:     stop running
                 [c]ontinue: run all remaining ${
-                kind === 'task' ? 'tasks' : 'handlers and tasks'
-              }
+                  kind === 'task' ? 'tasks' : 'handlers and tasks'
+                }
               `,
             );
           } else {

@@ -14,10 +14,10 @@ test('metadata reads only site/email, with a fallback account before shell setup
       return fixtureMetadata[field] + '\n';
     },
   });
-  assert.deepEqual(calls, [['site', 'my.1password.eu'], [
-    'email',
-    'my.1password.eu',
-  ]]);
+  assert.deepEqual(calls, [
+    ['site', 'my.1password.eu'],
+    ['email', 'my.1password.eu'],
+  ]);
   assert.deepEqual(result, {status: 'available', metadata: fixtureMetadata});
 });
 

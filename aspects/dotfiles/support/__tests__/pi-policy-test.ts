@@ -37,13 +37,10 @@ test('pi-sandbox keeps config read-only with exact runtime and lock exceptions',
     sharedTasksSessions,
   ]);
   for (
-    const [name, expected] of [[
-      'PI_CODING_AGENT_SESSION_DIR',
-      '$HOME/.pi/agent/nono-sessions',
-    ], [
-      'PI_SUBAGENT_SESSIONS_DIR',
-      '$HOME/.pi/agent/nono-subagent-sessions',
-    ]] as const
+    const [name, expected] of [
+      ['PI_CODING_AGENT_SESSION_DIR', '$HOME/.pi/agent/nono-sessions'],
+      ['PI_SUBAGENT_SESSIONS_DIR', '$HOME/.pi/agent/nono-subagent-sessions'],
+    ] as const
   ) {
     const actual: string = sandboxProfile.environment.set_vars[name];
     assert.equal(actual, expected, `${name} mismatch`);

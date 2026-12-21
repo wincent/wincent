@@ -60,10 +60,10 @@ test('derivation scopes the merged inputs and then applies returned overrides', 
   );
 
   assert.strictEqual(Context.currentVariables, globals);
-  assert.deepStrictEqual(await pending, [{
-    example: 'derived-dotfiles',
-    globalOnly: true,
-  }, {example: 'derived-meta', globalOnly: true}]);
+  assert.deepStrictEqual(await pending, [
+    {example: 'derived-dotfiles', globalOnly: true},
+    {example: 'derived-meta', globalOnly: true},
+  ]);
   assert.strictEqual(Context.currentVariables, globals);
 
   await assert.rejects(

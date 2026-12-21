@@ -1180,13 +1180,15 @@ test('sandbox launchers do not add extra --allow for normal checkouts, non-git d
   // Malformed / multi-line / shell-metacharacter .git pointer files.
   const sentinel = join(dir, 'should-not-exist');
   for (
-    const [name, content] of [['empty', ''], [
-      'garbage',
-      'not a gitdir pointer\n',
-    ], [
-      'multiline',
-      `gitdir: ${join(normalRepo, '.git/worktrees/legit-wt')}\nextra\n`,
-    ], ['shell-injection', `gitdir: $(touch ${sentinel})\n`]] as const
+    const [name, content] of [
+      ['empty', ''],
+      ['garbage', 'not a gitdir pointer\n'],
+      [
+        'multiline',
+        `gitdir: ${join(normalRepo, '.git/worktrees/legit-wt')}\nextra\n`,
+      ],
+      ['shell-injection', `gitdir: $(touch ${sentinel})\n`],
+    ] as const
   ) {
     const badDir = join(dir, `hostile-${name}`);
     mkdirSync(badDir);

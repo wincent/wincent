@@ -211,74 +211,98 @@ describe('tokenize()', () => {
   });
 
   test('handles a template containing only template text', () => {
-    assert.deepStrictEqual([...tokenize('an example here')], [{
-      kind: 'TemplateText',
-      text: 'an example here',
-    }]);
+    assert.deepStrictEqual(
+      [...tokenize('an example here')],
+      [{
+        kind: 'TemplateText',
+        text: 'an example here',
+      }],
+    );
   });
 
   test('handles a template containing an expression', () => {
-    assert.deepStrictEqual([...tokenize('this <%= "thing" %>')], [
-      {kind: 'TemplateText', text: 'this '},
-      {kind: 'StartExpression'},
-      {kind: 'HostText', text: ' "thing" '},
-      {kind: 'EndDelimiter'},
-    ]);
+    assert.deepStrictEqual(
+      [...tokenize('this <%= "thing" %>')],
+      [
+        {kind: 'TemplateText', text: 'this '},
+        {kind: 'StartExpression'},
+        {kind: 'HostText', text: ' "thing" '},
+        {kind: 'EndDelimiter'},
+      ],
+    );
   });
 
   test('handles a template containing a statement', () => {
-    assert.deepStrictEqual([...tokenize('this <% call() %>')], [
-      {kind: 'TemplateText', text: 'this '},
-      {kind: 'StartStatement'},
-      {kind: 'HostText', text: ' call() '},
-      {kind: 'EndDelimiter'},
-    ]);
+    assert.deepStrictEqual(
+      [...tokenize('this <% call() %>')],
+      [
+        {kind: 'TemplateText', text: 'this '},
+        {kind: 'StartStatement'},
+        {kind: 'HostText', text: ' call() '},
+        {kind: 'EndDelimiter'},
+      ],
+    );
   });
 
   test('handles a template containing a comment', () => {
-    assert.deepStrictEqual([...tokenize('this <%# stuff %> here')], [
-      {kind: 'TemplateText', text: 'this '},
-      {kind: 'StartComment'},
-      {kind: 'CommentText', text: ' stuff '},
-      {kind: 'EndDelimiter'},
-      {kind: 'TemplateText', text: ' here'},
-    ]);
+    assert.deepStrictEqual(
+      [...tokenize('this <%# stuff %> here')],
+      [
+        {kind: 'TemplateText', text: 'this '},
+        {kind: 'StartComment'},
+        {kind: 'CommentText', text: ' stuff '},
+        {kind: 'EndDelimiter'},
+        {kind: 'TemplateText', text: ' here'},
+      ],
+    );
   });
 
   test('eats a newline after a "-%>" delimiter', () => {
-    assert.deepStrictEqual([...tokenize('before\n<% something -%>\nafter')], [
-      {kind: 'TemplateText', text: 'before\n'},
-      {kind: 'StartStatement'},
-      {kind: 'HostText', text: ' something '},
-      {kind: 'EndDelimiter'},
-      {kind: 'TemplateText', text: 'after'},
-    ]);
+    assert.deepStrictEqual(
+      [...tokenize('before\n<% something -%>\nafter')],
+      [
+        {kind: 'TemplateText', text: 'before\n'},
+        {kind: 'StartStatement'},
+        {kind: 'HostText', text: ' something '},
+        {kind: 'EndDelimiter'},
+        {kind: 'TemplateText', text: 'after'},
+      ],
+    );
 
-    assert.deepStrictEqual([...tokenize('before\n<%= something -%>\nafter')], [
-      {kind: 'TemplateText', text: 'before\n'},
-      {kind: 'StartExpression'},
-      {kind: 'HostText', text: ' something '},
-      {kind: 'EndDelimiter'},
-      {kind: 'TemplateText', text: 'after'},
-    ]);
+    assert.deepStrictEqual(
+      [...tokenize('before\n<%= something -%>\nafter')],
+      [
+        {kind: 'TemplateText', text: 'before\n'},
+        {kind: 'StartExpression'},
+        {kind: 'HostText', text: ' something '},
+        {kind: 'EndDelimiter'},
+        {kind: 'TemplateText', text: 'after'},
+      ],
+    );
 
-    assert.deepStrictEqual([...tokenize('before\n<%# something -%>\nafter')], [
-      {kind: 'TemplateText', text: 'before\n'},
-      {kind: 'StartComment'},
-      {kind: 'CommentText', text: ' something '},
-      {kind: 'EndDelimiter'},
-      {kind: 'TemplateText', text: 'after'},
-    ]);
+    assert.deepStrictEqual(
+      [...tokenize('before\n<%# something -%>\nafter')],
+      [
+        {kind: 'TemplateText', text: 'before\n'},
+        {kind: 'StartComment'},
+        {kind: 'CommentText', text: ' something '},
+        {kind: 'EndDelimiter'},
+        {kind: 'TemplateText', text: 'after'},
+      ],
+    );
   });
 
   test('eats whitespace between previous newline and "<%-" delimiter', () => {
-    assert.deepStrictEqual([...tokenize('before\n  <%- something %>\nafter')], [
-      {kind: 'TemplateText', text: 'before\n'},
-      {kind: 'StartStatement'},
-      {kind: 'HostText', text: ' something '},
-      {kind: 'EndDelimiter'},
-      {kind: 'TemplateText', text: '\nafter'},
-    ]);
+    assert.deepStrictEqual(
+      [...tokenize('before\n  <%- something %>\nafter')],
+      [
+        {kind: 'TemplateText', text: 'before\n'},
+        {kind: 'StartStatement'},
+        {kind: 'HostText', text: ' something '},
+        {kind: 'EndDelimiter'},
+        {kind: 'TemplateText', text: '\nafter'},
+      ],
+    );
 
     // But note that, more realistically, "<%-" and "-%>" are generally used
     // together.

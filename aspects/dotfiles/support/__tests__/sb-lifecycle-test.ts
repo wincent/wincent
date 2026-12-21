@@ -16,10 +16,11 @@ const template = readFileSync(
   new URL('../../templates/.zsh/bin/sb.erb', import.meta.url),
   'utf8',
 );
-const functions = [['bootstrap_vm() {', '# Allow public-key access'], [
-  'cmd_create() {',
-  'cmd_ssh() {',
-], ['cmd_reset() {', 'cmd_stop() {']].map(([start, end]) =>
+const functions = [
+  ['bootstrap_vm() {', '# Allow public-key access'],
+  ['cmd_create() {', 'cmd_ssh() {'],
+  ['cmd_reset() {', 'cmd_stop() {'],
+].map(([start, end]) =>
   template.slice(template.indexOf(start), template.indexOf(end))
 ).join('\n');
 
@@ -64,10 +65,10 @@ sb_provision() {
   [[ "$1" == 127.0.0.1 ]]
   record hook
   ${
-        failHook
-          ? 'return 27'
-          : 'printf \'{"enabledModels":["fixture/*"]}\\n\' > "$SETTINGS"'
-      }
+    failHook
+      ? 'return 27'
+      : 'printf \'{"enabledModels":["fixture/*"]}\\n\' > "$SETTINGS"'
+  }
 }
 cmd_${command}
 `,
