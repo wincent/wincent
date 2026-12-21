@@ -6,8 +6,10 @@ import buildAspectAliasMap from './buildAspectAliasMap.ts';
 import {COLORS, LOG_LEVEL, log, nextLogLevel} from './console.ts';
 import dedent from './dedent.ts';
 import root from './dsl/root.ts';
-import {promises as fs} from './fs.ts';
+import {promises as fs, statSync} from './fs.ts';
+import toPath from './path.ts';
 import readAspect from './readAspect.ts';
+import readUserConfig from './readUserConfig.ts';
 import stringify from './stringify.ts';
 import {assertAspect} from './types/Project.ts';
 
@@ -19,6 +21,7 @@ export type Options = {
   excluded: Set<Aspect>;
   focused: Set<Aspect>;
   logLevel: LogLevel;
+  overlays: Array<string>;
   parallel: boolean;
   startAt: {
     found: boolean;
@@ -38,6 +41,7 @@ export default async function getOptions(
     excluded: new Set(),
     focused: new Set(),
     logLevel: LOG_LEVEL.INFO,
+    overlays: [],
     parallel: false,
     startAt: {
       found: false,
@@ -45,6 +49,8 @@ export default async function getOptions(
     },
     step: false,
   };
+
+  let cliOverlays: Array<string> | null = null;
 
   const directory = path.join(root, 'aspects');
 
@@ -95,6 +101,30 @@ export default async function getOptions(
     } else if (arg === '--help' || arg === '-h') {
       await printUsage(aspects);
       throw new ErrorWithMetadata('aborting');
+    } else if (arg === '--no-overlays') {
+      cliOverlays = [];
+    } else if (arg === '--overlay') {
+      const value = explodedArgs.shift()?.trim();
+      if (!value || value.startsWith('-')) {
+        throw new ErrorWithMetadata(
+          `missing <path> for ${arg} switch`,
+        );
+      }
+      cliOverlays = [...(cliOverlays ?? []), resolveOverlayPath(value)];
+    } else if (arg.startsWith('--overlay=')) {
+      const value = arg.slice('--overlay='.length).trim();
+      if (!value) {
+        throw new ErrorWithMetadata('missing <path> for --overlay= switch');
+      }
+      cliOverlays = [...(cliOverlays ?? []), resolveOverlayPath(value)];
+    } else if (arg === '--overlays') {
+      const value = explodedArgs.shift();
+      if (value === undefined || value.startsWith('-')) {
+        throw new ErrorWithMetadata(`missing <paths> for ${arg} switch`);
+      }
+      cliOverlays = parseOverlayList(value);
+    } else if (arg.startsWith('--overlays=')) {
+      cliOverlays = parseOverlayList(arg.slice('--overlays='.length));
     } else if (arg === '--parallel') {
       options.parallel = true;
     } else if (arg === '-s' || arg === '--start' || arg === '--start-at-task') {
@@ -167,7 +197,45 @@ export default async function getOptions(
     }
   }
 
+  if (cliOverlays !== null) {
+    options.overlays = cliOverlays;
+  } else {
+    const userConfig = await readUserConfig();
+    options.overlays = userConfig.overlays;
+  }
+
+  for (const overlay of options.overlays) {
+    try {
+      const stats = statSync(overlay);
+      if (!stats.isDirectory()) {
+        throw new ErrorWithMetadata(
+          `overlay path ${stringify(overlay)} is not a directory`,
+        );
+      }
+    } catch (error) {
+      if (error instanceof ErrorWithMetadata) {
+        throw error;
+      }
+      throw new ErrorWithMetadata(
+        `overlay path ${stringify(overlay)} does not exist`,
+        {cause: error},
+      );
+    }
+  }
+
   return options;
+}
+
+function resolveOverlayPath(raw: string): string {
+  return toPath(raw).expand.resolve.toString();
+}
+
+function parseOverlayList(raw: string): Array<string> {
+  return raw
+    .split(',')
+    .map((entry) => entry.trim())
+    .filter(Boolean)
+    .map(resolveOverlayPath);
 }
 
 /**
@@ -199,6 +267,9 @@ async function printUsage(
            --dry-run
         -f/--force    (not yet implemented)
         -h/--help
+           --no-overlays
+           --overlay <path>
+           --overlays <path[,path...]>
            --parallel (experimental)
         -q/--quiet
         -t/--test

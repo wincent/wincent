@@ -8,6 +8,7 @@ import ErrorWithMetadata from './ErrorWithMetadata.ts';
 import HandlerRegistry from './HandlerRegistry.ts';
 import TaskRegistry from './TaskRegistry.ts';
 import VariableRegistry from './VariableRegistry.ts';
+import root from './dsl/root.ts';
 import getAspectFromCallers from './getAspectFromCallers.ts';
 import getCallers from './getCallers.ts';
 import merge from './merge.ts';
@@ -50,6 +51,7 @@ class Context {
   #execution: AsyncLocalStorage<ExecutionScope>;
   #handlers: HandlerRegistry;
   #options?: Options;
+  #roots: Array<string>;
   #sudoPassphrase?: Promise<string>;
   #tasks: TaskRegistry;
   #variables: VariableRegistry;
@@ -67,6 +69,7 @@ class Context {
 
     this.#execution = new AsyncLocalStorage();
     this.#handlers = new HandlerRegistry();
+    this.#roots = [root];
     this.#tasks = new TaskRegistry();
     this.#variables = new VariableRegistry();
   }
@@ -239,6 +242,14 @@ class Context {
 
   set options(options: Options) {
     this.#options = options;
+  }
+
+  get roots(): ReadonlyArray<string> {
+    return this.#roots;
+  }
+
+  set roots(roots: Array<string>) {
+    this.#roots = roots;
   }
 
   get sudoPassphrase(): Promise<string> {

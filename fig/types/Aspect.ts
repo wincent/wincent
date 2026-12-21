@@ -12,17 +12,22 @@ export interface Aspect {
   };
 }
 
+export interface AspectOverlay {
+  aliases?: Array<string>;
+  description?: string;
+  variables?: {
+    [key: string]: JSONValue;
+  };
+}
+
 const ALLOWED_KEYS = new Set(['aliases', 'description', 'variables']);
 
-export function assertAspect(json: unknown): asserts json is Aspect {
+export function assertAspectOverlay(
+  json: unknown,
+): asserts json is AspectOverlay {
   assert.ok(
     typeof json === 'object' && json !== null && !Array.isArray(json),
     'Aspect config must be an object',
-  );
-
-  assert.ok(
-    Object.hasOwn(json, 'description'),
-    'Aspect config is missing required key "description"',
   );
 
   const excessKeys = Object.keys(json).filter((key) => !ALLOWED_KEYS.has(key));
@@ -33,10 +38,12 @@ export function assertAspect(json: unknown): asserts json is Aspect {
 
   const record = json as Record<string, unknown>;
 
-  assert.ok(
-    typeof record.description === 'string',
-    'Aspect config "description" must be a string',
-  );
+  if (Object.hasOwn(record, 'description')) {
+    assert.ok(
+      typeof record.description === 'string',
+      'Aspect config "description" must be a string',
+    );
+  }
 
   if (Object.hasOwn(record, 'aliases')) {
     assert.ok(
@@ -60,4 +67,12 @@ export function assertAspect(json: unknown): asserts json is Aspect {
     );
     Object.values(record.variables).forEach(assertJSONValue);
   }
+}
+
+export function assertAspect(json: unknown): asserts json is Aspect {
+  assertAspectOverlay(json);
+  assert.ok(
+    Object.hasOwn(json, 'description'),
+    'Aspect config is missing required key "description"',
+  );
 }

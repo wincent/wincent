@@ -1,42 +1,136 @@
-import {join, relative, resolve} from 'node:path';
+import {join, resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
 
 import {log} from './console.ts';
-import root from './dsl/root.ts';
-import {promises as fs} from './fs.ts';
-import {type Aspect, assertAspect} from './types/Aspect.ts';
+import {existsSync, promises as fs} from './fs.ts';
+import merge from './merge.ts';
+import {
+  type Aspect,
+  type AspectOverlay,
+  assertAspect,
+  assertAspectOverlay,
+} from './types/Aspect.ts';
+
+import type {JSONValue} from './types/JSONValue.ts';
+import type {Variables} from './types/Variables.ts';
+
+const ADDITIVE_VARIABLE_KEYS = ['files', 'templates'] as const;
+
+async function readRawAspect(directory: string): Promise<unknown> {
+  const tsPath = resolve(join(directory, 'aspect.ts'));
+  if (existsSync(tsPath)) {
+    return (await import(pathToFileURL(tsPath).href)).default;
+  }
+
+  const json = await fs.readFile(join(directory, 'aspect.json'), 'utf8');
+  return JSON.parse(json);
+}
+
+function wrapAssertionError(error: unknown, directory: string): Error {
+  if (error instanceof Error) {
+    return new Error(`${error.message} in ${directory}`);
+  } else {
+    return new Error(
+      `unknown error ${Object.prototype.toString.call(error)} in ${directory}`,
+    );
+  }
+}
 
 export default async function readAspect(directory: string): Promise<Aspect> {
   await log.debug(`Reading aspect configuration: ${directory}`);
 
-  let aspect;
-
-  try {
-    // First try for "aspect.ts".
-    const mod = resolve(root, relative(root, join(directory, 'aspect.ts')));
-
-    aspect = (await import(mod)).default;
-  } catch {
-    // Fallback to "aspect.json" in source (aspects/) directory.
-    const json = await fs.readFile(join(directory, 'aspect.json'), 'utf8');
-
-    aspect = JSON.parse(json);
-  }
+  const aspect = await readRawAspect(directory);
 
   try {
     assertAspect(aspect);
   } catch (error) {
-    if (error instanceof Error) {
-      throw new Error(`${error.message} in ${directory}`);
-    } else {
-      throw new Error(
-        `unknown error ${
-          Object.prototype.toString.call(
-            error,
-          )
-        } in ${directory}`,
-      );
-    }
+    throw wrapAssertionError(error, directory);
   }
 
   return aspect;
+}
+
+export async function readAspectOverlay(
+  directory: string,
+): Promise<AspectOverlay | null> {
+  const tsPath = join(directory, 'aspect.ts');
+  const jsonPath = join(directory, 'aspect.json');
+
+  if (!existsSync(tsPath) && !existsSync(jsonPath)) {
+    return null;
+  }
+
+  await log.debug(`Reading aspect overlay configuration: ${directory}`);
+
+  const overlay = await readRawAspect(directory);
+
+  try {
+    assertAspectOverlay(overlay);
+  } catch (error) {
+    throw wrapAssertionError(error, directory);
+  }
+
+  return overlay;
+}
+
+function isStringArray(value: JSONValue | undefined): value is Array<string> {
+  return (
+    Array.isArray(value) && value.every((item) => typeof item === 'string')
+  );
+}
+
+export function mergeAspectVariables(
+  base: Variables,
+  overlay: Variables,
+): Variables {
+  const merged = merge(base, overlay);
+
+  for (const key of ADDITIVE_VARIABLE_KEYS) {
+    const baseValue = base[key];
+    const overlayValue = overlay[key];
+    if (isStringArray(baseValue) && isStringArray(overlayValue)) {
+      merged[key] = [...new Set([...baseValue, ...overlayValue])];
+    }
+  }
+
+  return merged;
+}
+
+export async function readMergedAspect(
+  roots: ReadonlyArray<string>,
+  aspectName: string,
+): Promise<Aspect> {
+  const [baseRoot, ...overlayRoots] = roots;
+  const base = await readAspect(join(baseRoot, 'aspects', aspectName));
+
+  let description = base.description;
+  let aliases = base.aliases ? [...base.aliases] : undefined;
+  let variables: Variables = base.variables ? {...base.variables} : {};
+
+  for (const overlayRoot of overlayRoots) {
+    const overlay = await readAspectOverlay(
+      join(overlayRoot, 'aspects', aspectName),
+    );
+    if (!overlay) {
+      continue;
+    }
+
+    if (overlay.description !== undefined) {
+      description = overlay.description;
+    }
+
+    if (overlay.aliases !== undefined) {
+      aliases = [...new Set([...(aliases ?? []), ...overlay.aliases])];
+    }
+
+    if (overlay.variables !== undefined) {
+      variables = mergeAspectVariables(variables, overlay.variables);
+    }
+  }
+
+  return {
+    ...(aliases ? {aliases} : {}),
+    description,
+    ...(Object.keys(variables).length ? {variables} : {}),
+  };
 }

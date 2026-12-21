@@ -14,7 +14,7 @@ import merge from './merge.ts';
 import msToHumanReadable from './msToHumanReadable.ts';
 import path from './path.ts';
 import prompt from './prompt.ts';
-import readAspect from './readAspect.ts';
+import {readMergedAspect} from './readAspect.ts';
 import readConfig from './readConfig.ts';
 import regExpFromString from './regExpFromString.ts';
 import runBatch from './runBatch.ts';
@@ -56,6 +56,7 @@ async function main() {
   // Skip first two args (node executable and main.ts script).
   const options = await getOptions(process.argv.slice(2));
   Context.options = options;
+  Context.roots = [root, ...options.overlays];
 
   setLogLevel(options.logLevel);
 
@@ -69,6 +70,14 @@ async function main() {
   } else {
     await log.notice(`Changing to root: ${path(root).simplify}`);
     process.chdir(root);
+  }
+
+  if (options.overlays.length) {
+    await log.info(
+      `Overlays: ${
+        options.overlays.map((overlay) => path(overlay).simplify).join(', ')
+      }`,
+    );
   }
 
   const project = await readConfig(root);
@@ -266,8 +275,9 @@ async function main() {
 
     for (const group of batches) {
       await runBatch(group, async (aspect, batch) => {
-        const {variables: aspectVariables = {}} = await readAspect(
-          join(root, 'aspects', aspect),
+        const {variables: aspectVariables = {}} = await readMergedAspect(
+          Context.roots,
+          aspect,
         );
 
         batch.checkpoint();

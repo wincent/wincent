@@ -192,7 +192,7 @@ task('create symlinks', async () => {
     await file({
       force: true,
       path: path.home.join(src),
-      src: path.aspect.join('files', src),
+      src: resource.file(src),
       state: 'link',
     });
   }
@@ -292,7 +292,7 @@ task('fill templates', async () => {
     await template({
       mode: executable ? '0755' : '0644',
       path: path.home.join(src.strip('.erb')),
-      src: path.aspect.join('templates', src),
+      src: resource.template(src),
     });
   }
 });

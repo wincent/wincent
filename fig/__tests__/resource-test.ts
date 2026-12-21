@@ -1,10 +1,13 @@
 import * as assert from 'node:assert';
+import {mkdir, mkdtemp, rm, writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {chdir, cwd} from 'node:process';
 import {describe, test} from 'node:test';
 
 import Context from '../Context.ts';
 import {file, files, template} from '../dsl/resource.ts';
+import root from '../dsl/root.ts';
 
 import type {Path} from '../path.ts';
 
@@ -130,4 +133,58 @@ describe('template()', () => {
       );
     }),
   );
+});
+
+describe('overlay resolution', () => {
+  test('file() and files() resolve overlays top-down and shadow base files', async (t) => {
+    const overlay1 = await mkdtemp(join(tmpdir(), 'fig-resource-overlay1-'));
+    const overlay2 = await mkdtemp(join(tmpdir(), 'fig-resource-overlay2-'));
+    t.after(() =>
+      Promise.all([
+        rm(overlay1, {recursive: true, force: true}),
+        rm(overlay2, {recursive: true, force: true}),
+      ])
+    );
+
+    const files1 = join(overlay1, 'aspects/meta/files');
+    const files2 = join(overlay2, 'aspects/meta/files');
+    await mkdir(files1, {recursive: true});
+    await mkdir(files2, {recursive: true});
+    await writeFile(join(files1, 'example.txt'), 'overlay1 shadow');
+    await writeFile(join(files1, 'extra.txt'), 'overlay1 extra');
+    await writeFile(join(files2, 'example.txt'), 'overlay2 shadow');
+
+    const previousRoots = [...Context.roots];
+    const previousCwd = cwd();
+    try {
+      chdir(root);
+      Context.currentAspect = 'meta';
+      Context.roots = [root, overlay1, overlay2];
+
+      // Highest-precedence overlay wins when shadowing.
+      assert.strictEqual(
+        file('example.txt').toString(),
+        join(files2, 'example.txt'),
+      );
+      // Lower overlay provides files absent from higher overlay.
+      assert.strictEqual(
+        file('extra.txt').toString(),
+        join(files1, 'extra.txt'),
+      );
+      // Falls back to base relative path when no overlay provides it.
+      assert.strictEqual(
+        file('missing.txt').toString(),
+        'aspects/meta/files/missing.txt',
+      );
+      // files() unions across roots with higher overlays shadowing lower ones.
+      assert.deepStrictEqual(
+        files('*.txt').map((f) => f.toString()),
+        [join(files2, 'example.txt'), join(files1, 'extra.txt')],
+      );
+    } finally {
+      Context.currentAspect = undefined;
+      Context.roots = previousRoots;
+      chdir(previousCwd);
+    }
+  });
 });

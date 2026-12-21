@@ -1,7 +1,7 @@
-import {join} from 'node:path';
+import {join, relative} from 'node:path';
 
 import Context from '../Context.ts';
-import {readdirSync, statSync} from '../fs.ts';
+import {existsSync, readdirSync, statSync} from '../fs.ts';
 import globToRegExp from '../globToRegExp.ts';
 import path from '../path.ts';
 
@@ -16,6 +16,9 @@ import type {Path} from '../path.ts';
  * currently active aspect; eg:
  *
  *      aspects/${aspect}/files/${name[0]}/${name[1]}...
+ *
+ * Searches active overlays from highest precedence to lowest, falling back to
+ * the base root relative path when no overlay provides the resource.
  */
 export function file(...components: Array<string>): Path {
   return resource('files', ...components);
@@ -38,14 +41,39 @@ export function templates(glob: string): Array<Path> {
 }
 
 function resource(subdirectory: string, ...components: Array<string>): Path {
-  return path('aspects', Context.currentAspect, subdirectory, ...components);
+  const aspect = Context.currentAspect;
+  const roots = Context.roots;
+
+  for (let i = roots.length - 1; i >= 1; i--) {
+    const candidate = path(
+      roots[i],
+      'aspects',
+      aspect,
+      subdirectory,
+      ...components,
+    );
+    if (existsSync(candidate)) {
+      return candidate;
+    }
+  }
+
+  return path('aspects', aspect, subdirectory, ...components);
 }
 
 /**
  * Very simple glob-based file search (only supports simple patterns like
  * "*.foo" and "thing/*.bar").
+ *
+ * Unions matches across all active roots; higher-precedence overlays shadow
+ * lower-precedence roots for the same relative path.
  */
 function resources(subdirectory: string, glob: string): Array<Path> {
+  const aspect = Context.currentAspect;
+  const roots = Context.roots;
+  const patternComponents = path(glob).components.map((component) =>
+    globToRegExp(component)
+  );
+
   function traverse(current: string, components: Array<RegExp>): Array<Path> {
     return readdirSync(current, {withFileTypes: true})
       .filter(
@@ -76,8 +104,22 @@ function resources(subdirectory: string, glob: string): Array<Path> {
       });
   }
 
-  return traverse(
-    join('aspects', Context.currentAspect, subdirectory),
-    path(glob).components.map((component) => globToRegExp(component)),
-  );
+  const results = new Map<string, Path>();
+
+  for (let i = 0; i < roots.length; i++) {
+    const baseDir = i === 0
+      ? join('aspects', aspect, subdirectory)
+      : join(roots[i], 'aspects', aspect, subdirectory);
+
+    if (!existsSync(baseDir)) {
+      continue;
+    }
+
+    for (const matched of traverse(baseDir, patternComponents)) {
+      const rel = relative(baseDir, matched.toString());
+      results.set(rel, matched);
+    }
+  }
+
+  return [...results.values()];
 }

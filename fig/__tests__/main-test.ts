@@ -343,3 +343,132 @@ task('check', when('always'), async () => {
     .filter((line) => line.startsWith('EVENT '));
   assert.deepStrictEqual(events, ['EVENT hello sample'], stderr);
 });
+
+test('applies overlays from --overlays, ~/.config/fig/config.json, and respects --no-overlays', async (t) => {
+  const base = await mkdtemp(join(tmpdir(), 'fig-overlay-base-'));
+  const overlay = await mkdtemp(join(tmpdir(), 'fig-overlay-extra-'));
+  t.after(() =>
+    Promise.all([
+      rm(base, {recursive: true, force: true}),
+      rm(overlay, {recursive: true, force: true}),
+    ])
+  );
+
+  await cp(join(root, 'fig'), join(base, 'fig'), {
+    recursive: true,
+    filter: (source) => basename(source) !== '__tests__',
+  });
+  const home = join(base, 'home');
+  await mkdir(home);
+  await writeFile(join(base, 'package.json'), '{"type":"module"}');
+  const platform = {aspects: ['dotfiles']};
+  await writeFile(
+    join(base, 'fig.config.ts'),
+    `export default ${
+      JSON.stringify({platforms: {darwin: platform, linux: platform}})
+    };`,
+  );
+
+  // Base aspect defines .zshrc and .npmrc.
+  await mkdir(join(base, 'aspects/dotfiles/files'), {recursive: true});
+  await writeFile(
+    join(base, 'aspects/dotfiles/aspect.json'),
+    JSON.stringify({
+      description: 'Base dotfiles',
+      variables: {files: ['.zshrc', '.npmrc']},
+    }),
+  );
+  await writeFile(join(base, 'aspects/dotfiles/files/.zshrc'), 'base zshrc');
+  await writeFile(join(base, 'aspects/dotfiles/files/.npmrc'), 'base npmrc');
+  await writeFile(
+    join(base, 'aspects/dotfiles/index.ts'),
+    `
+import {fs, resource, task, variable} from '@wincent/fig';
+
+task('report files', async () => {
+  for (const name of variable.paths('files')) {
+    const resolved = resource.file(name);
+    const contents = await fs.promises.readFile(resolved, 'utf8');
+    console.log('EVENT ' + name + '=' + contents);
+  }
+});
+`,
+  );
+
+  // Overlay adds .zshrc.local and shadows .npmrc.
+  await mkdir(join(overlay, 'aspects/dotfiles/files'), {recursive: true});
+  await writeFile(
+    join(overlay, 'aspects/dotfiles/aspect.json'),
+    JSON.stringify({
+      variables: {files: ['.zshrc.local', '.npmrc']},
+    }),
+  );
+  await writeFile(
+    join(overlay, 'aspects/dotfiles/files/.zshrc.local'),
+    'corp zshrc',
+  );
+  await writeFile(
+    join(overlay, 'aspects/dotfiles/files/.npmrc'),
+    'corp npmrc',
+  );
+
+  const runFig = async (...args: Array<string>) => {
+    const {stdout, stderr} = await exec(
+      process.execPath,
+      [join(base, 'fig/main.mts'), ...args],
+      {
+        cwd: base,
+        env: {...process.env, HOME: home, XDG_CONFIG_HOME: ''},
+      },
+    );
+    return {
+      events: stdout.split('\n').filter((line) => line.startsWith('EVENT ')),
+      stderr,
+    };
+  };
+
+  // 1. No overlays configured -> base only.
+  const baseOnly = await runFig();
+  assert.deepStrictEqual(
+    baseOnly.events,
+    ['EVENT .zshrc=base zshrc', 'EVENT .npmrc=base npmrc'],
+    baseOnly.stderr,
+  );
+
+  // 2. Explicit --overlays=... -> adds .zshrc.local and shadows .npmrc.
+  const cliOverlay = await runFig(`--overlays=${overlay}`);
+  assert.deepStrictEqual(
+    cliOverlay.events,
+    [
+      'EVENT .zshrc=base zshrc',
+      'EVENT .npmrc=corp npmrc',
+      'EVENT .zshrc.local=corp zshrc',
+    ],
+    cliOverlay.stderr,
+  );
+
+  // 3. Persistent ~/.config/fig/config.json -> applies automatically.
+  await mkdir(join(home, '.config/fig'), {recursive: true});
+  await writeFile(
+    join(home, '.config/fig/config.json'),
+    JSON.stringify({overlays: [overlay]}),
+  );
+  const configOverlay = await runFig();
+  assert.deepStrictEqual(
+    configOverlay.events,
+    [
+      'EVENT .zshrc=base zshrc',
+      'EVENT .npmrc=corp npmrc',
+      'EVENT .zshrc.local=corp zshrc',
+    ],
+    configOverlay.stderr,
+  );
+
+  // 4. --no-overlays overrides ~/.config/fig/config.json.
+  const disabled = await runFig('--no-overlays');
+  assert.deepStrictEqual(
+    disabled.events,
+    ['EVENT .zshrc=base zshrc', 'EVENT .npmrc=base npmrc'],
+    disabled.stderr,
+  );
+});
