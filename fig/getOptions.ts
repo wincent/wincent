@@ -7,9 +7,9 @@ import buildAspectAliasMap from './buildAspectAliasMap.ts';
 import {COLORS, LOG_LEVEL, log, nextLogLevel} from './console.ts';
 import dedent from './dedent.ts';
 import root from './dsl/root.ts';
-import {promises as fs, statSync} from './fs.ts';
+import {existsSync, promises as fs, statSync} from './fs.ts';
 import toPath from './path.ts';
-import readAspect from './readAspect.ts';
+import {readMergedAspect} from './readAspect.ts';
 import readUserConfig from './readUserConfig.ts';
 import stringify from './stringify.ts';
 import {assertAspect} from './types/Project.ts';
@@ -52,31 +52,8 @@ export default async function getOptions(
   };
 
   let cliOverlays: Array<string> | null = null;
-
-  const directory = path.join(root, 'aspects');
-
-  const entries = await fs.readdir(directory, {withFileTypes: true});
-
-  const aspects: Array<{
-    name: string;
-    description: string;
-    aliases: ReadonlyArray<string>;
-  }> = [];
-
-  for (const entry of entries) {
-    if (entry.isDirectory()) {
-      const name = entry.name;
-
-      const {description, aliases = []} = await readAspect(
-        path.join(directory, name),
-      );
-
-      aspects.push({name, description, aliases});
-    }
-  }
-
-  const aspectNames = new Set(aspects.map(({name}) => name));
-  const aliasMap = buildAspectAliasMap(aspects);
+  let showHelp = false;
+  const aspectArgs: Array<string> = [];
 
   // Explode "-qt" (etc) to "-q", "-t".
   const explodedArgs = args.flatMap((arg) => {
@@ -100,16 +77,13 @@ export default async function getOptions(
     } else if (arg === '--quiet' || arg === '-q') {
       options.logLevel = LOG_LEVEL.NOTICE;
     } else if (arg === '--help' || arg === '-h') {
-      await printUsage(aspects);
-      throw new ErrorWithMetadata('aborting');
+      showHelp = true;
     } else if (arg === '--no-overlays') {
       cliOverlays = [];
     } else if (arg === '--overlay') {
       const value = explodedArgs.shift()?.trim();
       if (!value || value.startsWith('-')) {
-        throw new ErrorWithMetadata(
-          `missing <path> for ${arg} switch`,
-        );
+        throw new ErrorWithMetadata(`missing <path> for ${arg} switch`);
       }
       cliOverlays = [...(cliOverlays ?? []), resolveOverlayPath(value)];
     } else if (arg.startsWith('--overlay=')) {
@@ -168,33 +142,8 @@ export default async function getOptions(
           )
         } - pass "--help" to see allowed options`,
       );
-    } else if (arg.startsWith('^') || arg.startsWith('!')) {
-      const sliced = arg.slice(1);
-      const resolved = aliasMap.get(sliced) ?? sliced;
-      if (!aspectNames.has(resolved)) {
-        throw new ErrorWithMetadata(
-          `unrecognized aspect ${
-            stringify(
-              sliced,
-            )
-          } - pass "--help" to see full list`,
-        );
-      }
-      assertAspect(resolved);
-      options.excluded.add(resolved);
     } else {
-      const resolved = aliasMap.get(arg) ?? arg;
-      if (!aspectNames.has(resolved)) {
-        throw new ErrorWithMetadata(
-          `unrecognized aspect ${
-            stringify(
-              arg,
-            )
-          } - pass "--help" to see full list`,
-        );
-      }
-      assertAspect(resolved);
-      options.focused.add(resolved);
+      aspectArgs.push(arg);
     }
   }
 
@@ -224,6 +173,72 @@ export default async function getOptions(
       );
     }
   });
+
+  const roots = [root, ...options.overlays];
+  const discoveredNames = new Set<string>();
+
+  for (const currentRoot of roots) {
+    const directory = path.join(currentRoot, 'aspects');
+    if (!existsSync(directory)) {
+      continue;
+    }
+    const entries = await fs.readdir(directory, {withFileTypes: true});
+    for (const entry of entries) {
+      if (entry.isDirectory()) {
+        discoveredNames.add(entry.name);
+      }
+    }
+  }
+
+  const aspects: Array<{
+    name: string;
+    description: string;
+    aliases: ReadonlyArray<string>;
+  }> = [];
+
+  for (const name of [...discoveredNames].sort()) {
+    const {description, aliases = []} = await readMergedAspect(roots, name);
+    aspects.push({name, description, aliases});
+  }
+
+  if (showHelp) {
+    await printUsage(aspects);
+    throw new ErrorWithMetadata('aborting');
+  }
+
+  const aspectNames = new Set(aspects.map(({name}) => name));
+  const aliasMap = buildAspectAliasMap(aspects);
+
+  for (const arg of aspectArgs) {
+    if (arg.startsWith('^') || arg.startsWith('!')) {
+      const sliced = arg.slice(1);
+      const resolved = aliasMap.get(sliced) ?? sliced;
+      if (!aspectNames.has(resolved)) {
+        throw new ErrorWithMetadata(
+          `unrecognized aspect ${
+            stringify(
+              sliced,
+            )
+          } - pass "--help" to see full list`,
+        );
+      }
+      assertAspect(resolved);
+      options.excluded.add(resolved);
+    } else {
+      const resolved = aliasMap.get(arg) ?? arg;
+      if (!aspectNames.has(resolved)) {
+        throw new ErrorWithMetadata(
+          `unrecognized aspect ${
+            stringify(
+              arg,
+            )
+          } - pass "--help" to see full list`,
+        );
+      }
+      assertAspect(resolved);
+      options.focused.add(resolved);
+    }
+  }
 
   return options;
 }

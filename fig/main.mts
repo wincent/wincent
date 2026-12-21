@@ -15,7 +15,7 @@ import msToHumanReadable from './msToHumanReadable.ts';
 import path from './path.ts';
 import prompt from './prompt.ts';
 import {readMergedAspect} from './readAspect.ts';
-import readConfig from './readConfig.ts';
+import {readMergedConfig} from './readConfig.ts';
 import regExpFromString from './regExpFromString.ts';
 import runBatch from './runBatch.ts';
 import stringify from './stringify.ts';
@@ -80,7 +80,7 @@ async function main() {
     );
   }
 
-  const project = await readConfig(root);
+  const project = await readMergedConfig(Context.roots);
 
   const hostname = Context.attributes.hostname;
 
@@ -361,15 +361,20 @@ async function main() {
 }
 
 async function loadAspect(aspect: Aspect): Promise<void> {
-  const [baseRoot, ...overlayRoots] = Context.roots;
-  const basePath = join(baseRoot, 'aspects', aspect, 'index.ts');
-  await import(pathToFileURL(basePath).href);
+  let loaded = false;
 
-  for (const overlayRoot of overlayRoots) {
-    const overlayPath = join(overlayRoot, 'aspects', aspect, 'index.ts');
-    if (existsSync(overlayPath)) {
-      await import(pathToFileURL(overlayPath).href);
+  for (const currentRoot of Context.roots) {
+    const aspectPath = join(currentRoot, 'aspects', aspect, 'index.ts');
+    if (existsSync(aspectPath)) {
+      await import(pathToFileURL(aspectPath).href);
+      loaded = true;
     }
+  }
+
+  if (!loaded) {
+    throw new ErrorWithMetadata(
+      `No index.ts found for aspect ${stringify(aspect)} in any active root`,
+    );
   }
 }
 

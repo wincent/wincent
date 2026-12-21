@@ -576,3 +576,83 @@ task('overlay task', async () => {
     stderr,
   );
 });
+
+test('merges overlay fig.config.ts and runs overlay-only aspects', async (t) => {
+  const base = await mkdtemp(join(tmpdir(), 'fig-cfg-e2e-base-'));
+  const overlay = await mkdtemp(join(tmpdir(), 'fig-cfg-e2e-overlay-'));
+  t.after(() =>
+    Promise.all([
+      rm(base, {recursive: true, force: true}),
+      rm(overlay, {recursive: true, force: true}),
+    ])
+  );
+
+  await cp(join(root, 'fig'), join(base, 'fig'), {
+    recursive: true,
+    filter: (source) => basename(source) !== '__tests__',
+  });
+  const home = join(base, 'home');
+  await mkdir(home);
+  await writeFile(join(base, 'package.json'), '{"type":"module"}');
+  const basePlatform = {aspects: ['dotfiles']};
+  await writeFile(
+    join(base, 'fig.config.ts'),
+    `export default ${
+      JSON.stringify({
+        platforms: {darwin: basePlatform, linux: basePlatform},
+        variables: {source: 'base'},
+      })
+    };`,
+  );
+  await mkdir(join(base, 'aspects/dotfiles'), {recursive: true});
+  await writeFile(
+    join(base, 'aspects/dotfiles/aspect.json'),
+    JSON.stringify({description: 'Base dotfiles'}),
+  );
+  await writeFile(
+    join(base, 'aspects/dotfiles/index.ts'),
+    `import {task} from '@wincent/fig'; task('base', async () => { console.log('EVENT base'); });`,
+  );
+
+  // Overlay declares its own overlay-only aspect ("fonts") in fig.config.ts.
+  const overlayPlatform = {aspects: ['fonts']};
+  await writeFile(
+    join(overlay, 'fig.config.ts'),
+    `export default ${
+      JSON.stringify({
+        platforms: {darwin: overlayPlatform, linux: overlayPlatform},
+        variables: {source: 'overlay'},
+      })
+    };`,
+  );
+  await mkdir(join(overlay, 'aspects/fonts/files'), {recursive: true});
+  await writeFile(
+    join(overlay, 'aspects/fonts/aspect.json'),
+    JSON.stringify({description: 'Private fonts'}),
+  );
+  await writeFile(join(overlay, 'aspects/fonts/files/Test.ttf'), 'font-bytes');
+  await writeFile(
+    join(overlay, 'aspects/fonts/index.ts'),
+    `
+import {resource, task, variable} from '@wincent/fig';
+task('install fonts', async () => {
+  const names = resource.files('*.ttf').map((f) => f.basename.toString());
+  console.log('EVENT fonts ' + variable.string('source') + ' ' + names.join(','));
+});
+`,
+  );
+
+  // Focusing the overlay-only aspect by name on the CLI works.
+  const {stdout, stderr} = await exec(
+    process.execPath,
+    [join(base, 'fig/main.mts'), `--overlays=${overlay}`, 'fonts'],
+    {
+      cwd: base,
+      env: {...process.env, HOME: home, XDG_CONFIG_HOME: ''},
+    },
+  );
+  const events = stdout
+    .split('\n')
+    .filter((line) => line.startsWith('EVENT '));
+  assert.deepStrictEqual(events, ['EVENT fonts overlay Test.ttf'], stderr);
+});

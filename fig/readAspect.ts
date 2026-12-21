@@ -100,32 +100,48 @@ export async function readMergedAspect(
   roots: ReadonlyArray<string>,
   aspectName: string,
 ): Promise<Aspect> {
-  const [baseRoot, ...overlayRoots] = roots;
-  const base = await readAspect(join(baseRoot, 'aspects', aspectName));
+  let base: Aspect | null = null;
+  let description = '';
+  let aliases: Array<string> | undefined;
+  let variables: Variables = {};
 
-  let description = base.description;
-  let aliases = base.aliases ? [...base.aliases] : undefined;
-  let variables: Variables = base.variables ? {...base.variables} : {};
-
-  for (const overlayRoot of overlayRoots) {
-    const overlay = await readAspectOverlay(
-      join(overlayRoot, 'aspects', aspectName),
-    );
-    if (!overlay) {
+  for (const currentRoot of roots) {
+    const directory = join(currentRoot, 'aspects', aspectName);
+    const hasManifest = existsSync(join(directory, 'aspect.ts')) ||
+      existsSync(join(directory, 'aspect.json'));
+    if (!hasManifest) {
       continue;
     }
 
-    if (overlay.description !== undefined) {
-      description = overlay.description;
-    }
+    if (!base) {
+      base = await readAspect(directory);
+      description = base.description;
+      aliases = base.aliases ? [...base.aliases] : undefined;
+      variables = base.variables ? {...base.variables} : {};
+    } else {
+      const overlay = await readAspectOverlay(directory);
+      if (!overlay) {
+        continue;
+      }
 
-    if (overlay.aliases !== undefined) {
-      aliases = [...new Set([...(aliases ?? []), ...overlay.aliases])];
-    }
+      if (overlay.description !== undefined) {
+        description = overlay.description;
+      }
 
-    if (overlay.variables !== undefined) {
-      variables = mergeAspectVariables(variables, overlay.variables);
+      if (overlay.aliases !== undefined) {
+        aliases = [...new Set([...(aliases ?? []), ...overlay.aliases])];
+      }
+
+      if (overlay.variables !== undefined) {
+        variables = mergeAspectVariables(variables, overlay.variables);
+      }
     }
+  }
+
+  if (!base) {
+    throw new Error(
+      `No aspect.json or aspect.ts found for aspect "${aspectName}" in any active root`,
+    );
   }
 
   return {

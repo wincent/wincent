@@ -40,6 +40,24 @@ export interface Project {
   };
 }
 
+export interface PlatformOverlayConfig {
+  aspects?: Array<Aspect | Array<Aspect>>;
+  variables?: {
+    [key: string]: JSONValue;
+  };
+}
+
+export interface ProjectOverlay {
+  platforms?: {
+    [P in Platform]?: PlatformOverlayConfig;
+  };
+  profiles?: {
+    [key: string]: ProfileConfig;
+  };
+  variables?: {
+    [key: string]: JSONValue;
+  };
+}
 const ALLOWED_PROJECT_KEYS = new Set(['platforms', 'profiles', 'variables']);
 const ALLOWED_PLATFORMS = new Set<string>([
   'darwin',
@@ -73,13 +91,19 @@ function assertVariablesObject(value: unknown, context: string): void {
   Object.values(value).forEach(assertJSONValue);
 }
 
-function assertPlatformConfig(value: unknown, name: string): void {
+function assertPlatformConfig(
+  value: unknown,
+  name: string,
+  {requireAspects}: {requireAspects: boolean},
+): void {
   assert.ok(isPlainObject(value), `Platform "${name}" must be an object`);
 
-  assert.ok(
-    Object.hasOwn(value, 'aspects'),
-    `Platform "${name}" is missing required key "aspects"`,
-  );
+  if (requireAspects) {
+    assert.ok(
+      Object.hasOwn(value, 'aspects'),
+      `Platform "${name}" is missing required key "aspects"`,
+    );
+  }
 
   const excessKeys = Object.keys(value).filter(
     (key) => !ALLOWED_PLATFORM_KEYS.has(key),
@@ -89,16 +113,18 @@ function assertPlatformConfig(value: unknown, name: string): void {
     `Platform "${name}" has unrecognized keys: ${excessKeys.join(', ')}`,
   );
 
-  assert.ok(
-    Array.isArray(value.aspects),
-    `Platform "${name}" "aspects" must be an array`,
-  );
+  if (Object.hasOwn(value, 'aspects')) {
+    assert.ok(
+      Array.isArray(value.aspects),
+      `Platform "${name}" "aspects" must be an array`,
+    );
 
-  for (const item of value.aspects) {
-    if (Array.isArray(item)) {
-      item.forEach(assertAspect);
-    } else {
-      assertAspect(item);
+    for (const item of value.aspects) {
+      if (Array.isArray(item)) {
+        item.forEach(assertAspect);
+      } else {
+        assertAspect(item);
+      }
     }
   }
 
@@ -133,6 +159,49 @@ function assertProfileConfig(value: unknown, name: string): void {
   }
 }
 
+export function assertProjectOverlay(
+  json: unknown,
+): asserts json is ProjectOverlay {
+  assert.ok(isPlainObject(json), 'Project config must be an object');
+
+  const excessKeys = Object.keys(json).filter(
+    (key) => !ALLOWED_PROJECT_KEYS.has(key),
+  );
+  assert.ok(
+    !excessKeys.length,
+    `Project config has unrecognized keys: ${excessKeys.join(', ')}`,
+  );
+
+  if (Object.hasOwn(json, 'platforms')) {
+    assert.ok(
+      isPlainObject(json.platforms),
+      'Project config "platforms" must be an object',
+    );
+
+    for (const [name, config] of Object.entries(json.platforms)) {
+      assert.ok(
+        ALLOWED_PLATFORMS.has(name),
+        `Project config has unrecognized platform "${name}"`,
+      );
+      assertPlatformConfig(config, name, {requireAspects: false});
+    }
+  }
+
+  if (Object.hasOwn(json, 'profiles')) {
+    assert.ok(
+      isPlainObject(json.profiles),
+      'Project config "profiles" must be an object',
+    );
+    for (const [name, config] of Object.entries(json.profiles)) {
+      assertProfileConfig(config, name);
+    }
+  }
+
+  if (Object.hasOwn(json, 'variables')) {
+    assertVariablesObject(json.variables, 'Project config');
+  }
+}
+
 export function assertProject(json: unknown): asserts json is Project {
   assert.ok(isPlainObject(json), 'Project config must be an object');
 
@@ -159,7 +228,7 @@ export function assertProject(json: unknown): asserts json is Project {
       ALLOWED_PLATFORMS.has(name),
       `Project config has unrecognized platform "${name}"`,
     );
-    assertPlatformConfig(config, name);
+    assertPlatformConfig(config, name, {requireAspects: true});
   }
 
   if (Object.hasOwn(json, 'profiles')) {

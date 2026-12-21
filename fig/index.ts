@@ -39,8 +39,10 @@ export type {
   Aspect,
   Platform,
   PlatformConfig,
+  PlatformOverlayConfig,
   ProfileConfig,
   Project,
+  ProjectOverlay,
 } from './types/Project.ts';
 export type {Variables} from './types/Variables.ts';
 
