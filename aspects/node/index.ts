@@ -1,8 +1,7 @@
 import * as process from 'node:process';
 
-import {command, file, helpers, path, skip, task} from 'fig';
-
-const {when} = helpers;
+import {command, file, path, skip, task} from 'fig';
+import {when} from '../../helpers.ts';
 
 const NODE_VERSION = '24.22.1';
 

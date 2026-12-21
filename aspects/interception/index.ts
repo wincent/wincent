@@ -1,6 +1,6 @@
-import {command, file, handler, helpers, resource, task, template} from 'fig';
+import {command, file, handler, resource, task, template} from 'fig';
 
-const {when} = helpers;
+import {when} from '../../helpers.ts';
 
 task('build mac2linux', when('arch'), async () => {
   const chdir = resource.support('mac2linux');

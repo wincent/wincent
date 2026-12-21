@@ -1,6 +1,6 @@
-import {backup, command, file, helpers, path, task, variable} from 'fig';
+import {backup, command, file, path, task, variable} from 'fig';
 
-const {when} = helpers;
+import {when} from '../../helpers.ts';
 
 task('make directories', when('wincent', 'arch'), async () => {
   await file({path: '~/.bitcoin', state: 'directory'});

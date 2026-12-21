@@ -3,7 +3,6 @@ import {
   command,
   file,
   handler,
-  helpers,
   line,
   path,
   resource,
@@ -11,7 +10,7 @@ import {
   template,
 } from 'fig';
 
-const {when} = helpers;
+import {when} from '../../helpers.ts';
 
 task('make ~/Sites/UserScripts/*', when('wincent'), async () => {
   const base = path('~/Sites/UserScripts');

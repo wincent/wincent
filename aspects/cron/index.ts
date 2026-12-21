@@ -1,15 +1,6 @@
-import {
-  command,
-  cron,
-  file,
-  helpers,
-  path,
-  resource,
-  task,
-  template,
-} from 'fig';
+import {command, cron, file, path, resource, task, template} from 'fig';
 
-const {when} = helpers;
+import {when} from '../../helpers.ts';
 
 task('create ~/Library/Cron', when('wincent', 'personal'), async () => {
   await file({

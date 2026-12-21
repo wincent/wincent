@@ -1,6 +1,6 @@
-import {command, helpers, task} from 'fig';
+import {command, task} from 'fig';
 
-const {is} = helpers;
+import {is} from '../../helpers.ts';
 
 task('install gems', async () => {
   const gems = [];

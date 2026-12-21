@@ -1,16 +1,6 @@
-import {
-  file,
-  helpers,
-  log,
-  path,
-  resource,
-  skip,
-  task,
-  template,
-  variable,
-} from 'fig';
+import {file, log, path, resource, skip, task, template, variable} from 'fig';
 
-const {isDecrypted, when} = helpers;
+import {isDecrypted, when} from '../../helpers.ts';
 
 task('create ~/.ssh/* directories', async () => {
   for (const directory of ['~/.ssh/config.d/post', '~/.ssh/config.d/pre']) {

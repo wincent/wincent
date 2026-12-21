@@ -1,6 +1,6 @@
-import {attributes, command, helpers, line, task} from 'fig';
+import {attributes, command, line, task} from 'fig';
 
-const {is, when} = helpers;
+import {is, when} from '../../helpers.ts';
 
 const homebrewPath = () => {
   if (is('arm64')) {

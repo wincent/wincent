@@ -1,6 +1,6 @@
-import {command, handler, helpers, line, task} from 'fig';
+import {command, handler, line, task} from 'fig';
 
-const {when} = helpers;
+import {when} from '../../helpers.ts';
 
 task('configure /etc/auto_master', when('wincent'), async () => {
   await line({

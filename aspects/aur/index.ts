@@ -1,16 +1,8 @@
-import {
-  command,
-  file,
-  handler,
-  helpers,
-  resource,
-  skip,
-  task,
-  variable,
-} from 'fig';
 import {join} from 'node:path';
 
-const {when} = helpers;
+import {command, file, handler, resource, skip, task, variable} from 'fig';
+
+import {when} from '../../helpers.ts';
 
 task('fetch yay', when('arch'), async () => {
   // TODO: make a `git` operation? (if I need to do this in more than one

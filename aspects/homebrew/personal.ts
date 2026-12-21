@@ -4,9 +4,8 @@
  * @generated
  */
 
-import {command, handler, helpers, task} from 'fig';
-
-const {when} = helpers;
+import {command, handler, task} from 'fig';
+import {when} from '../../helpers.ts';
 
 //
 // Formulae.

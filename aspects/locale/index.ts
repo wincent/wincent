@@ -1,6 +1,6 @@
-import {command, helpers, line, task, variable} from 'fig';
+import {command, line, task, variable} from 'fig';
 
-const {is, when} = helpers;
+import {is, when} from '../../helpers.ts';
 
 task('generate locales', when('debian'), async () => {
   for (const locale of variable.strings('locales')) {

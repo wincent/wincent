@@ -3,14 +3,13 @@ import {
   command,
   fetch,
   file,
-  helpers,
   path,
   resource,
   task,
   variable,
 } from 'fig';
 
-const {is, when} = helpers;
+import {is, when} from '../../helpers.ts';
 
 const NEOVIM_VERSION = '0.13.0';
 const TREE_SITTER_VERSION = '0.26.8';

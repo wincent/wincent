@@ -1,6 +1,6 @@
-import {command, file, handler, helpers, path, skip, task, variable} from 'fig';
+import {command, file, handler, path, skip, task, variable} from 'fig';
 
-const {when} = helpers;
+import {when} from '../../helpers.ts';
 
 task('set up hostname', when('arch'), async () => {
   // Note that "hostname" is the variable configured in the aspect.json, which

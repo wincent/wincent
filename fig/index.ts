@@ -6,6 +6,7 @@
 //
 
 export {default as attributes} from './dsl/attributes.ts';
+export {default as createConditions} from './dsl/conditions.ts';
 export {default as fail} from './dsl/fail.ts';
 export {default as handler} from './dsl/handler.ts';
 export {default as backup} from './dsl/operations/backup.ts';
@@ -28,6 +29,7 @@ export {default as variables} from './dsl/variables.ts';
 // Other useful functions for use in aspects.
 //
 
+export type {Condition, ConditionList, Conditions} from './dsl/conditions.ts';
 export type {Path} from './path.ts';
 export type {Aspect as AspectConfig} from './types/Aspect.ts';
 export type {JSONObject, JSONValue} from './types/JSONValue.ts';
@@ -48,7 +50,3 @@ export {default as stat} from './fs/stat.ts';
 export {default as path} from './path.ts';
 export {default as prompt} from './prompt.ts';
 export {default as run} from './run.ts';
-
-// Re-export project-local helpers.
-
-export * as helpers from '../helpers.ts';

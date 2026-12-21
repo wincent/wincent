@@ -8,7 +8,6 @@ import {
   command,
   fail,
   file,
-  helpers,
   log,
   options,
   path,
@@ -20,11 +19,10 @@ import {
   variable,
   variables,
 } from 'fig';
+import {is, isDecrypted, not, when} from '../../helpers.ts';
 import {readAtlassianMetadata} from './support/atlassian-metadata.ts';
 import {readProxyConfig} from './support/nono-proxy-config.ts';
 import {proxyEnvExports} from './support/nono-proxy.ts';
-
-const {is, isDecrypted, not, when} = helpers;
 
 variables(async ({hostHandle}) => {
   // Docker doesn't support "include" files, so roll our own by

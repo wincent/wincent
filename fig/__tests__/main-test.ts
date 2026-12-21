@@ -32,7 +32,6 @@ async function project(t: TestContext, sources: Record<string, string>) {
   await mkdir(join(directory, 'home'));
   await writeFile(join(directory, 'package.json'), '{"type":"module"}');
   await writeFile(join(directory, 'variables.ts'), 'export default {};');
-  await writeFile(join(directory, 'helpers.ts'), 'export {};');
   await writeFile(
     join(directory, 'support.ts'),
     `

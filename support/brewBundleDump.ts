@@ -683,14 +683,9 @@ function render(profile: Profile, metadata: Metadata): string {
   if (needsHandler) {
     imports.push('handler');
   }
-  if (guard) {
-    imports.push('helpers');
-  }
-
   body.push(`import {${imports.sort().join(', ')}} from 'fig';`);
   if (guard) {
-    body.push('');
-    body.push('const {when} = helpers;');
+    body.push("import {when} from '../../helpers.ts';");
   }
   body.push('');
 

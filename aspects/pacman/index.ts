@@ -3,14 +3,13 @@ import {
   command,
   file,
   handler,
-  helpers,
   line,
   path,
   task,
   variable,
 } from 'fig';
 
-const {when} = helpers;
+import {when} from '../../helpers.ts';
 
 task('copy /etc/pacman.conf', when('arch'), async () => {
   await file({

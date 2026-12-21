@@ -1,12 +1,13 @@
 import {join} from 'node:path';
 import * as process from 'node:process';
+import {pathToFileURL} from 'node:url';
 
-import variables from '../variables.ts';
 import Context from './Context.ts';
 import ErrorWithMetadata from './ErrorWithMetadata.ts';
 import {debug, log, setLogLevel} from './console.ts';
 import dedent from './dedent.ts';
 import root from './dsl/root.ts';
+import {existsSync} from './fs.ts';
 import getOptions from './getOptions.ts';
 import merge from './merge.ts';
 import msToHumanReadable from './msToHumanReadable.ts';
@@ -170,13 +171,15 @@ async function main() {
 
   const defaultVariables = project.variables ?? {};
 
+  const dynamicVariables = await loadVariables(root);
+
   const baseVariables = merge(
     {profile: profile || null},
     attributeVariables,
     defaultVariables,
     profileVariables,
     platformVariables,
-    variables,
+    dynamicVariables,
   );
 
   // TODO: maybe this should be called registerBaseVariables
@@ -327,7 +330,16 @@ async function main() {
 }
 
 async function loadAspect(aspect: Aspect): Promise<void> {
-  await import(`../aspects/${aspect}/index.ts`);
+  const aspectPath = join(root, 'aspects', aspect, 'index.ts');
+  await import(pathToFileURL(aspectPath).href);
+}
+
+async function loadVariables(directory: string): Promise<Variables> {
+  const variablesPath = join(directory, 'variables.ts');
+  if (!existsSync(variablesPath)) {
+    return {};
+  }
+  return (await import(pathToFileURL(variablesPath).href)).default ?? {};
 }
 
 try {

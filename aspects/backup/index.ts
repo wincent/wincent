@@ -1,6 +1,6 @@
-import {file, helpers, task} from 'fig';
+import {file, task} from 'fig';
 
-const {when} = helpers;
+import {when} from '../../helpers.ts';
 
 task('create ~/Backups', when('wincent', 'personal'), async () => {
   await file({path: '~/Backups', state: 'directory'});

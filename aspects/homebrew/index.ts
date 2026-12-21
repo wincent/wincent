@@ -2,9 +2,8 @@ import {existsSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
-import {command, fail, fetch, helpers, log, prompt, task} from 'fig';
-
-const {when} = helpers;
+import {command, fail, fetch, log, prompt, task} from 'fig';
+import {when} from '../../helpers.ts';
 
 // `work.ts` contains potentially sensitive corp details (tap URLs, internal
 // formula/cask names) so it is encrypted; only imported when its plaintext is
