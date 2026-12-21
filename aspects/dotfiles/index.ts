@@ -11,23 +11,21 @@ import {
   path,
   prompt,
   resource,
-  skip,
   task,
   template,
   variable,
   variables,
 } from '@wincent/fig';
-import {is, isDecrypted, not, when} from '../../helpers.ts';
+import {is, not, when} from '../../helpers.ts';
 import {readAtlassianMetadata} from './support/atlassian-metadata.ts';
 import {readProxyConfig} from './support/nono-proxy-config.ts';
 import {proxyEnvExports} from './support/nono-proxy.ts';
 
 variables(async ({hostHandle}) => {
   // Docker doesn't support "include" files, so roll our own by
-  // merging host-specific config (if present) into base config.
+  // merging config.json files across active overlays.
   const dockerConfig = await mergePaths(
-    resource.file('.docker/config-base.json'),
-    {optional: resource.file('.docker/host/', `${hostHandle}.json`)},
+    ...resource.allFiles('.docker/config.json'),
   );
 
   // Ditto for Pi.
@@ -379,23 +377,6 @@ task('install ~/.npmrc', async () => {
   await file({
     path: '~/.npmrc',
     src: resource.file('.npmrc'),
-    state: 'file',
-  });
-});
-
-task('install ~/.docker/host/*', async () => {
-  const hostHandle = variable.string('hostHandle');
-  const src = resource.file('.docker/host', `${hostHandle}.json`);
-
-  if (!(await isDecrypted(src))) {
-    await skip(`no per-host Docker config for ${hostHandle}`);
-    return;
-  }
-
-  await file({path: '~/.docker/host', state: 'directory'});
-  await file({
-    path: path.home.join('.docker/host', `${hostHandle}.json`),
-    src,
     state: 'file',
   });
 });
