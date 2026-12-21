@@ -32,9 +32,8 @@ variables(async ({hostHandle}) => {
 
   // Ditto for Pi.
   const piConfig = await mergePaths(
-    resource.file('.pi/agent/settings-base.json'),
+    ...resource.allFiles('.pi/agent/settings.json'),
     is('personal') ? resource.file('.pi/agent/settings-personal.json') : null,
-    is('work') ? resource.file('.pi/agent/settings-work.json') : null,
   );
 
   // These are the personal dotfiles of Greg Hurrell, so only set up
