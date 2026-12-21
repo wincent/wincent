@@ -16,8 +16,7 @@ type ConditionName =
   | 'linux'
   | 'personal'
   | 'vm'
-  | 'wincent'
-  | 'work';
+  | 'wincent';
 
 const conditions = createConditions<ConditionName>({
   arch: () => attributes.distribution === 'arch',
@@ -28,7 +27,6 @@ const conditions = createConditions<ConditionName>({
   personal: () => variable('profile') === 'personal',
   vm: () => attributes.distribution === 'debian',
   wincent: () => variable('identity') === 'wincent',
-  work: () => variable('profile') === 'work',
 });
 
 /**

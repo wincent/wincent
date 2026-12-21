@@ -14,9 +14,10 @@ function isObject(value: unknown): value is Record<string, unknown> {
 /** Optional private proxy configuration. No commands or credential lookups. */
 export async function readProxyConfig(
   env: NodeJS.ProcessEnv = process.env,
+  defaultPath?: string,
 ): Promise<ProxyConfig> {
   const empty = {credentials: {}, capture: {}};
-  const path = env.NONO_PROXY_CONFIG;
+  const path = env.NONO_PROXY_CONFIG || defaultPath;
   if (!path) {
     return empty;
   }

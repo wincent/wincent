@@ -62,9 +62,7 @@ variables(async ({hostHandle}) => {
 
     vcsGpgSign: is('wincent') && !is('vm'),
 
-    vcsUserEmail: is('wincent')
-      ? is('work') ? 'greg.hurrell@datadoghq.com' : 'greg@hurrell.net'
-      : '',
+    vcsUserEmail: is('wincent') ? 'greg@hurrell.net' : '',
     vcsUserName: is('wincent') ? 'Greg Hurrell' : '',
   };
 });
@@ -316,7 +314,10 @@ task(
   when('wincent', not('vm')),
   async () => {
     const destination = path.home.join('.config/nono/profiles/pi.jsonc');
-    const nonoProxyConfig = await readProxyConfig();
+    const nonoProxyConfig = await readProxyConfig(
+      process.env,
+      resource.file('.config/nono/proxy.json').toString(),
+    );
     const result = await readAtlassianMetadata({
       enabled: !options.check,
     });

@@ -208,55 +208,6 @@ task('install treesitter parsers', async () => {
   await command(resource.support('install-treesitter-parsers'), []);
 });
 
-// On my work machine, I divide my Corpus notes into two folders: one is
-// work-specific, synced via Google Drive, and the other has personal notes
-// in it and is not synced. Because Google Drive isn't good at handling Git
-// directories, I store that elsewhere, and it doesn't get synced.
-task('create Corpus directories', when('wincent', 'work'), async () => {
-  // Corporate Corpus files go here.
-  await file({
-    path: '~/Documents/Corporate/Corpus',
-    recurse: true,
-    state: 'directory',
-  });
-
-  // Git directory goes under `~/Library/Application Support/Corpus`, with
-  // subdirectories of the form "$HOME-relative path to Corpus files" and a
-  // `.git` extension.
-  await file({
-    path: '~/Library/Application Support/Corpus/Documents/Corporate/Corpus.git',
-    recurse: true,
-    state: 'directory',
-  });
-
-  await command(
-    'git',
-    [
-      'init',
-      `--separate-git-dir=${
-        path.home.join(
-          'Library/Application Support/Corpus/Documents/Corporate/Corpus.git',
-        )
-      }`,
-    ],
-    {
-      chdir: '~/Documents/Corporate/Corpus',
-      creates: '~/Documents/Corporate/Corpus/.git',
-    },
-  );
-
-  await file({
-    path: '~/Documents/Personal/Corpus',
-    recurse: true,
-    state: 'directory',
-  });
-
-  await command('git', ['init'], {
-    chdir: '~/Documents/Personal',
-    creates: '~/Documents/Personal/.git',
-  });
-});
-
 // added in 1a9f9b9fd and probably not used since...
 // pip2 install vim-vint
 
