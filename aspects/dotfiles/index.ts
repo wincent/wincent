@@ -414,20 +414,6 @@ task('create ~/code/.editorconfig', when('wincent'), async () => {
   });
 });
 
-task('create ~/dd', when('wincent', 'work'), async () => {
-  await file({
-    path: '~/dd',
-    state: 'directory',
-  });
-});
-
-task('create ~/dd/.editorconfig', when('wincent', 'work'), async () => {
-  await template({
-    path: '~/dd/.editorconfig',
-    src: resource.template('dd/.editorconfig'),
-  });
-});
-
 task('install glow.yml', when('darwin'), async () => {
   // On other platforms, Glow will read from ~/.config/glow/glow.yml.
   await file({
