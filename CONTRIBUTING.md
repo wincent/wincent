@@ -187,6 +187,16 @@ jj config set --repo git.fetch '["bitbucket", "codeberg", "github", "gitlab", "o
 
 Then `jj git fetch` (without `--all-remotes`) fetches from all of those, skipping `vm`.
 
+### Pushing to remotes
+
+Similarly, configure `git.push` in the repo config so that a plain `jj git push` pushes to multiple remotes at once (for example, both `origin` and the `github` mirror):
+
+```
+jj config set --repo git.push '["origin", "github"]'
+```
+
+_(Note: on a brand-new clone, track `main@github` once with `jj bookmark track main@github` so `jj git push` updates both remotes.)_
+
 ### Troubleshooting
 
 #### Sandbox VM not getting an IP address
