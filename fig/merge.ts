@@ -1,5 +1,7 @@
 import {isJSONObject} from './types/JSONValue.ts';
 
+import type {Variables} from './types/Variables.ts';
+
 /**
  * Merge collections of Variables.
  *

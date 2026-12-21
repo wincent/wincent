@@ -4,6 +4,8 @@ import ErrorWithMetadata from './ErrorWithMetadata.ts';
 import {promises as fs} from './fs.ts';
 import stat from './fs/stat.ts';
 
+import type {Mode} from './types/Mode.ts';
+
 /**
  * Summary of differences between actual and desired state of a file-system
  * object (ie. a file, directory, or link).

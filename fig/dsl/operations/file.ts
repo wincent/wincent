@@ -16,6 +16,9 @@ import mkdir from '../../posix/mkdir.ts';
 import rm from '../../posix/rm.ts';
 import touch from '../../posix/touch.ts';
 
+import type {Mode} from '../../types/Mode.ts';
+import type {OperationResult} from '../../types/OperationResult.ts';
+
 export default async function file({
   contents,
   encoding,

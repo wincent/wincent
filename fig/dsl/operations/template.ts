@@ -3,6 +3,10 @@ import {LAQUO, RAQUO} from '../../Unicode.ts';
 import {default as toPath} from '../../path.ts';
 import file from './file.ts';
 
+import type {Mode} from '../../types/Mode.ts';
+import type {OperationResult} from '../../types/OperationResult.ts';
+import type {Variables} from '../../types/Variables.ts';
+
 export default async function template({
   force,
   group,

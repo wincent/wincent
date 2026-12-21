@@ -1,5 +1,7 @@
 import stringify from './stringify.ts';
 
+import type {JSONValue} from './types/JSONValue.ts';
+
 export type Scope = {
   [property: string]: JSONValue;
 };

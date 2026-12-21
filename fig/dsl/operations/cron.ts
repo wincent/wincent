@@ -5,6 +5,8 @@ import tempfile from '../../fs/tempfile.ts';
 import run from '../../run.ts';
 import stringify from '../../stringify.ts';
 
+import type {OperationResult} from '../../types/OperationResult.ts';
+
 export default async function cron({
   day = '*',
   hour = '*',

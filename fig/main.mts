@@ -18,7 +18,9 @@ import regExpFromString from './regExpFromString.ts';
 import runBatch from './runBatch.ts';
 import stringify from './stringify.ts';
 
+import type {JSONValue} from './types/JSONValue.ts';
 import type {Aspect} from './types/Project.ts';
+import type {Variables} from './types/Variables.ts';
 
 class AbortError extends Error {}
 

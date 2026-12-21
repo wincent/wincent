@@ -3,6 +3,9 @@ import * as fs from './fs.ts';
 import merge from './merge.ts';
 import {isPath} from './path.ts';
 
+import type {JSONObject} from './types/JSONValue.ts';
+import type {Variables} from './types/Variables.ts';
+
 /**
  * Convenience function for merging JSON **objects** read from a series of
  * paths.

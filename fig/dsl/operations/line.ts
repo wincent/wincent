@@ -6,6 +6,9 @@ import stat from '../../fs/stat.ts';
 import path from '../../path.ts';
 import file from './file.ts';
 
+import type {Mode} from '../../types/Mode.ts';
+import type {OperationResult} from '../../types/OperationResult.ts';
+
 /**
  * @see https://docs.ansible.com/ansible/latest/modules/lineinfile_module.html
  */

@@ -1,5 +1,15 @@
 import * as assert from 'node:assert';
 
+export type JSONObject = {[property: string]: JSONValue};
+
+export type JSONValue =
+  | boolean
+  | null
+  | number
+  | string
+  | JSONObject
+  | Array<JSONValue>;
+
 /**
  * Quick and dirty JSON check. Doesn't cover all edge cases, but it covers
  * enough.

@@ -29,6 +29,18 @@ export {default as variables} from './dsl/variables.ts';
 //
 
 export type {Path} from './path.ts';
+export type {Aspect as AspectConfig} from './types/Aspect.ts';
+export type {JSONObject, JSONValue} from './types/JSONValue.ts';
+export type {Mode, Permission, SpecialPermission} from './types/Mode.ts';
+export type {OperationResult} from './types/OperationResult.ts';
+export type {
+  Aspect,
+  Platform,
+  PlatformConfig,
+  ProfileConfig,
+  Project,
+} from './types/Project.ts';
+export type {Variables} from './types/Variables.ts';
 
 export {default as UnsupportedValueError} from './UnsupportedValueError.ts';
 export {log} from './console.ts';

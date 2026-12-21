@@ -2,6 +2,9 @@ import * as assert from 'node:assert';
 
 import {isJSONObject, isJSONValue} from './types/JSONValue.ts';
 
+import type {JSONObject, JSONValue} from './types/JSONValue.ts';
+import type {Mode} from './types/Mode.ts';
+
 export function assertJSONArray(
   value: unknown,
   message?: string,

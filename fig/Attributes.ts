@@ -7,6 +7,8 @@ import {existsSync} from './fs.ts';
 import id from './posix/id.ts';
 import stringify from './stringify.ts';
 
+import type {Mode} from './types/Mode.ts';
+
 /**
  * Immutable system attributes (read-only).
  */

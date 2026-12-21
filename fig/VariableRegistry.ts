@@ -1,6 +1,7 @@
 import * as assert from 'node:assert';
 
 import type {Aspect} from './types/Project.ts';
+import type {Variables} from './types/Variables.ts';
 
 export type VariablesCallback = (
   variables: Variables,

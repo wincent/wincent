@@ -9,6 +9,9 @@ import {createWriteStream, promises} from '../../fs.ts';
 import tempdir from '../../fs/tempdir.ts';
 import file from './file.ts';
 
+import type {Mode} from '../../types/Mode.ts';
+import type {OperationResult} from '../../types/OperationResult.ts';
+
 const DIGEST_PREFIX = 'sha256:';
 
 const REDIRECT_STATUS_CODES = new Set([301, 302, 303, 307, 308]);

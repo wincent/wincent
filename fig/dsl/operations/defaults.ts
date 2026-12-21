@@ -7,6 +7,8 @@ import {log} from '../../console.ts';
 import run from '../../run.ts';
 import stringify from '../../stringify.ts';
 
+import type {OperationResult} from '../../types/OperationResult.ts';
+
 type Type =
   | 'array'
   | 'array-add'

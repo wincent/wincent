@@ -19,7 +19,9 @@ import {assertAspect} from './types/Project.ts';
 import type {Template} from './Compiler.ts';
 import type {Metadata} from './ErrorWithMetadata.ts';
 import type {Options} from './getOptions.ts';
+import type {OperationResult} from './types/OperationResult.ts';
 import type {Aspect} from './types/Project.ts';
+import type {Variables} from './types/Variables.ts';
 
 type Counts = {
   changed: number;

@@ -5,6 +5,7 @@ import {assertJSONArray, assertJSONObject} from '../assert.ts';
 import path from '../path.ts';
 
 import type {Path} from '../path.ts';
+import type {JSONValue} from '../types/JSONValue.ts';
 
 interface Variable {
   (name: string, fallback?: JSONValue): JSONValue;

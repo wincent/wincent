@@ -1,5 +1,7 @@
 import {readFile} from 'node:fs/promises';
 
+import type {JSONObject} from 'fig';
+
 export type ProxyConfig = {
   credentials: Record<string, JSONObject>;
   capture: Record<string, JSONObject>;

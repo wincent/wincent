@@ -2,6 +2,8 @@ import * as assert from 'node:assert';
 
 import {assertJSONValue} from './JSONValue.ts';
 
+import type {JSONValue} from './JSONValue.ts';
+
 export type Aspect = string;
 
 export type Platform =

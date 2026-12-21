@@ -5,6 +5,8 @@ import executable from '../executable.ts';
 import {default as toPath} from '../path.ts';
 import run from '../run.ts';
 
+import type {Mode} from '../types/Mode.ts';
+
 type Stats = {
   group: string;
   mode: Mode;

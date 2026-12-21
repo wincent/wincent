@@ -4,6 +4,8 @@ import path from '../../path.ts';
 import mkdir from '../../posix/mkdir.ts';
 import command from './command.ts';
 
+import type {OperationResult} from '../../types/OperationResult.ts';
+
 export default async function backup({
   src,
   path: dest = '~/.backups',

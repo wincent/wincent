@@ -5,6 +5,8 @@ import executable from '../executable.ts';
 import run from '../run.ts';
 import stringify from '../stringify.ts';
 
+import type {Mode} from '../types/Mode.ts';
+
 type Options = {
   intermediate?: boolean;
   mode?: Mode;

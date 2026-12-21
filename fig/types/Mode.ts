@@ -1,14 +1,5 @@
-type JSONObject = {[property: string]: JSONValue};
-type JSONValue =
-  | boolean
-  | null
-  | number
-  | string
-  | JSONObject
-  | Array<JSONValue>;
-
 // See `man 1 chmod`.
-type Permission =
+export type Permission =
   | '7' // Read + Write + Execute.
   | '6' // Read + Write.
   | '5' // Read + Execute.
@@ -19,7 +10,7 @@ type Permission =
   | '0'; // No permission.
 
 // See `man 1 chmod`.
-type SpecialPermission =
+export type SpecialPermission =
   | '7' // set-uid + set-gid + Sticky.
   | '6' // set-uid + set-gid.
   | '5' // set-uid + Sticky.
@@ -30,9 +21,5 @@ type SpecialPermission =
   | '0'; // No special permission.
 
 // Mode can be anything from "0000" through "7777".
-type Mode = `${SpecialPermission}${Permission}${Permission}${Permission}`;
-
-// TODO move this somewhere else so that we can explicitly import it?
-type Variables = JSONObject;
-
-type OperationResult = 'changed' | 'failed' | 'ok' | 'skipped';
+export type Mode =
+  `${SpecialPermission}${Permission}${Permission}${Permission}`;
