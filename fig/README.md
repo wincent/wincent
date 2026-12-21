@@ -6,9 +6,9 @@ Fig was born out of frustration with heavyweight frameworks like [Ansible](https
 
 ### On Ansible's size
 
-At the time of writing, a `git clone --recursive https://github.com/ansible/ansible.git` creates a 309 megabyte directory containing 5,913 files. Include some collections like `anisible/posix`, `community/crypto`, and `community/general` and you're up to 430M and 10,315 files. This is in addition to the Python language runtime itself and the additional modules and [supporting infrastructure](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html) that may be involved, such as [pip](pip) and [virtualenv](https://virtualenv.pypa.io/).
+At the time of writing, a `git clone --recursive https://github.com/ansible/ansible.git` creates a 309M directory containing 5,913 files. Include some collections like `anisible/posix`, `community/crypto`, and `community/general` and you're up to 430M and 10,315 files. This is in addition to the Python language runtime itself and the additional modules and [supporting infrastructure](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html) that may be involved, such as [pip](pip) and [virtualenv](https://virtualenv.pypa.io/).
 
-In comparison, Fig's source is roughly 468 KB on disk, and consists of about 6,600 lines of code across 89 files.
+In comparison, Fig's source is roughly 560K on disk, and consists of about 7,407 lines of code across 102 files.
 
 [pip]: https://en.wikipedia.org/wiki/Pip_(package_manager)
 
