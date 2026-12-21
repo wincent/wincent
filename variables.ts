@@ -1,7 +1,6 @@
 import * as process from 'node:process';
 
-import Context from 'fig/Context.ts';
-import {log} from 'fig/console.ts';
+import {attributes, log} from '@wincent/fig';
 
 let hostnameWarningIssued = false;
 
@@ -18,7 +17,7 @@ const variables = {
    * "handle" (eg. "huertas", "latina").
    */
   get hostHandle(): string {
-    const hostname = Context.attributes.hostname;
+    const hostname = attributes.hostname;
     const handle = hostname.toLowerCase().split(/\./)[0];
 
     if (/^\d+\.\d+\.\d+.\d+$/.test(hostname) && !hostnameWarningIssued) {
@@ -38,8 +37,8 @@ const variables = {
     if (process.env.FIG_IDENTITY) {
       return process.env.FIG_IDENTITY;
     } else if (
-      Context.attributes.username === 'wincent' ||
-      Context.attributes.username === 'greg.hurrell'
+      attributes.username === 'wincent' ||
+      attributes.username === 'greg.hurrell'
     ) {
       return 'wincent';
     } else {

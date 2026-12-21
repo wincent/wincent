@@ -8,7 +8,7 @@ import {
   task,
   template,
   variable,
-} from 'fig';
+} from '@wincent/fig';
 
 const TMUX_VERSION = '3.6a';
 

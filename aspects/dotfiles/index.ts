@@ -1,14 +1,12 @@
-import Context from 'fig/Context.ts';
-import * as fs from 'fig/fs.ts';
-import mergePaths from 'fig/mergePaths.ts';
-
 import {
   attributes,
   backup,
   command,
   fail,
   file,
+  fs,
   log,
+  mergePaths,
   options,
   path,
   prompt,
@@ -18,7 +16,7 @@ import {
   template,
   variable,
   variables,
-} from 'fig';
+} from '@wincent/fig';
 import {is, isDecrypted, not, when} from '../../helpers.ts';
 import {readAtlassianMetadata} from './support/atlassian-metadata.ts';
 import {readProxyConfig} from './support/nono-proxy-config.ts';
@@ -337,7 +335,6 @@ task(
       path: destination.toString(),
       src: resource.template('.config/nono/profiles/pi.jsonc.erb'),
       variables: {
-        ...Context.currentVariables,
         nonoProxyConfig,
         atlassianSite: result.metadata?.site ?? '',
         atlassianEmail: result.metadata?.email ?? '',

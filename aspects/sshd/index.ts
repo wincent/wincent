@@ -1,4 +1,4 @@
-import {command, fail, handler, line, task} from 'fig';
+import {command, fail, handler, line, task} from '@wincent/fig';
 
 task('disable password-based authentication', async () => {
   await line({

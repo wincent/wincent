@@ -4,7 +4,7 @@
  * @generated
  */
 
-import {command, handler, task} from 'fig';
+import {command, handler, task} from '@wincent/fig';
 import {when} from '../../helpers.ts';
 
 //

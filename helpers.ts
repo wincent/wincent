@@ -1,6 +1,6 @@
-import {attributes, createConditions, path, stat, variable} from 'fig';
+import {attributes, createConditions, path, stat, variable} from '@wincent/fig';
 
-import type {Condition, ConditionList} from 'fig';
+import type {Condition, ConditionList} from '@wincent/fig';
 
 /**
  * @file

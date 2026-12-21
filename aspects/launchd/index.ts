@@ -1,4 +1,4 @@
-import {resource, task, template} from 'fig';
+import {resource, task, template} from '@wincent/fig';
 
 task('configure (global) LaunchDaemons', async () => {
   const items = [{

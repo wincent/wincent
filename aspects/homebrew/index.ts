@@ -2,7 +2,7 @@ import {existsSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
-import {command, fail, fetch, log, prompt, task} from 'fig';
+import {command, fail, fetch, log, prompt, task} from '@wincent/fig';
 import {when} from '../../helpers.ts';
 
 // `work.ts` contains potentially sensitive corp details (tap URLs, internal

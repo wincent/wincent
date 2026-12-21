@@ -1,4 +1,4 @@
-import {command, file, path, resource, task} from 'fig';
+import {command, file, path, resource, task} from '@wincent/fig';
 
 task('create ~/Library/Fonts', async () => {
   await file({

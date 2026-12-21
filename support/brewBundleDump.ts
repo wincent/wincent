@@ -683,7 +683,7 @@ function render(profile: Profile, metadata: Metadata): string {
   if (needsHandler) {
     imports.push('handler');
   }
-  body.push(`import {${imports.sort().join(', ')}} from 'fig';`);
+  body.push(`import {${imports.sort().join(', ')}} from '@wincent/fig';`);
   if (guard) {
     body.push("import {when} from '../../helpers.ts';");
   }

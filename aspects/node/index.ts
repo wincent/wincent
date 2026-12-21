@@ -1,6 +1,6 @@
 import * as process from 'node:process';
 
-import {command, file, path, skip, task} from 'fig';
+import {command, file, path, skip, task} from '@wincent/fig';
 import {when} from '../../helpers.ts';
 
 const NODE_VERSION = '24.22.1';

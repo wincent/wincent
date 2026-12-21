@@ -1,8 +1,12 @@
 {
-  "name": "fig",
+  "name": "@wincent/fig",
   "version": "0.0.1",
   "private": true,
   "description": "An absurd configuration framework",
   "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./Context.ts": "./Context.ts"
+  },
   "main": "index.ts"
 }

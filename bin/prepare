@@ -16,5 +16,7 @@ log_info "Checking TypeScript source"
 
 bin/tsc --isolatedDeclarations
 
-# Hack so that local files can import from 'fig':
-ln -fns ../fig node_modules/fig
+# Link local `@wincent/fig` package for `node --test`, `tsc`, and editor LSPs:
+rm -f node_modules/fig
+mkdir -p node_modules/@wincent
+ln -fns ../../fig node_modules/@wincent/fig

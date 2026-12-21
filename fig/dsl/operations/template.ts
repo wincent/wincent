@@ -16,7 +16,7 @@ export default async function template({
   path,
   src,
   sudo,
-  variables = Context.currentVariables,
+  variables,
 }: {
   force?: boolean;
   group?: string;
@@ -28,11 +28,15 @@ export default async function template({
   sudo?: boolean;
   variables?: Variables;
 }): Promise<OperationResult> {
-  const {figManaged} = variables;
+  const mergedVariables: Variables = {
+    ...Context.currentVariables,
+    ...variables,
+  };
+  const {figManaged} = mergedVariables;
 
   const contents = (await Context.compile(src)).fill({
     variables: {
-      ...variables,
+      ...mergedVariables,
       figManaged: typeof figManaged === 'string'
         ? figManaged.replace(`${LAQUO}file${RAQUO}`, toPath(src).resolve)
         : '',

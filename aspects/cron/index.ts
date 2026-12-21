@@ -1,4 +1,12 @@
-import {command, cron, file, path, resource, task, template} from 'fig';
+import {
+  command,
+  cron,
+  file,
+  path,
+  resource,
+  task,
+  template,
+} from '@wincent/fig';
 
 import {when} from '../../helpers.ts';
 

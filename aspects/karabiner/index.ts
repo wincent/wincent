@@ -1,4 +1,12 @@
-import {command, file, path, resource, skip, task, template} from 'fig';
+import {
+  command,
+  file,
+  path,
+  resource,
+  skip,
+  task,
+  template,
+} from '@wincent/fig';
 
 const node = path.root.join('bin/node');
 

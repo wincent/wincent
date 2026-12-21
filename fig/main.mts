@@ -1,6 +1,7 @@
-import {join} from 'node:path';
+import {registerHooks} from 'node:module';
+import {dirname, join} from 'node:path';
 import * as process from 'node:process';
-import {pathToFileURL} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 
 import Context from './Context.ts';
 import ErrorWithMetadata from './ErrorWithMetadata.ts';
@@ -22,6 +23,24 @@ import stringify from './stringify.ts';
 import type {JSONValue} from './types/JSONValue.ts';
 import type {Aspect} from './types/Project.ts';
 import type {Variables} from './types/Variables.ts';
+
+const figDir = dirname(fileURLToPath(import.meta.url));
+const figIndexURL = pathToFileURL(join(figDir, 'index.ts')).href;
+const figContextURL = pathToFileURL(join(figDir, 'Context.ts')).href;
+
+// Allow aspects and overlay repositories to import `@wincent/fig` at runtime
+// without requiring a local `node_modules/@wincent/fig` installation.
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier === '@wincent/fig') {
+      return {shortCircuit: true, url: figIndexURL};
+    }
+    if (specifier === '@wincent/fig/Context.ts') {
+      return {shortCircuit: true, url: figContextURL};
+    }
+    return nextResolve(specifier, context);
+  },
+});
 
 class AbortError extends Error {}
 

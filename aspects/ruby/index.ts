@@ -1,4 +1,4 @@
-import {command, task} from 'fig';
+import {command, task} from '@wincent/fig';
 
 import {is} from '../../helpers.ts';
 

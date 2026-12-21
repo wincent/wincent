@@ -1,4 +1,4 @@
-import {defaults, task} from 'fig';
+import {defaults, task} from '@wincent/fig';
 
 /**
  * Many of these settings taken (or modified) from:

@@ -1,4 +1,4 @@
-import {file, root, task} from 'fig';
+import {file, root, task} from '@wincent/fig';
 
 task('set repo permissions', async () => {
   await file({

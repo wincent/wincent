@@ -15,8 +15,8 @@
     "noUnusedParameters": true,
     "outDir": ".",
     "paths": {
-      "fig": ["./fig/index.js"],
-      "fig/*": ["./fig/*"],
+      "@wincent/fig": ["./fig/index.ts"],
+      "@wincent/fig/Context.ts": ["./fig/Context.ts"],
       "*": ["./*"]
     },
     "target": "esnext",

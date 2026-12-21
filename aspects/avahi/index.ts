@@ -1,4 +1,4 @@
-import {command, fail, file, task} from 'fig';
+import {command, fail, file, task} from '@wincent/fig';
 
 task('activate avahi-daemon', async () => {
   // TODO: refactor this because I have almost identical code in sshd aspect

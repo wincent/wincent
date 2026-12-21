@@ -1,4 +1,13 @@
-import {file, log, path, resource, skip, task, template, variable} from 'fig';
+import {
+  file,
+  log,
+  path,
+  resource,
+  skip,
+  task,
+  template,
+  variable,
+} from '@wincent/fig';
 
 import {isDecrypted, when} from '../../helpers.ts';
 

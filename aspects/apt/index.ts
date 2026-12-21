@@ -1,4 +1,4 @@
-import {command, fail, file, skip, task, variable} from 'fig';
+import {command, fail, file, skip, task, variable} from '@wincent/fig';
 
 task('update package index', async () => {
   await command('apt-get', ['update'], {sudo: true});

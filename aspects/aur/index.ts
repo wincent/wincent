@@ -1,6 +1,14 @@
 import {join} from 'node:path';
 
-import {command, file, handler, resource, skip, task, variable} from 'fig';
+import {
+  command,
+  file,
+  handler,
+  resource,
+  skip,
+  task,
+  variable,
+} from '@wincent/fig';
 
 import {when} from '../../helpers.ts';
 

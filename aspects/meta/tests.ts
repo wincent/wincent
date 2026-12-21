@@ -5,19 +5,22 @@ import {
   command,
   fail,
   file,
+  fs as figFs,
   handler,
+  options,
   path as toPath,
   resource,
+  stat,
   task,
+  tempdir,
   template,
-} from 'fig';
-import Context from 'fig/Context.ts';
-import {promises} from 'fig/fs.ts';
-import stat from 'fig/fs/stat.ts';
-import tempdir from 'fig/fs/tempdir.ts';
+} from '@wincent/fig';
+import Context from '@wincent/fig/Context.ts';
+
+const {promises} = figFs;
 
 function live() {
-  return !Context.options.check;
+  return !options.check;
 }
 
 const expect = {

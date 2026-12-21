@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 
-import type {JSONObject} from 'fig';
+import type {JSONObject} from '@wincent/fig';
 
 export type ProxyConfig = {
   credentials: Record<string, JSONObject>;

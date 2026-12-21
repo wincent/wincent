@@ -289,3 +289,57 @@ task('after target', async () => { console.log('EVENT after target'); });
     'EVENT next batch',
   ]);
 });
+
+test('resolves @wincent/fig imports without node_modules via registerHooks', async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), 'fig-hooks-test-'));
+  t.after(() => rm(directory, {recursive: true, force: true}));
+  await cp(join(root, 'fig'), join(directory, 'fig'), {
+    recursive: true,
+    filter: (source) => basename(source) !== '__tests__',
+  });
+  await mkdir(join(directory, 'home'));
+  await writeFile(join(directory, 'package.json'), '{"type":"module"}');
+  const platform = {aspects: ['sample']};
+  await writeFile(
+    join(directory, 'fig.config.ts'),
+    `export default ${
+      JSON.stringify({
+        platforms: {darwin: platform, linux: platform},
+        variables: {greeting: 'hello'},
+      })
+    };`,
+  );
+
+  const aspectDir = join(directory, 'aspects', 'sample');
+  await mkdir(aspectDir, {recursive: true});
+  await writeFile(
+    join(aspectDir, 'aspect.json'),
+    JSON.stringify({description: 'Hook resolution fixture'}),
+  );
+  await writeFile(
+    join(aspectDir, 'index.ts'),
+    `
+import {createConditions, task, variable} from '@wincent/fig';
+import Context from '@wincent/fig/Context.ts';
+
+const {when} = createConditions({always: () => true});
+
+task('check', when('always'), async () => {
+  console.log('EVENT ' + variable.string('greeting') + ' ' + Context.currentAspect);
+});
+`,
+  );
+
+  const {stdout, stderr} = await exec(
+    process.execPath,
+    [join(directory, 'fig/main.mts')],
+    {
+      cwd: directory,
+      env: {...process.env, HOME: join(directory, 'home')},
+    },
+  );
+  const events = stdout
+    .split('\n')
+    .filter((line) => line.startsWith('EVENT '));
+  assert.deepStrictEqual(events, ['EVENT hello sample'], stderr);
+});

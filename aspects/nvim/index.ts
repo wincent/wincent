@@ -7,7 +7,7 @@ import {
   resource,
   task,
   variable,
-} from 'fig';
+} from '@wincent/fig';
 
 import {is, when} from '../../helpers.ts';
 

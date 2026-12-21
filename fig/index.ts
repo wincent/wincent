@@ -46,7 +46,10 @@ export type {Variables} from './types/Variables.ts';
 
 export {default as UnsupportedValueError} from './UnsupportedValueError.ts';
 export {log} from './console.ts';
+export * as fs from './fs.ts';
 export {default as stat} from './fs/stat.ts';
+export {default as tempdir} from './fs/tempdir.ts';
+export {default as mergePaths} from './mergePaths.ts';
 export {default as path} from './path.ts';
 export {default as prompt} from './prompt.ts';
 export {default as run} from './run.ts';

@@ -1,4 +1,4 @@
-import {command, file, handler, resource, task, template} from 'fig';
+import {command, file, handler, resource, task, template} from '@wincent/fig';
 
 import {when} from '../../helpers.ts';
 
