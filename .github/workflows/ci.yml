@@ -78,7 +78,7 @@ jobs:
           node-version: ${{ matrix.node-version }}
       - name: bin/npm clean-install
         run: bin/npm clean-install
-      - name: bin/typegen
-        run: bin/typegen
+      - name: bin/prepare
+        run: bin/prepare
       - name: bin/test
         run: bin/test

@@ -12,14 +12,6 @@ log_info "Installing TypeScript"
 
 bin/npm install > /dev/null
 
-log_info "Cleaning"
-
-git clean -fdxq -- fig/types
-
-log_info "Generating TypeScript types"
-
-bin/node support/typegen/index.ts
-
 log_info "Checking TypeScript source"
 
 bin/tsc --isolatedDeclarations

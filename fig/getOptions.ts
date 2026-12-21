@@ -68,6 +68,7 @@ export default async function getOptions(
     }
   }
 
+  const aspectNames = new Set(aspects.map(({name}) => name));
   const aliasMap = buildAspectAliasMap(aspects);
 
   // Explode "-qt" (etc) to "-q", "-t".
@@ -139,10 +140,7 @@ export default async function getOptions(
     } else if (arg.startsWith('^') || arg.startsWith('!')) {
       const sliced = arg.slice(1);
       const resolved = aliasMap.get(sliced) ?? sliced;
-      try {
-        assertAspect(resolved);
-        options.excluded.add(resolved);
-      } catch {
+      if (!aspectNames.has(resolved)) {
         throw new ErrorWithMetadata(
           `unrecognized aspect ${
             stringify(
@@ -151,12 +149,11 @@ export default async function getOptions(
           } - pass "--help" to see full list`,
         );
       }
+      assertAspect(resolved);
+      options.excluded.add(resolved);
     } else {
       const resolved = aliasMap.get(arg) ?? arg;
-      try {
-        assertAspect(resolved);
-        options.focused.add(resolved);
-      } catch {
+      if (!aspectNames.has(resolved)) {
         throw new ErrorWithMetadata(
           `unrecognized aspect ${
             stringify(
@@ -165,6 +162,8 @@ export default async function getOptions(
           } - pass "--help" to see full list`,
         );
       }
+      assertAspect(resolved);
+      options.focused.add(resolved);
     }
   }
 

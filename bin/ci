@@ -40,7 +40,7 @@ Jobs:
   check-lockfile  Verify package-lock.json matches package.json (non-destructive)
   dprint          Check formatting with dprint
   stylua          Check Lua formatting with stylua
-  test            Generate types and run the test suite (bin/typegen + bin/test)
+  test            Type-check and run the test suite (bin/prepare + bin/test)
 EOF
 }
 
@@ -67,7 +67,7 @@ job_stylua() {
 }
 
 job_test() {
-  bin/typegen && bin/test
+  bin/prepare && bin/test
 }
 
 run_job() {

@@ -8,7 +8,7 @@ cd "$REPO_ROOT"
 
 source bin/common
 
-bin/typegen
+bin/prepare
 
 bin/deps seed
 
