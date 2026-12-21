@@ -162,6 +162,8 @@ task('check encryption status', when('wincent', not('vm')), async () => {
 task('make directories', async () => {
   await file({path: '~/.backups', state: 'directory'});
   await file({path: '~/.bitcoin', state: 'directory'});
+  await file({force: true, path: '~/.config/git', state: 'directory'});
+  await file({path: '~/.config/git/host', state: 'directory'});
   await file({
     path: '~/.config/nono/profiles',
     recurse: true,
