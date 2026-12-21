@@ -27,4 +27,3 @@
 /aspects/dotfiles/files/.config/Raycast/Script Commands/github-repo.sh
 /aspects/dotfiles/files/.zsh/exports.private.zsh
 /aspects/dotfiles/files/.zsh/hash.private.zsh
-/aspects/ssh/templates/.ssh/config.erb
