@@ -6,7 +6,7 @@ import {chdir, cwd} from 'node:process';
 import {describe, test} from 'node:test';
 
 import Context from '../Context.ts';
-import {file, files, template} from '../dsl/resource.ts';
+import {allFiles, file, files, template} from '../dsl/resource.ts';
 import root from '../dsl/root.ts';
 
 import type {Path} from '../path.ts';
@@ -181,6 +181,20 @@ describe('overlay resolution', () => {
         files('*.txt').map((f) => f.toString()),
         [join(files2, 'example.txt'), join(files1, 'extra.txt')],
       );
+      // allFiles() returns every existing copy in lowest-to-highest order.
+      assert.deepStrictEqual(
+        allFiles('example.txt').map((f) => f.toString()),
+        [
+          'aspects/meta/files/example.txt',
+          join(files1, 'example.txt'),
+          join(files2, 'example.txt'),
+        ],
+      );
+      assert.deepStrictEqual(
+        allFiles('extra.txt').map((f) => f.toString()),
+        [join(files1, 'extra.txt')],
+      );
+      assert.deepStrictEqual(allFiles('missing.txt'), []);
     } finally {
       Context.currentAspect = undefined;
       Context.roots = previousRoots;

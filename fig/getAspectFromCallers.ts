@@ -8,16 +8,19 @@ import type {Aspect} from './types/Project.ts';
 
 export default function getAspectFromCallers(
   callers: Array<string>,
+  roots: ReadonlyArray<string> = [root],
 ): Aspect | null {
   for (const caller of callers) {
     if (caller.startsWith('file://')) {
       const path = url.fileURLToPath(caller);
-      const ancestors = relative(root, path).split(sep);
-      const aspect = ancestors[0] === 'aspects' && ancestors[1];
+      for (const candidateRoot of roots) {
+        const ancestors = relative(candidateRoot, path).split(sep);
+        const aspect = ancestors[0] === 'aspects' && ancestors[1];
 
-      if (aspect) {
-        assertAspect(aspect);
-        return aspect;
+        if (aspect) {
+          assertAspect(aspect);
+          return aspect;
+        }
       }
     }
   }

@@ -199,7 +199,9 @@ async function main() {
 
   const defaultVariables = project.variables ?? {};
 
-  const dynamicVariables = await loadVariables(root);
+  const dynamicVariablesList = await Promise.all(
+    Context.roots.map((directory) => loadVariables(directory)),
+  );
 
   const baseVariables = merge(
     {profile: profile || null},
@@ -207,7 +209,7 @@ async function main() {
     defaultVariables,
     profileVariables,
     platformVariables,
-    dynamicVariables,
+    ...dynamicVariablesList,
   );
 
   // TODO: maybe this should be called registerBaseVariables
@@ -359,8 +361,16 @@ async function main() {
 }
 
 async function loadAspect(aspect: Aspect): Promise<void> {
-  const aspectPath = join(root, 'aspects', aspect, 'index.ts');
-  await import(pathToFileURL(aspectPath).href);
+  const [baseRoot, ...overlayRoots] = Context.roots;
+  const basePath = join(baseRoot, 'aspects', aspect, 'index.ts');
+  await import(pathToFileURL(basePath).href);
+
+  for (const overlayRoot of overlayRoots) {
+    const overlayPath = join(overlayRoot, 'aspects', aspect, 'index.ts');
+    if (existsSync(overlayPath)) {
+      await import(pathToFileURL(overlayPath).href);
+    }
+  }
 }
 
 async function loadVariables(directory: string): Promise<Variables> {

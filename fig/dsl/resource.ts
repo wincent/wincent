@@ -20,6 +20,14 @@ import type {Path} from '../path.ts';
  * Searches active overlays from highest precedence to lowest, falling back to
  * the base root relative path when no overlay provides the resource.
  */
+export function allFiles(...components: Array<string>): Array<Path> {
+  return allResources('files', ...components);
+}
+
+export function allTemplates(...components: Array<string>): Array<Path> {
+  return allResources('templates', ...components);
+}
+
 export function file(...components: Array<string>): Path {
   return resource('files', ...components);
 }
@@ -38,6 +46,26 @@ export function template(...components: Array<string>): Path {
 
 export function templates(glob: string): Array<Path> {
   return resources('templates', glob);
+}
+
+function allResources(
+  subdirectory: string,
+  ...components: Array<string>
+): Array<Path> {
+  const aspect = Context.currentAspect;
+  const roots = Context.roots;
+  const matches: Array<Path> = [];
+
+  for (let i = 0; i < roots.length; i++) {
+    const candidate = i === 0
+      ? path('aspects', aspect, subdirectory, ...components)
+      : path(roots[i], 'aspects', aspect, subdirectory, ...components);
+    if (existsSync(candidate)) {
+      matches.push(candidate);
+    }
+  }
+
+  return matches;
 }
 
 function resource(subdirectory: string, ...components: Array<string>): Path {

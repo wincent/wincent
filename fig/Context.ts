@@ -144,21 +144,24 @@ class Context {
   }
 
   /**
-   * Run the callback registered with the aspect's `variables()` DSL call.
-   * Both its argument and `variable()` expose the merged global and
-   * aspect-static variables. Merge the callback's returned overrides into
-   * those inputs to produce the final variables for task execution.
+   * Run the callbacks registered with the aspect's `variables()` DSL calls
+   * (base root first, then overlays in precedence order). Each callback and
+   * `variable()` inside it see the accumulated variables from earlier layers,
+   * and its returned overrides merge into the inputs for the next layer.
    */
   async deriveVariables(
     aspect: Aspect,
     variables: Variables,
   ): Promise<Variables> {
-    return this.#execution.run({aspect, variables}, async () => {
-      const derived = await this.#variables.getVariablesCallback(aspect)(
-        variables,
+    let current = variables;
+    for (const callback of this.#variables.getVariablesCallbacks(aspect)) {
+      const derived = await this.#execution.run(
+        {aspect, variables: current},
+        () => callback(current),
       );
-      return merge(variables, derived);
-    });
+      current = merge(current, derived);
+    }
+    return current;
   }
 
   async execute(
@@ -208,7 +211,7 @@ class Context {
     // Runtime identity comes from the execution scope. Stack inference is
     // still useful outside execution, such as during aspect registration.
     const aspect = this.#execution.getStore()?.aspect || this.#currentAspect ||
-      getAspectFromCallers(getCallers());
+      getAspectFromCallers(getCallers(), this.#roots);
     assertAspect(aspect);
     return aspect;
   }

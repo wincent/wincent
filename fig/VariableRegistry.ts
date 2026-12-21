@@ -38,7 +38,7 @@ export type VariablesCallback = (
  *   `Context.currentVariables` uses for implicit lookups in tasks and helpers.
  */
 export default class VariableRegistry {
-  #callbacks: Map<Aspect, VariablesCallback>;
+  #callbacks: Map<Aspect, Array<VariablesCallback>>;
   #globals?: Variables;
   #variables: Map<Aspect, Variables>;
 
@@ -66,11 +66,11 @@ export default class VariableRegistry {
   }
 
   /**
-   * Returns the optional `variables()` callback registered for this aspect, or
-   * a no-op fallback if one was not provided.
+   * Returns the ordered list of `variables()` callbacks registered for this
+   * aspect (base root first, then overlays in precedence order).
    */
-  getVariablesCallback(aspect: Aspect): VariablesCallback {
-    return this.#callbacks.get(aspect) || (() => ({}));
+  getVariablesCallbacks(aspect: Aspect): ReadonlyArray<VariablesCallback> {
+    return this.#callbacks.get(aspect) ?? [];
   }
 
   /**
@@ -95,17 +95,15 @@ export default class VariableRegistry {
 
   /**
    * Registers the provided `variables()` callback for the given aspect, used to
-   * derive additional or final values prior to task execution.
+   * derive additional or final values prior to task execution. Multiple
+   * callbacks (eg. from base + overlays) run in registration order.
    */
   registerVariablesCallback(aspect: Aspect, callback: VariablesCallback): void {
-    if (this.#callbacks.has(aspect)) {
-      // We throw here because `variables()` is supposed to be called at most
-      // once per aspect.
-      throw new Error(
-        `Dynamic variables have already been registered for aspect ${aspect}`,
-      );
+    const callbacks = this.#callbacks.get(aspect);
+    if (callbacks) {
+      callbacks.push(callback);
+    } else {
+      this.#callbacks.set(aspect, [callback]);
     }
-
-    this.#callbacks.set(aspect, callback);
   }
 }

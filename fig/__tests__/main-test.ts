@@ -472,3 +472,107 @@ task('report files', async () => {
     disabled.stderr,
   );
 });
+
+test('merges overlay variables.ts, aspect index.ts tasks/variables, and resource.allFiles()', async (t) => {
+  const base = await mkdtemp(join(tmpdir(), 'fig-overlay-code-base-'));
+  const overlay = await mkdtemp(join(tmpdir(), 'fig-overlay-code-extra-'));
+  t.after(() =>
+    Promise.all([
+      rm(base, {recursive: true, force: true}),
+      rm(overlay, {recursive: true, force: true}),
+    ])
+  );
+
+  await cp(join(root, 'fig'), join(base, 'fig'), {
+    recursive: true,
+    filter: (source) => basename(source) !== '__tests__',
+  });
+  const home = join(base, 'home');
+  await mkdir(home);
+  await writeFile(join(base, 'package.json'), '{"type":"module"}');
+  const platform = {aspects: ['dotfiles']};
+  await writeFile(
+    join(base, 'fig.config.ts'),
+    `export default ${
+      JSON.stringify({platforms: {darwin: platform, linux: platform}})
+    };`,
+  );
+  await writeFile(
+    join(base, 'variables.ts'),
+    `export default {env: 'base', baseOnly: 'yes'};`,
+  );
+  await writeFile(
+    join(overlay, 'variables.ts'),
+    `export default {env: 'work', overlayOnly: 'corp'};`,
+  );
+
+  await mkdir(join(base, 'aspects/dotfiles/files'), {recursive: true});
+  await writeFile(
+    join(base, 'aspects/dotfiles/aspect.json'),
+    JSON.stringify({description: 'Base dotfiles'}),
+  );
+  await writeFile(
+    join(base, 'aspects/dotfiles/files/settings.json'),
+    JSON.stringify({theme: 'dark', model: 'base-model'}),
+  );
+  await writeFile(
+    join(base, 'aspects/dotfiles/index.ts'),
+    `
+import {mergePaths, resource, task, variable, variables} from '@wincent/fig';
+
+variables(async () => {
+  const merged = await mergePaths(...resource.allFiles('settings.json'));
+  return {
+    derivedFromBase: variable.string('env') + ':base',
+    settings: JSON.stringify(merged),
+  };
+});
+
+task('base task', async () => {
+  console.log('EVENT base ' + variable.string('derivedFromBase') + ' ' + variable.string('derivedFromOverlay'));
+  console.log('EVENT settings ' + variable.string('settings'));
+});
+`,
+  );
+
+  await mkdir(join(overlay, 'aspects/dotfiles/files'), {recursive: true});
+  await writeFile(
+    join(overlay, 'aspects/dotfiles/files/settings.json'),
+    JSON.stringify({model: 'work-model', corp: true}),
+  );
+  await writeFile(
+    join(overlay, 'aspects/dotfiles/index.ts'),
+    `
+import {task, variable, variables} from '@wincent/fig';
+
+variables(async (vars) => ({
+  derivedFromOverlay: String(vars.derivedFromBase) + '+overlay:' + variable.string('overlayOnly'),
+}));
+
+task('overlay task', async () => {
+  console.log('EVENT overlay ' + variable.string('env') + ' ' + variable.string('baseOnly'));
+});
+`,
+  );
+
+  const {stdout, stderr} = await exec(
+    process.execPath,
+    [join(base, 'fig/main.mts'), `--overlays=${overlay}`],
+    {
+      cwd: base,
+      env: {...process.env, HOME: home, XDG_CONFIG_HOME: ''},
+    },
+  );
+  const events = stdout
+    .split('\n')
+    .filter((line) => line.startsWith('EVENT '));
+  assert.deepStrictEqual(
+    events,
+    [
+      'EVENT base work:base work:base+overlay:corp',
+      'EVENT settings {"theme":"dark","model":"work-model","corp":true}',
+      'EVENT overlay work yes',
+    ],
+    stderr,
+  );
+});

@@ -11,7 +11,7 @@ import type {VariablesCallback} from '../VariableRegistry.ts';
  * and stored in JSON).
  */
 export default function variables(callback: VariablesCallback): void {
-  const aspect = getAspectFromCallers(getCallers());
+  const aspect = getAspectFromCallers(getCallers(), Context.roots);
   assertAspect(aspect);
   Context.variables.registerVariablesCallback(aspect, callback);
 }

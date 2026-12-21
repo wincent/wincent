@@ -29,7 +29,7 @@ export default function task(
   callbackOrPredicate: Callback | Predicate,
   callback?: Callback,
 ) {
-  const aspect = getAspectFromCallers(getCallers());
+  const aspect = getAspectFromCallers(getCallers(), Context.roots);
   assertAspect(aspect);
 
   Context.tasks.register(

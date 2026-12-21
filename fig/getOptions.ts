@@ -1,4 +1,5 @@
 import * as assert from 'node:assert';
+import {realpathSync} from 'node:fs';
 import * as path from 'node:path';
 
 import ErrorWithMetadata from './ErrorWithMetadata.ts';
@@ -204,7 +205,7 @@ export default async function getOptions(
     options.overlays = userConfig.overlays;
   }
 
-  for (const overlay of options.overlays) {
+  options.overlays = options.overlays.map((overlay) => {
     try {
       const stats = statSync(overlay);
       if (!stats.isDirectory()) {
@@ -212,6 +213,7 @@ export default async function getOptions(
           `overlay path ${stringify(overlay)} is not a directory`,
         );
       }
+      return realpathSync(overlay);
     } catch (error) {
       if (error instanceof ErrorWithMetadata) {
         throw error;
@@ -221,7 +223,7 @@ export default async function getOptions(
         {cause: error},
       );
     }
-  }
+  });
 
   return options;
 }

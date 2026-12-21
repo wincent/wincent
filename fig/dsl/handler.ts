@@ -7,7 +7,7 @@ export default function handler(
   name: string,
   callback: () => Promise<void>,
 ): void {
-  const aspect = getAspectFromCallers(getCallers());
+  const aspect = getAspectFromCallers(getCallers(), Context.roots);
   assertAspect(aspect);
   Context.handlers.register(aspect, callback, `${aspect} | ${name}`);
 }
