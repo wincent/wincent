@@ -29,5 +29,4 @@
 /aspects/dotfiles/files/.config/git/host/comp-ktw7q4c5jh
 /aspects/dotfiles/files/.zsh/exports.private.zsh
 /aspects/dotfiles/files/.zsh/hash.private.zsh
-/aspects/ssh/files/.ssh/config.d/pre/comp-ktw7q4c5jh
 /aspects/ssh/templates/.ssh/config.erb
