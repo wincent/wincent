@@ -2,23 +2,40 @@ Configures [Homebrew](https://brew.sh).
 
 ## Adding a formula, cask, or tap
 
-You can run `brew install` as normal and later regenerate the task lists as described in the section below or you can do an incremental update as follows; for example, adding the "orion" cask:
+You can run `brew install` as normal and later regenerate the task lists as described in the section below, or do an incremental update as follows.
+
+For a **common or personal** item (in `~/code/wincent`):
 
 ```shell
 # Confirm the cask exists and copy its description.
 brew info orion
 
-# Add the cask to the appropriate manifest.
+# Add the cask to support/common.json or support/personal.json.
 vim aspects/homebrew/support/common.json
 
-# Update generated files; running with no options updates the ".ts" task lists from the ".json" manifests.
+# Regenerate common.ts and personal.ts from the JSON manifests.
 bin/brew-bundle-dump
+bin/format
 
-# Check the resulting diff.
+# Check the resulting diff and confirm the task works.
 jj diff
-
-# Confirm the task works by running it.
 fig install homebrew --start orion --step
+```
+
+For a **work-only** item (in `~/dd/wincent`):
+
+```shell
+# Add the item to the work manifest.
+vim ~/dd/wincent/aspects/homebrew/support/work.json
+
+# Regenerate ~/dd/wincent/aspects/homebrew/index.ts (running from inside
+# ~/dd/wincent infers --work-dir automatically; or pass --work-dir=~/dd/wincent
+# from ~/code/wincent).
+(cd ~/dd/wincent && ~/code/wincent/bin/brew-bundle-dump && bin/format)
+
+# Check the diff in ~/dd/wincent and confirm the task works.
+git -C ~/dd/wincent diff
+fig install homebrew --start <name> --step
 ```
 
 ## Regenerating the common, personal, and work task lists
@@ -29,7 +46,7 @@ To regenerate after installing/removing packages:
 
 1. On the work machine: `brew bundle dump --file=- > /tmp/work.dump`
 2. On the personal machine: `brew bundle dump --file=- > /tmp/personal.dump`
-3. Copy both dumps onto a single machine, then (either passing `--work-dir` or running from inside the work overlay repo):
+3. Copy both dumps onto the work machine (where `~/dd/wincent` is checked out), then run (either passing `--work-dir` from `~/code/wincent` or running from inside `~/dd/wincent`):
 
    ```sh
    bin/brew-bundle-dump \
@@ -38,10 +55,10 @@ To regenerate after installing/removing packages:
      --personal-dump=/tmp/personal.dump
    ```
 
-4. Review the regenerated files (any human-supplied `note` annotations and `binary` overrides in the `support/*.json` files are preserved).
-5. Run `bin/format` in both repositories (the generator emits unwrapped source; this fixes any formatter drift).
+4. Review the regenerated files in both `~/code/wincent` (`aspects/homebrew/{common,personal}.ts`, `aspects/homebrew/support/{common,personal}.json`) and `~/dd/wincent` (`aspects/homebrew/index.ts`, `aspects/homebrew/support/work.json`). Human-supplied `note` annotations, `trust` overrides, and `binary` overrides in the `support/*.json` files are preserved.
+5. Run `bin/format` in both repositories (the generator emits unwrapped source; this fixes any formatter drift) and commit the changes in each repo.
 
-If you only want to regenerate the `.ts` files from the current JSON metadata (eg. after hand-editing a `note` or adding a package as described previously), run `bin/brew-bundle-dump` with no arguments (or with `--work-dir=~/dd/wincent` / from inside `~/dd/wincent` to also regenerate the work overlay).
+If you only want to regenerate the `.ts` files from the current JSON metadata (eg. after hand-editing a `note` or adding a package as described above), run `bin/brew-bundle-dump` with no arguments (for `common.ts` and `personal.ts`), or with `--work-dir=~/dd/wincent` / from inside `~/dd/wincent` to also regenerate the work overlay.
 
 ## Annotations
 

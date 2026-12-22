@@ -245,18 +245,41 @@ git config --file ~/.config/git/config.local user.email johndoe@example.com
 
 ### Overlays and private configuration
 
-This public repository contains no encrypted files or corporate-specific configuration. Machine-specific, private, and corporate additions live in separate [Fig](https://github.com/wincent/fig) overlay repositories selected per machine in `~/.config/fig/config.json`:
+This public repository contains no encrypted files or corporate-specific configuration. Machine-specific, private, and corporate additions live in separate [Fig](https://github.com/wincent/fig) overlay repositories selected per machine in `~/.config/fig/config.json`.
+
+For example, on a **personal** machine:
 
 ```json
 {
   "overlays": [
     "~/code/wincent",
-    "~/code/wincent-private"
+    "~/code/wincent-private",
+    "~/code/wincent-private/overlays/personal",
+    "~/code/fig"
   ]
 }
 ```
 
-Later entries override earlier ones (merging `fig.config.ts`, `variables.ts`, aspect manifests, aspect tasks, and resources).
+And on a **work** machine:
+
+```json
+{
+  "overlays": [
+    "~/code/wincent",
+    "~/dd/wincent",
+    "~/code/wincent-private",
+    "~/code/fig"
+  ]
+}
+```
+
+Later entries override earlier ones (merging `fig.config.ts`, `variables.ts`, aspect manifests, aspect tasks, and resources). In the examples above:
+
+- `~/code/wincent` is the public base repository.
+- `~/dd/wincent` is a private corporate overlay (work shell/Git/Docker/SSH/Homebrew/Pi config).
+- `~/code/wincent-private` holds shared private assets used on both personal and work machines (such as licensed fonts and private Raycast scripts).
+- `~/code/wincent-private/overlays/personal` is a sub-overlay enabled only on personal machines.
+- `~/code/fig` is optional; including it exposes Fig's `meta` integration-test aspect via `fig install meta`.
 
 On a fresh macOS machine, dotfiles runs before Homebrew, so the first pass may not yet have `op`, `age`, or an authenticated 1Password app:
 
