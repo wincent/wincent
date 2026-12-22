@@ -101,10 +101,95 @@ for (const command of ['create', 'reset'] as const) {
   });
 }
 
+const installSshKeyFunction = template.slice(
+  template.indexOf('install_ssh_key() {'),
+  template.indexOf('init_repo() {'),
+);
+
 test('a failed post-injection hook aborts creation before reporting readiness', (t) => {
   const {log, run} = fixture(t, true);
   const result = run('create');
   assert.equal(result.status, 27);
   assert.match(readFileSync(log, 'utf8'), /inject\nhook\n$/);
   assert.doesNotMatch(result.stdout, /is ready/);
+});
+
+test('install_ssh_key installs existing public keys reported by ssh -G', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'sb-ssh-key-'));
+  t.after(() => rmSync(root, {recursive: true, force: true}));
+  const hostHome = join(root, 'host');
+  const guestHome = join(root, 'guest');
+  mkdirSync(join(hostHome, '.ssh'), {recursive: true});
+  mkdirSync(guestHome, {recursive: true});
+  const ecdsaKey =
+    'ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTY= test@host';
+  const customKey = 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAITest custom@host';
+  writeFileSync(join(hostHome, '.ssh/id_ecdsa.pub'), `${ecdsaKey}\n`);
+  writeFileSync(join(hostHome, '.ssh/custom.pub'), customKey);
+
+  const runInstall = () =>
+    spawnSync('/bin/bash', [
+      '-c',
+      `set -euo pipefail
+${installSshKeyFunction}
+VM_USER=admin
+SSH_OPTS=()
+ssh() {
+  [[ "$1" == -G ]]
+  printf 'identityfile ~/.ssh/id_rsa\\n'
+  printf 'identityfile ~/.ssh/id_ecdsa\\n'
+  printf 'identityfile %s\\n' "$HOME/.ssh/custom.pub"
+  printf 'identityfile ~/.ssh/id_ed25519\\n'
+}
+sb_ssh_password() {
+  shift
+  (export HOME="$GUEST_HOME"; eval "$*")
+}
+install_ssh_key 127.0.0.1
+`,
+    ], {
+      encoding: 'utf8',
+      env: {HOME: hostHome, GUEST_HOME: guestHome, PATH: process.env.PATH},
+    });
+
+  const first = runInstall();
+  assert.equal(first.status, 0, first.stderr);
+  const authorized = join(guestHome, '.ssh/authorized_keys');
+  assert.equal(readFileSync(authorized, 'utf8'), `${ecdsaKey}\n${customKey}\n`);
+
+  // Rerunning deduplicates already-installed keys.
+  const second = runInstall();
+  assert.equal(second.status, 0, second.stderr);
+  assert.equal(readFileSync(authorized, 'utf8'), `${ecdsaKey}\n${customKey}\n`);
+});
+
+test('install_ssh_key warns when no configured public key exists', (t) => {
+  const hostHome = mkdtempSync(join(tmpdir(), 'sb-ssh-nokey-'));
+  t.after(() => rmSync(hostHome, {recursive: true, force: true}));
+
+  const result = spawnSync('/bin/bash', [
+    '-c',
+    `set -euo pipefail
+${installSshKeyFunction}
+VM_USER=admin
+SSH_OPTS=()
+ssh() {
+  printf 'identityfile ~/.ssh/id_ed25519\\n'
+}
+sb_ssh_password() {
+  echo "unexpected ssh call" >&2
+  exit 1
+}
+install_ssh_key 127.0.0.1
+`,
+  ], {
+    encoding: 'utf8',
+    env: {HOME: hostHome, PATH: process.env.PATH},
+  });
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(
+    result.stderr,
+    /Warning: no SSH public key found for admin@127\.0\.0\.1/,
+  );
 });

@@ -169,27 +169,55 @@ provision() {
     fi
 }
 
-# Allow public-key access for other tools such as nvim-open.
+# Allow public-key access for sb_ssh and other tools such as nvim-open.
 install_ssh_key() {
     local ip="$1"
-    local key="$HOME/.ssh/id_ed25519.pub"
-    if [ ! -f "$key" ]; then
-        echo "Warning: $key not found; nvim-open click-to-open will not work over ssh" >&2
+    local keys=()
+    local identity pub
+
+    while IFS= read -r identity; do
+        [ -z "$identity" ] && continue
+        if [[ "$identity" == "~/"* ]]; then
+            identity="$HOME/${identity#"~/"}"
+        elif [[ "$identity" != /* ]]; then
+            identity="$HOME/$identity"
+        fi
+        if [[ "$identity" == *.pub ]]; then
+            pub="$identity"
+        else
+            pub="${identity}.pub"
+        fi
+        if [ -f "$pub" ]; then
+            keys+=("$pub")
+        fi
+    done < <(ssh -G "${SSH_OPTS[@]+"${SSH_OPTS[@]}"}" "$VM_USER@$ip" | awk '/^identityfile / { sub(/^identityfile /, ""); print }')
+
+    if [ "${#keys[@]}" -eq 0 ]; then
+        echo "Warning: no SSH public key found for $VM_USER@$ip; passwordless SSH and nvim-open click-to-open will not work" >&2
         return 0
     fi
+
     echo "Installing SSH public key for passwordless auth..."
-    local pubkey
-    pubkey="$(<"$key")"
-    local quoted
-    quoted="$(printf '%q' "$pubkey")"
+    local pubkeys="" key
+    for key in "${keys[@]}"; do
+        pubkeys+="$(<"$key")"$'\n'
+    done
+
+    local remote_script
+    remote_script='
+set -eu
+mkdir -p "$HOME/.ssh" && chmod 700 "$HOME/.ssh"
+touch "$HOME/.ssh/authorized_keys" && chmod 600 "$HOME/.ssh/authorized_keys"
+while IFS= read -r key; do
+    [ -z "$key" ] && continue
+    grep -qxF "$key" "$HOME/.ssh/authorized_keys" || printf "%s\n" "$key" >> "$HOME/.ssh/authorized_keys"
+done
+'
     # Bootstrap: this is the operation that *installs* the key, so we use
     # password auth here. After this succeeds, every subsequent `sb_ssh` call
     # — here in `bootstrap_vm`, in `provision`, `init_repo`,
     # `setup_git_remote`, runtime `sb ssh`, etc. — uses key-based auth.
-    sb_ssh_password "$ip" "mkdir -p ~/.ssh && chmod 700 ~/.ssh && \
-                           touch ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys && \
-                           grep -qxF $quoted ~/.ssh/authorized_keys \
-                           || echo $quoted >> ~/.ssh/authorized_keys"
+    printf '%s' "$pubkeys" | sb_ssh_password "$ip" "sh -c $(printf '%q' "$remote_script")"
 }
 
 init_repo() {
