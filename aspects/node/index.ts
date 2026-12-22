@@ -1,6 +1,6 @@
 import * as process from 'node:process';
 
-import {command, file, path, skip, task} from '@wincent/fig';
+import {command, file, path, resource, skip, task} from '@wincent/fig';
 import {when} from '../../helpers.ts';
 
 const NODE_VERSION = '24.22.1';
@@ -30,7 +30,7 @@ task(`install Node.js v${NODE_VERSION}`, async () => {
 });
 
 task('install Pi', async () => {
-  await command(path.aspect.join('support/pi/install'), []);
+  await command(resource.support('pi/install'), []);
 });
 
 task('install global packages', async () => {

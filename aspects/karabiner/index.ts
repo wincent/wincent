@@ -75,14 +75,14 @@ task('write karabiner-sudoers', async () => {
 
 task('build `dry` executable', async () => {
   await command('make', [], {
-    chdir: path.aspect.join('support/dry'),
+    chdir: resource.support('dry'),
     creates: resource.support('dry/dry'),
   });
 });
 
 task('install `dry` executable', async () => {
   await command('make', ['install'], {
-    chdir: path.aspect.join('support/dry'),
+    chdir: resource.support('dry'),
     creates: path.home.join('bin/dry'),
   });
 });

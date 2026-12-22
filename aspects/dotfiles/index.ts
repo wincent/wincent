@@ -331,7 +331,7 @@ task('install glow.yml', when('darwin'), async () => {
   await file({
     force: true,
     path: '~/Library/Preferences/glow/glow.yml',
-    src: path.aspect.join('files/Library/Preferences/glow/glow.yml'),
+    src: resource.file('Library/Preferences/glow/glow.yml'),
     state: 'link',
   });
 });

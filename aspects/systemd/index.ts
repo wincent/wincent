@@ -1,4 +1,13 @@
-import {command, file, handler, path, skip, task, variable} from '@wincent/fig';
+import {
+  command,
+  file,
+  handler,
+  path,
+  resource,
+  skip,
+  task,
+  variable,
+} from '@wincent/fig';
 
 import {when} from '../../helpers.ts';
 
@@ -37,7 +46,7 @@ task(
       force: true,
       notify: ['systemd daemon-reload', 'enable pulseaudio-null-sink.service'],
       path: path.home.join(unit),
-      src: path.aspect.join('files', unit),
+      src: resource.file(unit),
       state: 'link',
     });
   },
@@ -52,7 +61,7 @@ task(
       force: true,
       notify: ['systemd daemon-reload', 'enable ssh-agent.service'],
       path: path.home.join(unit),
-      src: path.aspect.join('files', unit),
+      src: resource.file(unit),
       state: 'link',
     });
   },

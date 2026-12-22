@@ -1,4 +1,12 @@
-import {backup, command, file, path, task, variable} from '@wincent/fig';
+import {
+  backup,
+  command,
+  file,
+  path,
+  resource,
+  task,
+  variable,
+} from '@wincent/fig';
 
 import {when} from '../../helpers.ts';
 
@@ -22,7 +30,7 @@ task('create symlinks', when('wincent', 'arch'), async () => {
     await file({
       force: true,
       path: path.home.join(src),
-      src: path.aspect.join('files', src),
+      src: resource.file(src),
       state: 'link',
     });
   }

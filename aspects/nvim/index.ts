@@ -189,7 +189,7 @@ task('download spell files', async () => {
 });
 
 task('create spell file', async () => {
-  const spellfile = path.aspect.join('files/.config/nvim/spell/en.utf-8.add');
+  const spellfile = resource.file('.config/nvim/spell/en.utf-8.add');
 
   await command(
     'nvim',

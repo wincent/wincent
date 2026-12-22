@@ -4,7 +4,7 @@ import {
   file,
   handler,
   line,
-  path,
+  resource,
   task,
   variable,
 } from '@wincent/fig';
@@ -14,7 +14,7 @@ import {when} from '../../helpers.ts';
 task('copy /etc/pacman.conf', when('arch'), async () => {
   await file({
     path: '/etc/pacman.conf',
-    src: path.aspect.join('files', 'etc/pacman.conf'),
+    src: resource.file('etc/pacman.conf'),
     state: 'file',
     sudo: true,
   });
@@ -64,7 +64,7 @@ task('create suspend hook', when('arch'), async () => {
   await file({
     notify: 'enable suspend hook',
     path: '/etc/systemd/system/suspend@.service',
-    src: path.aspect.join('files', 'etc/systemd/system/suspend@.service'),
+    src: resource.file('etc/systemd/system/suspend@.service'),
     state: 'file',
     sudo: true,
   });
