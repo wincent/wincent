@@ -18,6 +18,7 @@ import {is, not, when} from '../../helpers.ts';
 import {readAtlassianMetadata} from './support/atlassian-metadata.ts';
 import {readProxyConfig} from './support/nono-proxy-config.ts';
 import {proxyEnvExports} from './support/nono-proxy.ts';
+import {toYAML} from './support/to-yaml.ts';
 
 variables(async ({hostHandle}) => {
   // Docker doesn't support "include" files, so roll our own by
@@ -29,6 +30,11 @@ variables(async ({hostHandle}) => {
   // Ditto for Pi.
   const piConfig = await mergePaths(
     ...resource.allFiles('.pi/agent/settings.json'),
+  );
+
+  // Ditto for Tasks (merged as JSON across overlays, serialized to YAML).
+  const tasksConfig = await mergePaths(
+    ...resource.allFiles('.config/tasks/config.json'),
   );
 
   // These are the personal dotfiles of Greg Hurrell, so only set up
@@ -49,6 +55,7 @@ variables(async ({hostHandle}) => {
   return {
     dockerConfig: JSON.stringify(dockerConfig, null, 2),
     piConfig: JSON.stringify(piConfig, null, 2),
+    tasksConfig: toYAML(tasksConfig),
     gitBranchPatterns,
     gitHostSpecificInclude: `host/${hostHandle}`,
     gitHubUsername,
@@ -74,6 +81,7 @@ task('make directories', async () => {
     recurse: true,
     state: 'directory',
   });
+  await file({force: true, path: '~/.config/tasks', state: 'directory'});
   await file({path: '~/.docker', state: 'directory'});
   await file({mode: '0700', path: '~/.gnupg', state: 'directory'});
   await file({path: '~/.mail', state: 'directory'});
@@ -287,6 +295,14 @@ task('install ~/.npmrc', async () => {
   await file({
     path: '~/.npmrc',
     src: resource.file('.npmrc'),
+    state: 'file',
+  });
+});
+
+task('install ~/.config/tasks/config.yml', async () => {
+  await file({
+    contents: variable.string('tasksConfig'),
+    path: '~/.config/tasks/config.yml',
     state: 'file',
   });
 });
