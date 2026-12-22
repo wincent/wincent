@@ -5,7 +5,7 @@
       ".XCompose",
       ".Xmodmap",
       ".Xresources",
-      ".cargo",
+      ".cargo/config.toml",
       ".config/alacritty",
       ".config/big-sur.jpg",
       ".config/chrome-flags.conf",
@@ -43,8 +43,7 @@
       ".screenrc",
       ".urlview",
       ".xinitrc",
-      ".zsh",
-      ".zshenv.d"
+      ".zsh"
     ],
     "templates": [
       ".config/clipper/clipper.json.erb",

@@ -74,6 +74,7 @@ variables(async ({hostHandle}) => {
 task('make directories', async () => {
   await file({path: '~/.backups', state: 'directory'});
   await file({path: '~/.bitcoin', state: 'directory'});
+  await file({force: true, path: '~/.cargo', state: 'directory'});
   await file({force: true, path: '~/.config/git', state: 'directory'});
   await file({path: '~/.config/git/host', state: 'directory'});
   await file({
@@ -85,6 +86,7 @@ task('make directories', async () => {
   await file({path: '~/.docker', state: 'directory'});
   await file({mode: '0700', path: '~/.gnupg', state: 'directory'});
   await file({path: '~/.mail', state: 'directory'});
+  await file({force: true, path: '~/.zshenv.d', state: 'directory'});
 });
 
 task('move originals to ~/.backups', async () => {
