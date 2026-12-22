@@ -25,7 +25,7 @@ const conditions = createConditions<ConditionName>({
   debian: () => attributes.distribution === 'debian',
   linux: () => attributes.platform === 'linux',
   personal: () => variable('profile') === 'personal',
-  vm: () => attributes.distribution === 'debian',
+  vm: () => variable('vm') === true,
   wincent: () => variable('identity') === 'wincent',
 });
 

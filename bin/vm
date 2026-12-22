@@ -110,7 +110,8 @@ cmd_create() {
     vm_ssh "git clone https://github.com/wincent/fig.git $VM_FIG_PATH"
   fi
 
-  log_info "Checking out and running bootstrap"
+  log_info "Configuring Fig VM overlay and running bootstrap"
+  vm_ssh "mkdir -p ~/.config/fig && printf '%s\n' '{\"overlays\":[\"~/code/wincent\",\"~/code/wincent/overlays/vm\"]}' > ~/.config/fig/config.json"
   vm_ssh "cd $VM_REPO_PATH && git checkout main && FIG_IDENTITY=wincent SUDO_ASKPASS=echo ./bootstrap"
 
   log_info "Cleaning up package cache"

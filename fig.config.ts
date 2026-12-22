@@ -39,15 +39,7 @@ export default {
       variables: {},
     },
     'linux.debian': {
-      aspects: [
-        'apt',
-        'locale',
-        'vm',
-        'dotfiles',
-        'node',
-        'shell',
-        'nvim',
-      ] as const,
+      aspects: ['apt', 'locale', 'dotfiles', 'node', 'shell', 'nvim'] as const,
       variables: {},
     },
   },

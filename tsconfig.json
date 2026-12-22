@@ -29,6 +29,8 @@
     "aspects/**/*.ts",
     "fig.config.ts",
     "helpers.ts",
+    "overlays/**/*.mts",
+    "overlays/**/*.ts",
     "support/**/*.ts",
     "variables.ts"
   ]

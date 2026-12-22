@@ -29,7 +29,7 @@ task('fill templates', async () => {
   for (const src of templates) {
     await template({
       path: path.home.join(src.strip('.erb')),
-      src: path.aspect.join('templates', src),
+      src: resource.template(src),
     });
   }
 });
@@ -41,24 +41,6 @@ task('configure sshd', async () => {
     src: resource.file('etc/ssh/sshd_config.d/sandbox.conf'),
     state: 'file',
     sudo: true,
-  });
-});
-
-task('install ~/.npmrc', async () => {
-  await file({
-    path: '~/.npmrc',
-    src: resource.file('.npmrc'),
-    state: 'file',
-  });
-});
-
-// Additional redundant copy here, so that things don't break when the
-// "dotfiles" aspect creates a symlink.
-task('install aspects/dotfiles/files/.npmrc', async () => {
-  await file({
-    path: path.root.join('aspects/dotfiles/files/.npmrc'),
-    src: resource.file('.npmrc'),
-    state: 'file',
   });
 });
 
@@ -123,7 +105,7 @@ task('build tmux', async () => {
     creates: '~/code/tmux/configure',
   });
 
-  // Don't pass "./configure" here because it will get noramlized to
+  // Don't pass "./configure" here because it will get normalized to
   // "configure" and fail; pass an absolute path instead.
   await command('~/code/tmux/configure', [], {
     chdir: '~/code/tmux',

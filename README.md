@@ -211,7 +211,8 @@ At the time of writing, these are the aspects, which you can expect to change ov
 | **sshd**         | Manages sshd.                                                                                                                                                                    | -     | ✅   | -      |
 | **systemd**      | Set up services that run from systemd                                                                                                                                            | -     | ✅   | -      |
 | **userscripts**  | Sets up userscripts for [Violentmonkey](https://violentmonkey.github.io), [ScriptCat](https://github.com/scriptscat/scriptcat), or [Tampermonkey](https://www.tampermonkey.net). | ✅    | -    | -      |
-| **vm**           | VM-specific set-up                                                                                                                                                               | -     | -    | ✅     |
+
+(VM-specific tweaks live in [`overlays/vm`](./overlays/vm/README.md).)
 
 #### Examples
 
