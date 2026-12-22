@@ -38,7 +38,7 @@ TO_COPY = [
   'Library/Keychains/*',
   'Sync/**/*.p12',
   'Sync/greg@hurrell.net/Corpus/*',
-  'Sync/greg.hurrell@datadoghq.com/worktree/Corpus/*',
+  'Sync/greg.hurrell@datadoghq.com/Corpus/*',
 ]
 
 TO_COPY.each do |src|

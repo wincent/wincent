@@ -254,7 +254,7 @@ For example, on a **personal** machine:
   "overlays": [
     "~/code/wincent",
     "~/code/wincent-private",
-    "~/code/wincent-private/overlays/personal",
+    "~/code/wincent/overlays/personal",
     "~/code/fig"
   ]
 }
@@ -278,7 +278,7 @@ Later entries override earlier ones (merging `fig.config.ts`, `variables.ts`, as
 - `~/code/wincent` is the public base repository.
 - `~/code/wincent-private` holds shared private assets used on both personal and work machines (such as licensed fonts and private Raycast scripts).
 - `~/dd/wincent` is a private corporate overlay (work shell/Git/Docker/SSH/Homebrew/Pi config), placed after `wincent-private` so work-specific overrides win on work machines.
-- `~/code/wincent-private/overlays/personal` is a sub-overlay enabled only on personal machines.
+- `~/code/wincent/overlays/personal` is a public sub-overlay enabled only on personal machines (see [`overlays/personal/README.md`](./overlays/personal/README.md)).
 - `~/code/fig` is optional; including it exposes Fig's `meta` integration-test aspect via `fig install meta`.
 
 On a fresh macOS machine, dotfiles runs before Homebrew, so the first pass may not yet have `op`, `age`, or an authenticated 1Password app:

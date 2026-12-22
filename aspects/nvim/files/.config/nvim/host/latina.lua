@@ -12,7 +12,7 @@ if has_corpus then
         referenceheader = 'References',
         transform = 'local',
       },
-      ['~/Sync/greg.hurrell@datadoghq.com/worktree/Corpus'] = {
+      ['~/Sync/greg.hurrell@datadoghq.com/Corpus'] = {
         autocommit = false,
         autoreference = 1,
         autotitle = 1,
