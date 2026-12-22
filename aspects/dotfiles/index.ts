@@ -319,3 +319,27 @@ task('install glow.yml', when('darwin'), async () => {
     state: 'link',
   });
 });
+
+task('install Raycast Script Commands', when('darwin'), async () => {
+  const destination = path.home.join('.config/Raycast/Script Commands');
+
+  await file({
+    path: destination,
+    recurse: true,
+    skip: '~',
+    state: 'directory',
+  });
+
+  for (const src of resource.files('.config/Raycast/Script Commands/*')) {
+    if (src.basename.toString() === '.DS_Store') {
+      continue;
+    }
+
+    await file({
+      force: true,
+      path: destination.join(src.basename),
+      src,
+      state: 'link',
+    });
+  }
+});

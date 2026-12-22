@@ -39,7 +39,6 @@
     // See: https://github.com/dprint/dprint-plugin-markdown/blob/main/src/configuration/types.rs
   },
   "excludes": [
-    "/aspects/dotfiles/files/.config/Raycast/extensions",
     "/aspects/dotfiles/files/.config/git/handles.json",
     "/aspects/dotfiles/files/.config/screenkey.json",
     "/aspects/dotfiles/files/.config/yazi/vendor",

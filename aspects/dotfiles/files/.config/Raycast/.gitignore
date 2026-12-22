@@ -1,5 +1,0 @@
-# Don't commit these; they have access tokens in them.
-aster-endpoint.json
-config.json
-
-/node-compile-cache
