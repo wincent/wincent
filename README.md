@@ -33,12 +33,12 @@
 - Conservative Vim configuration (very few overrides of core functionality; most changes are unobtrusive enhancements; some additional functionality exposed via `<Leader>` and `<LocalLeader>` mappings.
 - Relatively restrained Zsh config, Bash-like but with a few Zsh perks, such as right-side prompt, auto-cd hooks, command elapsed time printing and such.
 - Unified color-handling (across Kitty, Neovim, etc) via [tinted-theming/tinted-kitty](https://github.com/tinted-theming/tinted-kitty), [tinted-theming/tinted-shell](https://github.com/tinted-theming/tinted-shell), [tinted-theming/tinted-tmux](https://github.com/tinted-theming/tinted-tmux), [tinted-theming/tinted-vim](https://github.com/tinted-theming/tinted-vim), and [wincent/base16-nvim](https://github.com/wincent/base16-nvim).
-- Encrypted versioning of files with sensitive content (via [age](https://github.com/FiloSottile/age)).
+- Composable [Fig](https://github.com/wincent/fig) overlays for separating public, private, and corporate configuration (plus `wage` in `~/.zsh/bin/wage` for optional [age](https://github.com/FiloSottile/age) encryption in private overlays).
 - Comprehensive [Hammerspoon](http://www.hammerspoon.org/) [config](https://github.com/wincent/wincent/tree/main/aspects/dotfiles/files/.hammerspoon).
 
 ### Homebrew
 
-On macOS, [the "homebrew" aspect](https://github.com/wincent/wincent/tree/main/aspects/homebrew) installs [a bunch of useful software](https://github.com/wincent/wincent/blob/main/aspects/homebrew/templates/Brewfile.erb).
+On macOS, [the "homebrew" aspect](https://github.com/wincent/wincent/tree/main/aspects/homebrew) installs [a bunch of useful software](https://github.com/wincent/wincent/tree/main/aspects/homebrew/support).
 
 ### Keyboard customization
 
@@ -154,11 +154,14 @@ Development occurs on the `main` branch, but to avoid inconvenience for people w
 
 #### macOS
 
+Clone both this repository and [Fig](https://github.com/wincent/fig) (expected at `~/code/fig` by default, or override with `FIG_ROOT`):
+
 ```sh
-git clone https://github.com/wincent/wincent.git
+git clone https://github.com/wincent/fig.git ~/code/fig
+git clone https://github.com/wincent/wincent.git ~/code/wincent
 ```
 
-Note that locally, I'm actually using Jujutsu for version control, so I've "colocated" a `jj` repo on top of my Git clone with:
+Note that locally, I'm actually using Jujutsu for version control, so I've "colocated" a `jj` repo on top of my Git clones with:
 
 ```sh
 jj git init --colocate
@@ -169,7 +172,8 @@ jj git init --colocate
 ```sh
 sudo pacman -Syu
 sudo pacman -S git tmux
-git clone https://github.com/wincent/wincent.git
+git clone https://github.com/wincent/fig.git ~/code/fig
+git clone https://github.com/wincent/wincent.git ~/code/wincent
 ```
 
 - `git`: In order to clone the repo.
@@ -211,6 +215,8 @@ At the time of writing, these are the aspects, which you can expect to change ov
 
 #### Examples
 
+From `~/code/wincent` (bootstraps a local Node environment via [n](https://github.com/tj/n) and invokes [Fig](https://github.com/wincent/fig)):
+
 ```sh
 ./install dotfiles nvim     # Just install "dotfiles" and "nvim" stuff.
 ./install dotfiles          # Just install "dotfiles".
@@ -218,10 +224,16 @@ At the time of writing, these are the aspects, which you can expect to change ov
 ./install dotfiles --check  # Do a dry-run, showing what would be changed.
 ./install                   # Install everything.
 ./install ^homebrew         # Install everything except for the "homebrew" aspect.
+./install --no-overlays     # Ignore any overlays configured in ~/.config/fig/config.json.
 ./install --help            # Lists all aspects, descriptions, options.
 ```
 
-This sets up a local Node environment using [n](https://github.com/tj/n), and then uses [Fig](https://github.com/wincent/fig) to copy the dotfiles and configure the machine.
+Once `~/.zsh/bin` is on your `$PATH` and `~/.config/fig/config.json` lists your overlays, you can also run `fig install` from anywhere:
+
+```sh
+fig install --dry-run dotfiles
+fig install dotfiles nvim
+```
 
 **Note:** Given that `~/.config/git/config` is included with these dotfiles, any local modifications or overrides that you apply should be added to `~/.config/git/config.local` instead; for example:
 
@@ -230,77 +242,28 @@ git config --file ~/.config/git/config.local user.name "John Doe"
 git config --file ~/.config/git/config.local user.email johndoe@example.com
 ```
 
-### First install and private configuration
+### Overlays and private configuration
 
-A fresh clone from the public GitHub URL can be installed before any private configuration is available. On macOS, the dotfiles aspect runs before Homebrew, so the first pass may not yet have `op`, `age`, an authenticated 1Password app, or shell exports such as `OP_ACCOUNT`.
+This public repository contains no encrypted files or corporate-specific configuration. Machine-specific, private, and corporate additions live in separate [Fig](https://github.com/wincent/fig) overlay repositories selected per machine in `~/.config/fig/config.json`:
 
-1. Run `./install` and acknowledge the missing-private-file warnings as appropriate. Let Homebrew install the prerequisites; private integrations are not expected to work yet.
+```json
+{
+  "overlays": [
+    "~/code/wincent",
+    "~/code/wincent-private"
+  ]
+}
+```
+
+Later entries override earlier ones (merging `fig.config.ts`, `variables.ts`, aspect manifests, aspect tasks, and resources).
+
+On a fresh macOS machine, dotfiles runs before Homebrew, so the first pass may not yet have `op`, `age`, or an authenticated 1Password app:
+
+1. Run `./install` (or `./install --no-overlays` first) and let Homebrew install the prerequisites; private integrations such as 1Password-backed proxy routes are not expected to work yet.
 2. Open and sign in to 1Password, then enable **Integrate with 1Password CLI** in its Developer settings.
-3. Run `bin/decrypt` for the remaining encrypted dotfiles (see "Encrypted files" below for more details).
-4. Rerun `./install dotfiles` to install the now-available private configuration.
+3. Clone any private/corporate overlay repositories, list them in `~/.config/fig/config.json`, and decrypt any `wage`-encrypted files they contain (using `wage decrypt` via `~/.zsh/bin/wage`, backed by [age](https://github.com/FiloSottile/age) and the [1Password CLI](https://developer.1password.com/docs/cli/)). Note that the Neovim config includes an autocmd that automatically runs `wage encrypt` on save in any repository containing a `.wage.config`.
+4. Rerun `fig install` (or `./install dotfiles`) to apply the overlays and private configuration.
 5. Start a fresh shell/session to pick up updated exports. On macOS, the next `pi`, `pi-naked`, `cp-agent-proxy`, or `sb ssh` launch automatically starts a new `nono-proxy` generation whenever the installed profile or proxy state changes; existing sessions keep their old generation and sandbox until restarted. Use `nono-proxy status` to inspect running generations, `nono-proxy gc` to reap idle ones, and `nono-proxy stop` to tear them down immediately (for example, after rotating a secret value in place in 1Password).
-
-### Encrypted files
-
-There are some encrypted files in the repo. If you run `./install dotfiles` you will see a warning like this:
-
-```
-[notice]  Task: dotfiles | check encryption status
-[notice]  Changed: command `bin/crypt-status --porcelain`
-[warning] Encrypted files needing attention:
-
-diverged (plaintext does not match the ciphertext beside it):
-
-  ... (list of files)
-
-  Run `bin/decrypt <file>` to replace the plaintext with the committed
-  ciphertext, or `bin/encrypt <file>` to publish local plaintext edits.
-
-Continue anyway? [y/n]:
-```
-
-The files are grouped by state:
-
-- A plaintext that is missing (`encrypted`).
-- A plaintext that doesn't match the ciphertext beside it (`diverged`); and:
-- A ciphertext that can't be decrypted at all (`unreadable`).
-
-To decrypt these I use my [age](https://github.com/FiloSottile/age) key, which is read from 1Password at the point of use rather than kept on disk.
-
-To decrypt, I run `bin/decrypt`, which relies on the `age` executable and the [1Password CLI](https://developer.1password.com/docs/cli/) (ie. it won't work until after the first Homebrew run, or a `brew install age` and `brew install --cask 1password-cli`). Rather than signing in on the command line, I turn on ["Integrate with 1Password CLI"](https://developer.1password.com/docs/cli/app-integration/) under "Developer" in the desktop app's settings, which authorizes `op` biometrically on demand.
-
-The plaintext versions corresponding to these encrypted files are listed in `.gitignore`.
-
-In my Neovim config, I have an autocmd that runs `wage encrypt` automatically anytime I save a new version of the plaintext corresponding to an encrypted file, in any repo that has a `.wage.config`. Failures are reported rather than discarded. Committing the changes to the repo is done manually, as it would be for any other file.
-
-> [!IMPORTANT]
-> Working on two machines has some sharp edges, because a gitignored plaintext is invisible to version control: neither `git status` nor `jj st` will ever tell me that a plaintext has drifted from the ciphertext beside it.
->
-> `wage` covers the destructive half of that:
->
-> - `encrypt` decrypts the existing ciphertext first and skips the write when it already matches, so saving a file doesn't churn the ciphertext.
-> - If it _can't_ decrypt what's already there (unresolved conflict markers, or a recipient whose identity I don't hold), it refuses and exits non-zero instead of overwriting it; the Neovim autocmd surfaces that as an error.
-> - `decrypt` writes via a temporary file outside the worktree, so a failed decrypt leaves the plaintext untouched rather than truncated.
-> - `status` compares contents rather than merely checking for existence, so `bin/crypt-status --verbose` distinguishes "decrypted", "diverged" (plaintext doesn't match its ciphertext) and "unreadable".
->
-> Which leaves, in practice:
->
-> - **Pulling.** Run `bin/crypt-status --verbose`, then `bin/decrypt` (optionally naming specific paths). Nothing does this for me, and `encrypt` will happily overwrite a ciphertext it _can_ read, so editing and saving a file I pulled but never decrypted discards the pulled version (recoverable, given that the ciphertext was committed).
-> - **Pushing.** Nothing to do: the autocmd means my local changes are already in the ciphertext by the time I commit, and `bin/decrypt` reads the local ciphertext, so it can't undo them.
-> - **Both machines changing the same file.** The ciphertext conflicts and has to be resolved by hand. Saving can't paper over it (`encrypt` refuses), but seeing what happened means extracting both sides:
->
-> ```
-> KEY=$(op read --account my.1password.eu op://Private/age-key/secret-key)
-> git show :2:path.encrypted | age --decrypt -i <(printf '%s\n' "$KEY") > "$TMPDIR/ours"
-> git show :3:path.encrypted | age --decrypt -i <(printf '%s\n' "$KEY") > "$TMPDIR/theirs"
-> diff -u "$TMPDIR/ours" "$TMPDIR/theirs"
-> ```
->
-> With `jj`, `jj resolve --list` and `jj log -r 'conflicts()'` locate the conflict, and `jj file show -r <side> path.encrypted` stands in for `git show`.
->
-> To resolve: pick a side (`git checkout --ours path.encrypted`), `bin/decrypt path`, merge the other side into the plaintext by hand, and save. The autocmd re-encrypts, and the conflict is resolved.
-
-See [CONTRIBUTING](./CONTRIBUTING.md) for notes on adding new encrypted files, or rotating encryption keys.
 
 ### Running Neovim nightly
 
