@@ -10,6 +10,9 @@ import {
   variable,
 } from '@wincent/fig';
 
+import {is} from '../../../../helpers.ts';
+
+const STYLUA_VERSION = '2.7.0';
 const TMUX_VERSION = '3.6a';
 
 function prependPath(dir: string) {
@@ -76,6 +79,39 @@ task('install dprint', async () => {
     creates: '~/.dprint/bin/dprint',
   });
   prependPath('~/.dprint/bin');
+});
+
+task('install stylua', async () => {
+  const arch = is('arm64') ? 'aarch64' : 'x86_64';
+  const url =
+    `https://github.com/JohnnyMorganz/StyLua/releases/download/v${STYLUA_VERSION}/stylua-linux-${arch}.zip`;
+
+  await fetch({
+    dest: path.root.join('vendor/vm/stylua.zip'),
+    encoding: null,
+    url,
+  });
+
+  await command(
+    'unzip',
+    [
+      '-o',
+      path.root.join('vendor/vm/stylua.zip'),
+      '-d',
+      path.root.join('vendor/vm'),
+    ],
+    {
+      creates: path.root.join('vendor/vm/stylua'),
+    },
+  );
+
+  await file({
+    mode: '0755',
+    path: '/usr/local/bin/stylua',
+    src: path.root.join('vendor/vm/stylua'),
+    state: 'file',
+    sudo: true,
+  });
 });
 
 task('clone tmux', async () => {
