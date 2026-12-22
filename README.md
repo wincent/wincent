@@ -266,8 +266,8 @@ And on a **work** machine:
 {
   "overlays": [
     "~/code/wincent",
-    "~/dd/wincent",
     "~/code/wincent-private",
+    "~/dd/wincent",
     "~/code/fig"
   ]
 }
@@ -276,8 +276,8 @@ And on a **work** machine:
 Later entries override earlier ones (merging `fig.config.ts`, `variables.ts`, aspect manifests, aspect tasks, and resources). In the examples above:
 
 - `~/code/wincent` is the public base repository.
-- `~/dd/wincent` is a private corporate overlay (work shell/Git/Docker/SSH/Homebrew/Pi config).
 - `~/code/wincent-private` holds shared private assets used on both personal and work machines (such as licensed fonts and private Raycast scripts).
+- `~/dd/wincent` is a private corporate overlay (work shell/Git/Docker/SSH/Homebrew/Pi config), placed after `wincent-private` so work-specific overrides win on work machines.
 - `~/code/wincent-private/overlays/personal` is a sub-overlay enabled only on personal machines.
 - `~/code/fig` is optional; including it exposes Fig's `meta` integration-test aspect via `fig install meta`.
 
