@@ -167,7 +167,7 @@ cd ~/code/wincent
 aspects/node/support/pi/install
 ```
 
-If Node itself needs provisioning, use `./install node` instead. Do not execute provisioning from the agent sandbox or try to bypass its read-only `~/n` grant.
+If Node itself needs provisioning, use `fig install node` instead. Do not execute provisioning from the agent sandbox or try to bypass its read-only `~/n` grant.
 
 Explain the helper's behavior: it stages a copy of the manifest and lock in a temporary sibling directory, runs `npm ci --ignore-scripts --omit=dev --include=optional --min-release-age=7`, checks the pinned version, then replaces `~/n/pi` and updates `~/n/bin/pi`. Failed installation leaves the old runtime intact, but successful replacement retains no release history. Old global npm packages remain on disk; do not uninstall them as part of this workflow.
 

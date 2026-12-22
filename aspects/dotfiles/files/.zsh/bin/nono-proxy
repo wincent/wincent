@@ -216,7 +216,7 @@ def profile_inputs(env, *, native_edges=None):
     candidates = [config / 'profiles' / ('pi' + suffix) for suffix in ('.jsonc', '.json')]
     profile = next((path for path in candidates if path.is_file()), None)
     if profile is None:
-        raise Error('installed pi profile missing; run `./install dotfiles`')
+        raise Error('installed pi profile missing; run `fig install dotfiles`')
     return executable, profile, inherited_inputs(profile, config, executable, env, native_edges=native_edges)
 
 
@@ -245,11 +245,11 @@ def resolve_inputs(github_layer=None):
     env = host_environment()
     for name in ASSETS:
         if not (STATE / name).is_file():
-            raise Error('state missing; run `./install dotfiles`')
+            raise Error('state missing; run `fig install dotfiles`')
     try:
         command(['openssl', 'x509', '-in', str(STATE / 'ca.crt'), '-checkend', '0', '-noout'], env=env, cwd=Path.home())
     except Error:
-        raise Error('proxy CA missing, invalid, or expired; run `./install dotfiles`') from None
+        raise Error('proxy CA missing, invalid, or expired; run `fig install dotfiles`') from None
     executable, profile, (files, targets, aliases) = profile_inputs(env)
     if github_layer is not None:
         check_github_profile(files)
@@ -455,7 +455,7 @@ def start(inputs):
         env = host_environment()
         env['NONO_PROXY_PASS'] = assets['pass'].decode().strip()
         if not env['NONO_PROXY_PASS']:
-            raise Error('proxy password is empty; run `./install dotfiles`')
+            raise Error('proxy password is empty; run `fig install dotfiles`')
         with (directory / 'log').open('wb') as log:
             process = subprocess.Popen([
                 '/bin/sh', '-c', 'read -r ready || exit; exec "$@"', 'nono-startup-gate',
@@ -554,7 +554,7 @@ def select(identifier):
 def export_names(text):
     tokens = shlex.split(text)
     if len(tokens) % 2 or any(tokens[i] != 'export' for i in range(0, len(tokens), 2)):
-        raise Error('invalid generated environment exports; run `./install dotfiles`')
+        raise Error('invalid generated environment exports; run `fig install dotfiles`')
     names = {token.split('=', 1)[0] for token in tokens[1::2]}
     if any(not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', name) for name in names):
         raise Error('invalid generated environment variable name')
@@ -620,7 +620,7 @@ def main():
         parser.print_help()
         print('\nWrappers: acquire PID, then use --generation ID for every lookup.\n'
               'Manual start/env pins until stop. gc reaps unleased generations; stop interrupts clients.\n'
-              'Run ./install dotfiles to provision/update proxy state. Logs contain proxy credentials.')
+              'Run `fig install dotfiles` to provision/update proxy state. Logs contain proxy credentials.')
         return
     if args.guest_port is not None and not 1 <= args.guest_port <= 65535:
         raise Error('guest port must be between 1 and 65535')

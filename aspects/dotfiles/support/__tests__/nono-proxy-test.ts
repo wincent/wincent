@@ -209,7 +209,7 @@ test('host and guest exports share metadata and replace inherited credential val
   });
   assert.notEqual(missing.status, 0);
   assert.equal(missing.stdout, '');
-  assert.match(missing.stderr, /run `\.\/install dotfiles`/);
+  assert.match(missing.stderr, /run `fig install dotfiles`/);
 });
 
 test('the rendered profile exports fixture metadata and a placeholder without sandbox paths', () => {

@@ -215,24 +215,25 @@ At the time of writing, these are the aspects, which you can expect to change ov
 
 #### Examples
 
-From `~/code/wincent` (bootstraps a local Node environment via [n](https://github.com/tj/n) and invokes [Fig](https://github.com/wincent/fig)):
+On a brand-new machine (before `node` and `fig` are on `$PATH`, and before vendored dependencies have been seeded), run `./bootstrap` from `~/code/wincent` once:
 
 ```sh
-./install dotfiles nvim     # Just install "dotfiles" and "nvim" stuff.
-./install dotfiles          # Just install "dotfiles".
-./install dotfiles --step   # Prompt for confirmation at each step.
-./install dotfiles --check  # Do a dry-run, showing what would be changed.
-./install                   # Install everything.
-./install ^homebrew         # Install everything except for the "homebrew" aspect.
-./install --no-overlays     # Ignore any overlays configured in ~/.config/fig/config.json.
-./install --help            # Lists all aspects, descriptions, options.
+./bootstrap                 # Bootstrap Node, Fig, deps, and install everything.
+./bootstrap --no-overlays   # Same, ignoring ~/.config/fig/config.json.
+./bootstrap dotfiles nvim   # Bootstrap and install only specific aspects.
 ```
 
-Once `~/.zsh/bin` is on your `$PATH` and `~/.config/fig/config.json` lists your overlays, you can also run `fig install` from anywhere:
+Once `~/.zsh/bin` is on your `$PATH` and `~/.config/fig/config.json` lists your overlays, use `fig install` from anywhere for day-to-day runs:
 
 ```sh
-fig install --dry-run dotfiles
-fig install dotfiles nvim
+fig install dotfiles nvim     # Just install "dotfiles" and "nvim" stuff.
+fig install dotfiles          # Just install "dotfiles".
+fig install dotfiles --step   # Prompt for confirmation at each step.
+fig install dotfiles --check  # Do a dry-run, showing what would be changed.
+fig install                   # Install everything.
+fig install ^homebrew         # Install everything except for the "homebrew" aspect.
+fig install --no-overlays     # Ignore any overlays configured in ~/.config/fig/config.json.
+fig install --help            # Lists all aspects, descriptions, options.
 ```
 
 **Note:** Given that `~/.config/git/config` is included with these dotfiles, any local modifications or overrides that you apply should be added to `~/.config/git/config.local` instead; for example:
@@ -259,10 +260,10 @@ Later entries override earlier ones (merging `fig.config.ts`, `variables.ts`, as
 
 On a fresh macOS machine, dotfiles runs before Homebrew, so the first pass may not yet have `op`, `age`, or an authenticated 1Password app:
 
-1. Run `./install` (or `./install --no-overlays` first) and let Homebrew install the prerequisites; private integrations such as 1Password-backed proxy routes are not expected to work yet.
+1. Run `./bootstrap` (or `./bootstrap --no-overlays` first) and let Homebrew install the prerequisites; private integrations such as 1Password-backed proxy routes are not expected to work yet.
 2. Open and sign in to 1Password, then enable **Integrate with 1Password CLI** in its Developer settings.
 3. Clone any private/corporate overlay repositories, list them in `~/.config/fig/config.json`, and decrypt any `wage`-encrypted files they contain (using `wage decrypt` via `~/.zsh/bin/wage`, backed by [age](https://github.com/FiloSottile/age) and the [1Password CLI](https://developer.1password.com/docs/cli/)). Note that the Neovim config includes an autocmd that automatically runs `wage encrypt` on save in any repository containing a `.wage.config`.
-4. Rerun `fig install` (or `./install dotfiles`) to apply the overlays and private configuration.
+4. Rerun `fig install` (or `fig install dotfiles`) to apply the overlays and private configuration.
 5. Start a fresh shell/session to pick up updated exports. On macOS, the next `pi`, `pi-naked`, `cp-agent-proxy`, or `sb ssh` launch automatically starts a new `nono-proxy` generation whenever the installed profile or proxy state changes; existing sessions keep their old generation and sandbox until restarted. Use `nono-proxy status` to inspect running generations, `nono-proxy gc` to reap idle ones, and `nono-proxy stop` to tear them down immediately (for example, after rotating a secret value in place in 1Password).
 
 ### Running Neovim nightly
@@ -281,28 +282,28 @@ rm nvim-macos-arm64.tar.gz
 
 #### General troubleshooting
 
-There are a few useful `./install` options:
+There are a few useful `fig install` options:
 
 ```sh
 # Run in "check" (dry-run) mode.
-./install --check
+fig install --check
 
 # Show debugging information during the run.
-./install --debug
+fig install --debug
 
 # Confirm each task before running it (--step), and begin
 # execution from a specific task (--start-at-task) in a
 # specific aspect ("dotfiles").
-./install --step --start='make directories' dotfiles
+fig install --step --start='make directories' dotfiles
 ```
 
-#### `./install` hangs on the first run
+#### `./bootstrap` or `fig install` hangs on the first run
 
-If running on a brand new OS install where you have never used `sudo` before, `./install` may appear to hang after requesting your password. This is because `sudo` may show a "lecture"[^lecture] on first run that requires you to respond to a prompt. When running in the context of `./install`, you never see this prompt, because `sudo` is running in a subprocess, which causes the run to hang.
+If running on a brand new OS install where you have never used `sudo` before, `./bootstrap` (or `fig install`) may appear to hang after requesting your password. This is because `sudo` may show a "lecture"[^lecture] on first run that requires you to respond to a prompt. When running in the context of Fig, you never see this prompt, because `sudo` is running in a subprocess, which causes the run to hang.
 
 [^lecture]: See `man sudoers`.
 
-To avoid this, one time only, run `sudo -v` before running `./install`.
+To avoid this, one time only, run `sudo -v` before running `./bootstrap`.
 
 #### Neovim reports treesitter errors
 

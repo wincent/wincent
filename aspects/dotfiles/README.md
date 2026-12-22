@@ -24,11 +24,11 @@ Before starting nono, `pi` creates `$TMPDIR/pi-sockets`, checks that it is an ow
 
 The Pi profile exports `PI_SUBAGENT_SOCKET_ROOT=$TMPDIR/pi-sockets` and grants `filesystem.unix_socket_subtree_bind` for that subtree (plus a separate scratch root for test fixtures below). The subagent extension must allocate a short, private per-task directory beneath this root and pass the complete socket path to its child via `PI_SUBAGENT_SOCKET_PATH`. `PI_SUBAGENT_BUS_DIR` continues to identify the existing task artifact directory; logs and reports stay under `XDG_STATE_HOME`. The extension owns per-task socket cleanup, not deletion of the shared root. This separates short-lived IPC from retained artifacts and avoids macOS Unix-socket path-length limits without granting socket access throughout the temporary directory.
 
-Run `./install dotfiles`, validate with `nono profile validate pi`, and start a new session using `pi` to activate the policy. This requires the corresponding socket-location support in the subagent extension; the policy alone does not fix extensions that still bind sockets beside their task logs.
+Run `fig install dotfiles`, validate with `nono profile validate pi`, and start a new session using `pi` to activate the policy. This requires the corresponding socket-location support in the subagent extension; the policy alone does not fix extensions that still bind sockets beside their task logs.
 
 ## Socket scratch directory in nono
 
-`./install dotfiles` pre-creates `~/.local/run/nono-pi` (mode `0700`), and the Pi sandbox profile exports `SOCKET_TMPDIR=$HOME/.local/run/nono-pi` with read-write (`filesystem.allow`) and `filesystem.unix_socket_subtree_bind` grants scoped strictly to that directory. This gives sandboxed test suites (such as disposable `gpg-agent` fixtures) a short-path Unix-socket root that stays well under macOS's 104-byte `sockaddr_un.sun_path` limit, avoids widening `/tmp` or `~/.local`, and remains isolated from Pi's `$TMPDIR/pi-sockets` subagent IPC bus. Run `./install dotfiles`, validate with `nono profile validate pi`, and start a new `pi` session to activate it.
+`fig install dotfiles` pre-creates `~/.local/run/nono-pi` (mode `0700`), and the Pi sandbox profile exports `SOCKET_TMPDIR=$HOME/.local/run/nono-pi` with read-write (`filesystem.allow`) and `filesystem.unix_socket_subtree_bind` grants scoped strictly to that directory. This gives sandboxed test suites (such as disposable `gpg-agent` fixtures) a short-path Unix-socket root that stays well under macOS's 104-byte `sockaddr_un.sun_path` limit, avoids widening `/tmp` or `~/.local`, and remains isolated from Pi's `$TMPDIR/pi-sockets` subagent IPC bus. Run `fig install dotfiles`, validate with `nono profile validate pi`, and start a new `pi` session to activate it.
 
 ## Mistral OCR proxy route
 
@@ -36,7 +36,7 @@ The Pi profile includes the built-in `mistral_ocr` route for the OCR extension i
 
 Before activating the updated profile, provision `op://CLI/mistral-api-key/credential` in a trusted host environment. The key stays in the host-side proxy; host/VM client exports contain only `MISTRAL_API_KEY=proxied`. If you previously copied the extension's example `credentials.mistral_ocr` entry into `NONO_PROXY_CONFIG`, remove that duplicate because built-in route names are reserved. These dotfiles replace the extension guide's private-route setup step.
 
-Run `./install dotfiles` from a trusted host shell, validate with `nono profile validate pi`, and start a new proxy-enabled Pi session. Existing sessions keep their previous proxy generation; `/reload` alone does not update its policy. The route is now part of the default profile, so provision the referenced key on each host that uses it. The extension still requires approval for each paid upload and sends the entire PDF even when processing selected pages. The proxy protects the key and endpoint policy, not the extension's per-document approval or spending limits against an agent with shell access.
+Run `fig install dotfiles` from a trusted host shell, validate with `nono profile validate pi`, and start a new proxy-enabled Pi session. Existing sessions keep their previous proxy generation; `/reload` alone does not update its policy. The route is now part of the default profile, so provision the referenced key on each host that uses it. The extension still requires approval for each paid upload and sends the entire PDF even when processing selected pages. The proxy protects the key and endpoint policy, not the extension's per-document approval or spending limits against an agent with shell access.
 
 ## GitHub checkout access
 
@@ -55,7 +55,7 @@ The Pi nono profile can include private credential routes without putting servic
 
 The file uses nono's configuration fields directly. Store credential references and capture commands, not actual secrets. Whole-string `$NAME` values are replaced with inherited environment variables at install time, including strings in command argument arrays; there is no shell evaluation or recursive expansion. Missing referenced variables and malformed configuration fail installation without dumping the private file.
 
-If the export or file is absent, the additional routes are omitted. On a new machine, load the private configuration and rerun `./install dotfiles` when ready. Installation renders the profile with mode `0600` and derives phantom environment exports from the resulting routes, including for VM clients. Validate with `nono profile validate pi`; start a new session to pick up profile changes. The wrappers select a matching proxy generation automatically.
+If the export or file is absent, the additional routes are omitted. On a new machine, load the private configuration and rerun `fig install dotfiles` when ready. Installation renders the profile with mode `0600` and derives phantom environment exports from the resulting routes, including for VM clients. Validate with `nono profile validate pi`; start a new session to pick up profile changes. The wrappers select a matching proxy generation automatically.
 
 ## Proxy lifecycle
 

@@ -12,7 +12,7 @@ Clone any dependency that is not yet present under .cache/repos, and
 stop. Dependencies that are already cloned are left alone, whatever
 state they are in.
 
-This is what \`./install\` runs to populate a fresh checkout's cache.
+This is what \`./bootstrap\` runs to populate a fresh checkout's cache.
 Unlike \`bin/deps sync --with-lockfile\`, it does not check out pinned
 commits or touch the worktree.
 

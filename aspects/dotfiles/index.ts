@@ -232,7 +232,7 @@ task(
     if (result.status !== 'available') {
       await log.warn(
         `Atlassian metadata ${result.status}; configure 1Password CLI and the ` +
-          'CLI/atlassian-api-key site/email fields, then rerun ./install dotfiles. ' +
+          'CLI/atlassian-api-key site/email fields, then rerun `fig install dotfiles`. ' +
           'Dry runs and VMs do not query 1Password.',
       );
     }

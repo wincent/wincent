@@ -311,7 +311,7 @@ setup_nono_proxy_for_vm() {
     }
     SB_NONO_PROXY_GENERATION="$generation"
     ca="$(nono-proxy --generation "$generation" ca)" || {
-        echo "sb: nono-proxy CA missing; run ./install dotfiles" >&2
+        echo "sb: nono-proxy CA missing; run \`fig install dotfiles\`" >&2
         return 1
     }
     port="$(nono-proxy --generation "$generation" port)" || {

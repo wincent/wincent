@@ -18,7 +18,7 @@ bin/brew-bundle-dump
 jj diff
 
 # Confirm the task works by running it.
-./install homebrew --start orion --step
+fig install homebrew --start orion --step
 ```
 
 ## Regenerating the common, personal, and work task lists

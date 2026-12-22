@@ -69,7 +69,7 @@
     "allow": [
       // Persistent sandbox-only caches, runtime sockets, and state (isolated
       // from host "~/.cache", "~/.local/run", and "~/.local/state").
-      // Pre-created by ./install dotfiles because nono skips absent directories
+      // Pre-created by `fig install dotfiles` because nono skips absent directories
       // in `filesystem.allow`.
       "~/.cache/nono-pi",
       "~/.local/run/nono-pi",
@@ -79,7 +79,7 @@
       // unsandboxed `sessions`/`subagent-sessions` — except the shared
       // `dev.wincent.tasks` subtree used by `tasks run` (`--session`).
       // Installed Pi configuration is copied out of the checkout by
-      // ./install dotfiles.
+      // `fig install dotfiles`.
       "~/.pi/agent/nono-sessions",
       "~/.pi/agent/nono-subagent-sessions",
       "~/.pi/agent/sessions/dev.wincent.tasks",

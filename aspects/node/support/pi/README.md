@@ -11,7 +11,7 @@ The initial lock preserves the already-installed Pi 1.0.0 tree, taken from its p
 From the dotfiles repo root, outside the agent sandbox:
 
 ```sh
-./install node
+fig install node
 
 # Or, when Node is already provisioned:
 aspects/node/support/pi/install

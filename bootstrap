@@ -14,8 +14,8 @@ if [ ! -f "$FIG_ROOT/src/main.mts" ] && [ -f "$REPO_ROOT/../fig/src/main.mts" ];
 fi
 
 if [ ! -f "$FIG_ROOT/src/main.mts" ]; then
-  log_error "Could not locate Fig under $FIG_ROOT (clone https://github.com/wincent/fig or set FIG_ROOT)"
-  exit 1
+  log_info "Cloning Fig into $FIG_ROOT"
+  git clone https://github.com/wincent/fig.git "$FIG_ROOT"
 fi
 
 bin/prepare
