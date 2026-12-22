@@ -526,6 +526,7 @@ local overrides = {
   config .. '/host/' .. hostname .. '.lua',
   config .. '/init-local.vim',
   config .. '/init-local.lua',
+  vim.fn.expand('~/.config/nvim-local/init.lua'),
 }
 for _, override in ipairs(overrides) do
   if vim.fn.filereadable(override) == 1 then

@@ -103,7 +103,7 @@ task('create symlinks', async () => {
     await file({
       force: true,
       path: path.home.join(src),
-      src: path.aspect.join('files', src),
+      src: resource.file(src),
       state: 'link',
     });
   }

@@ -6,10 +6,11 @@ task('set up hostname', when('arch'), async () => {
   // Note that "hostname" is the variable configured in the aspect.json, which
   // overwrites the "hostname" that comes in from the Attributes class (via
   // Node's `os.hostname()`).
-  const hostname = variable.string('hostname');
+  const hostname = variable.string('hostname', '');
   const result = await command('hostname', []);
 
   if (
+    hostname &&
     variable('identity') === 'wincent' &&
     result!.stdout.trim() !== hostname
   ) {

@@ -53,7 +53,7 @@ export default {
   },
   profiles: {
     personal: {
-      pattern: '/^(?:latina|huertas)(?:\\b|$)/i',
+      pattern: '/^latina(?:\\b|$)/i',
       variables: {},
     },
   },

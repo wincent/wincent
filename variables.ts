@@ -12,9 +12,9 @@ let hostnameWarningIssued = false;
 const variables = {
   /**
    * Because a hostname might have random junk at the end of it (eg.
-   * "huertas.local" or "latina.lan") or potentially be mixed case, set
+   * "latina.local" or "latina.lan") or potentially be mixed case, set
    * a variable as a convenient shorthand containing a normalized host
-   * "handle" (eg. "huertas", "latina").
+   * "handle" (eg. "latina").
    */
   get hostHandle(): string {
     const hostname = attributes.hostname;
