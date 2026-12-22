@@ -72,6 +72,10 @@ jobs:
         node-version: [24.22.1]
     steps:
       - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: wincent/fig
+          path: .fig
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v7.2.0
         with:
@@ -79,6 +83,8 @@ jobs:
       - name: bin/npm clean-install
         run: bin/npm clean-install
       - name: bin/prepare
+        env:
+          FIG_ROOT: ${{ github.workspace }}/.fig
         run: bin/prepare
       - name: bin/test
         run: bin/test

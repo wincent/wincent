@@ -8,10 +8,20 @@ cd "$REPO_ROOT"
 
 source bin/common
 
+FIG_ROOT="${FIG_ROOT:-$HOME/code/fig}"
+if [ ! -f "$FIG_ROOT/src/main.mts" ] && [ -f "$REPO_ROOT/../fig/src/main.mts" ]; then
+  FIG_ROOT="$(cd "$REPO_ROOT/../fig" && pwd)"
+fi
+
+if [ ! -f "$FIG_ROOT/src/main.mts" ]; then
+  log_error "Could not locate Fig under $FIG_ROOT (clone https://github.com/wincent/fig or set FIG_ROOT)"
+  exit 1
+fi
+
 bin/prepare
 
 bin/deps seed
 
 log_info "Running Fig"
 
-bin/node fig/main.mts "$@"
+bin/node "$FIG_ROOT/src/main.mts" install "$@"

@@ -8,15 +8,25 @@ cd "$REPO_ROOT"
 
 source bin/common
 
+FIG_ROOT="${FIG_ROOT:-$HOME/code/fig}"
+if [ ! -f "$FIG_ROOT/package.json" ] && [ -f "$REPO_ROOT/../fig/package.json" ]; then
+  FIG_ROOT="$(cd "$REPO_ROOT/../fig" && pwd)"
+fi
+
+if [ ! -f "$FIG_ROOT/package.json" ]; then
+  log_error "Could not locate @wincent/fig under $FIG_ROOT (clone https://github.com/wincent/fig or set FIG_ROOT)"
+  exit 1
+fi
+
 log_info "Installing TypeScript"
 
 bin/npm install > /dev/null
 
+# Link local `@wincent/fig` checkout for `node --test`, `tsc`, and editor LSPs:
+rm -f node_modules/fig
+mkdir -p node_modules/@wincent
+ln -fns "$FIG_ROOT" node_modules/@wincent/fig
+
 log_info "Checking TypeScript source"
 
 bin/tsc --isolatedDeclarations
-
-# Link local `@wincent/fig` package for `node --test`, `tsc`, and editor LSPs:
-rm -f node_modules/fig
-mkdir -p node_modules/@wincent
-ln -fns ../../fig node_modules/@wincent/fig

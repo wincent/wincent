@@ -2,7 +2,6 @@ export default {
   platforms: {
     'darwin': {
       aspects: [
-        'meta',
         'backup',
         'dotfiles',
         'homebrew',
@@ -24,7 +23,6 @@ export default {
     },
     'linux': {
       aspects: [
-        'meta',
         'dotfiles',
         'locale',
         'pacman',
@@ -42,7 +40,6 @@ export default {
     },
     'linux.debian': {
       aspects: [
-        'meta',
         'apt',
         'locale',
         'vm',

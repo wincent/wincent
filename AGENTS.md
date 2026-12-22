@@ -1,6 +1,6 @@
 # wincent/wincent
 
-This dotfiles and system configuration repo uses Fig, a TypeScript configuration framework in [`fig/`](fig/). Configuration is organized into [`aspects/`](aspects/), such as `dotfiles`, `nvim`, and `homebrew`.
+This dotfiles and system configuration repo uses [Fig](https://github.com/wincent/fig), a standalone TypeScript configuration framework (`@wincent/fig`). Configuration is organized into [`aspects/`](aspects/), such as `dotfiles`, `nvim`, and `homebrew`.
 
 ## Checks
 

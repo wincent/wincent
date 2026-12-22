@@ -11,7 +11,7 @@
 ![screenshot](https://raw.githubusercontent.com/wincent/wincent/media/screenshot.png)
 
 - Target platforms: macOS and Linux (see [Platform status](#platform-status) below).
-- Set-up method: ~~Beautiful and intricate snowflake~~ an incredibly over-engineered custom configuration framework called [Fig](./fig/README.md).
+- Set-up method: ~~Beautiful and intricate snowflake~~ an incredibly over-engineered custom configuration framework called [Fig](https://github.com/wincent/fig).
 - Visible in the screenshot:
   - [The "bright"](https://github.com/tinted-theming/schemes/blob/spec-0.11/base16/bright.yaml) color scheme (see [screenshots of other colorschemes](https://github.com/wincent/wincent/blob/media/colorschemes/README.md)).
   - [MonoLisa](https://www.monolisa.dev) font.
@@ -198,7 +198,6 @@ At the time of writing, these are the aspects, which you can expect to change ov
 | **karabiner**    | Configures Karabiner-Elements (keyboard customization).                                                                                                                          | ✅    | -    | -      |
 | **launchd**      | Configures launchd                                                                                                                                                               | ✅    | -    | -      |
 | **locale**       | Sets up /etc/locale.conf                                                                                                                                                         | -     | ✅   | ✅     |
-| **meta**         | Tests the configuration framework                                                                                                                                                | ✅    | ✅   | ✅     |
 | **node**         | Installs Node.js                                                                                                                                                                 | ✅    | ✅   | -      |
 | **nvim**         | Configures Neovim and Vim                                                                                                                                                        | ✅    | ✅   | ✅     |
 | **pacman**       | Installs packages via the Pacman package manager                                                                                                                                 | -     | ✅   | -      |
@@ -222,7 +221,7 @@ At the time of writing, these are the aspects, which you can expect to change ov
 ./install --help            # Lists all aspects, descriptions, options.
 ```
 
-This sets up a local Node environment using [n](https://github.com/tj/n), and then uses [Fig](./fig/README.md) to copy the dotfiles and configure the machine.
+This sets up a local Node environment using [n](https://github.com/tj/n), and then uses [Fig](https://github.com/wincent/fig) to copy the dotfiles and configure the machine.
 
 **Note:** Given that `~/.config/git/config` is included with these dotfiles, any local modifications or overrides that you apply should be added to `~/.config/git/config.local` instead; for example:
 

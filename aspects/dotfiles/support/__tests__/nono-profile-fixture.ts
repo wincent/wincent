@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 
-import {compile, fill} from '../../../../fig/template.ts';
+import {compile, fill} from '@wincent/fig';
 import type {AtlassianMetadata} from '../atlassian-metadata.ts';
 import type {ProxyConfig} from '../nono-proxy-config.ts';
 

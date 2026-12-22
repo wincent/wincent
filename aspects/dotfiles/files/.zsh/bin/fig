@@ -1,0 +1,13 @@
+#!/bin/sh
+
+set -e
+
+FIG_ROOT="${FIG_ROOT:-$HOME/code/fig}"
+
+if [ ! -f "$FIG_ROOT/src/main.mts" ]; then
+  echo "fig: could not locate Fig under $FIG_ROOT" >&2
+  echo "  Clone https://github.com/wincent/fig into $FIG_ROOT (or set FIG_ROOT)." >&2
+  exit 1
+fi
+
+exec "$FIG_ROOT/bin/fig" "$@"
