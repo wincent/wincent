@@ -167,8 +167,14 @@ export default async function file({
 
   if (state === 'directory') {
     if (diff.state === 'directory') {
-      // TODO: if force in effect, that means we have to remove file/link
-      // first.
+      if (diff.force) {
+        const removeResult = mutate && (await rm(target, {sudo}));
+
+        if (removeResult instanceof Error) {
+          throw removeResult;
+        }
+      }
+
       const result = mutate && (await mkdir(target, {mode, sudo}));
 
       if (result instanceof Error) {
