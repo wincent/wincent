@@ -299,6 +299,42 @@ test('the Mistral OCR route restricts operations and exports only a phantom cred
   }
 });
 
+test('the Imgflip route restricts operations and exports only a phantom credential', () => {
+  for (const text of [renderFixtureProfile(), renderFixtureProfile(null)]) {
+    const source = JSON.parse(stripJsoncLineComments(text));
+    assert.equal(
+      source.network.credentials.filter((name: string) =>
+        name === 'imgflip_api_key'
+      )
+        .length,
+      1,
+    );
+    assert.deepEqual(source.network.custom_credentials.imgflip_api_key, {
+      upstream: 'https://api.imgflip.com',
+      credential_key: 'op://CLI/imgflip-api-key/credential',
+      inject_header: 'Authorization',
+      credential_format: 'Bearer {}',
+      env_var: 'IMGFLIP_API_KEY',
+      endpoint_policy: {
+        default: {decision: 'deny'},
+        allow: [
+          {method: 'GET', path: '/get_memes'},
+          {method: 'POST', path: '/caption_image'},
+        ],
+      },
+    });
+    const exports = proxyEnvExports(text);
+    assert.equal(
+      exports.phantoms.split('\n').filter((line) =>
+        line === 'export IMGFLIP_API_KEY=proxied'
+      ).length,
+      1,
+    );
+    assert.doesNotMatch(exports.shared, /IMGFLIP/);
+    assert.doesNotMatch(exports.phantoms, /op:\/\//);
+  }
+});
+
 test('guest bundle script combines native roots and proxy CA atomically and without accumulation', (t) => {
   const {home} = fixture(t);
   const script = sb.match(/<<'CA_BUNDLE'\n([\s\S]*?)\nCA_BUNDLE\n/)?.[1];
