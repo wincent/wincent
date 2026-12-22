@@ -28,7 +28,7 @@ task('install ~/.ssh/config', when('wincent'), async () => {
   const decrypted = await isDecrypted(src);
 
   if (!decrypted) {
-    await log.warn(`"${src}" does not exist; run "bin/decrypt"`);
+    await log.warn(`"${src}" does not exist (expected from a private overlay)`);
   } else {
     await template({
       mode: '0600',
