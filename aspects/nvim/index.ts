@@ -138,7 +138,7 @@ task('install Command-T (Lua)', async () => {
     state: 'file',
   });
 
-  await command('mv', ['-f', tmp, dest], {raw: true});
+  await command('mv', ['-f', tmp, dest]);
 });
 
 // We'll try several mirrors for each file because historically they've been
