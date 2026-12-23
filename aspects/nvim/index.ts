@@ -127,12 +127,18 @@ task('install Command-T (Lua)', async () => {
   const dest = path.aspect.join(
     'files/.config/nvim/pack/bundle/opt/command-t/lua/wincent/commandt/lib/commandt.so',
   );
+  const tmp = path(`${dest}.tmp`);
 
+  // Copy to a temporary path and rename into place: overwriting a Mach-O
+  // shared library in place can leave macOS code-signing/AMFI state stale,
+  // causing processes that dlopen it to be SIGKILLed.
   await file({
-    path: dest,
+    path: tmp,
     src,
     state: 'file',
   });
+
+  await command('mv', ['-f', tmp, dest], {raw: true});
 });
 
 // We'll try several mirrors for each file because historically they've been
