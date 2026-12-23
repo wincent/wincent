@@ -342,6 +342,7 @@ task('install Raycast Script Commands', when('darwin'), async () => {
   const destination = path.home.join('.config/Raycast/Script Commands');
 
   await file({
+    force: true,
     path: destination,
     recurse: true,
     skip: '~',
