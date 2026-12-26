@@ -14,9 +14,14 @@ tmux new-session -d -s $SESSION -n vim -x $(tput cols) -y $(tput lines)
 tmux split-window -t $SESSION:vim -h
 tmux send-keys -t $SESSION:vim.left "vim -c CommandT" Enter
 
-# 2. Secondary window.
+# 2. Private overlay.
+if [ -d ../wincent-private ]; then
+  tmux new-window -t $SESSION -n private -c ../wincent-private -d
+fi
+
+# 3. Corporate overlay.
 if [ -d "$DATADOG_ROOT/wincent" ]; then
-  tmux new-window -t $SESSION -n ddoghq -c "$DATADOG_ROOT/wincent" -d
+  tmux new-window -t $SESSION -n dd -c "$DATADOG_ROOT/wincent" -d
 fi
 
 # Give shell time to init and draw prompt.
