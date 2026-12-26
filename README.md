@@ -33,7 +33,7 @@
 - Conservative Vim configuration (very few overrides of core functionality; most changes are unobtrusive enhancements; some additional functionality exposed via `<Leader>` and `<LocalLeader>` mappings.
 - Relatively restrained Zsh config, Bash-like but with a few Zsh perks, such as right-side prompt, auto-cd hooks, command elapsed time printing and such.
 - Unified color-handling (across Kitty, Neovim, etc) via [tinted-theming/tinted-kitty](https://github.com/tinted-theming/tinted-kitty), [tinted-theming/tinted-shell](https://github.com/tinted-theming/tinted-shell), [tinted-theming/tinted-tmux](https://github.com/tinted-theming/tinted-tmux), [tinted-theming/tinted-vim](https://github.com/tinted-theming/tinted-vim), and [wincent/base16-nvim](https://github.com/wincent/base16-nvim).
-- Composable [Fig](https://github.com/wincent/fig) overlays for separating public, private, and corporate configuration (plus `wage` in `~/.zsh/bin/wage` for optional [age](https://github.com/FiloSottile/age) encryption in private overlays).
+- Composable [Fig](https://github.com/wincent/fig) overlays for separating public, private, and corporate configuration.
 - Comprehensive [Hammerspoon](http://www.hammerspoon.org/) [config](https://github.com/wincent/wincent/tree/main/aspects/dotfiles/files/.hammerspoon).
 
 ### Homebrew
@@ -246,7 +246,7 @@ git config --file ~/.config/git/config.local user.email johndoe@example.com
 
 ### Overlays and private configuration
 
-This public repository contains no encrypted files or corporate-specific configuration. Machine-specific, private, and corporate additions live in separate [Fig](https://github.com/wincent/fig) overlay repositories selected per machine in `~/.config/fig/config.json`.
+Machine-specific, private, and corporate additions live in separate [Fig](https://github.com/wincent/fig) overlay repositories selected per machine in `~/.config/fig/config.json`.
 
 For example, on a **personal** machine:
 
@@ -276,17 +276,17 @@ And on a **work** machine:
 
 Later entries override earlier ones (merging `fig.config.ts`, `variables.ts`, aspect manifests, aspect tasks, and resources). In the examples above:
 
-- `~/code/wincent` is the public base repository.
-- `~/code/wincent-private` holds shared private assets used on both personal and work machines (such as licensed fonts and private Raycast scripts).
-- `~/dd/wincent` is a private corporate overlay (work shell/Git/Docker/SSH/Homebrew/Pi config), placed after `wincent-private` so work-specific overrides win on work machines.
-- `~/code/wincent/overlays/personal` is a public sub-overlay enabled only on personal machines (see [`overlays/personal/README.md`](./overlays/personal/README.md)).
+- `~/code/wincent` is this (public, base) repository.
+- `~/code/wincent-private` is a private overlay repo, holding assets used on both personal and work machines.
+- `~/dd/wincent` is a private corporate overlay repo, placed after `wincent-private` so work-specific overrides win on work machines.
+- `~/code/wincent/overlays/personal`, in this repo, is a public sub-overlay enabled only on personal machines (see [`overlays/personal/README.md`](./overlays/personal/README.md)).
 - `~/code/fig` is optional; including it exposes Fig's `meta` integration-test aspect via `fig install meta`.
 
-On a fresh macOS machine, dotfiles runs before Homebrew, so the first pass may not yet have `op`, `age`, or an authenticated 1Password app:
+On a fresh macOS machine, dotfiles runs before Homebrew, so the first pass may not yet have `op` or an authenticated 1Password app:
 
 1. Run `./bootstrap` (or `./bootstrap --no-overlays` first) and let Homebrew install the prerequisites; private integrations such as 1Password-backed proxy routes are not expected to work yet.
 2. Open and sign in to 1Password, then enable **Integrate with 1Password CLI** in its Developer settings.
-3. Clone any private/corporate overlay repositories, list them in `~/.config/fig/config.json`, and decrypt any `wage`-encrypted files they contain (using `wage decrypt` via `~/.zsh/bin/wage`, backed by [age](https://github.com/FiloSottile/age) and the [1Password CLI](https://developer.1password.com/docs/cli/)). Note that the Neovim config includes an autocmd that automatically runs `wage encrypt` on save in any repository containing a `.wage.config`.
+3. Clone any private/corporate overlay repositories, list them in `~/.config/fig/config.json`.
 4. Rerun `fig install` (or `fig install dotfiles`) to apply the overlays and private configuration.
 5. Start a fresh shell/session to pick up updated exports. On macOS, the next `pi`, `pi-naked`, `cp-agent-proxy`, or `sb ssh` launch automatically starts a new `nono-proxy` generation whenever the installed profile or proxy state changes; existing sessions keep their old generation and sandbox until restarted. Use `nono-proxy status` to inspect running generations, `nono-proxy gc` to reap idle ones, and `nono-proxy stop` to tear them down immediately (for example, after rotating a secret value in place in 1Password).
 
